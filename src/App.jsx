@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar.jsx';
+import { MobileBottomNav } from './components/layout/MobileBottomNav.jsx';
 import { Footer } from './components/layout/Footer.jsx';
 import { ScrollToTopButton } from './components/ui/ScrollToTopButton.jsx';
-import { WhatsAppChatButton } from './components/ui/WhatsAppChatButton.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import { CartDrawer } from './components/cart/CartDrawer.jsx';
 import { CartSummaryBar } from './components/cart/CartSummaryBar.jsx';
@@ -30,36 +30,28 @@ const pageVariants = {
 };
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => window.localStorage.getItem('bld-theme') === 'dark');
   const [cartOpen, setCartOpen] = useState(false);
   const location = useLocation();
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem('bld-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored === 'dark' || (!stored && prefersDark);
-    setDarkMode(initial);
-    document.documentElement.classList.toggle('dark', initial);
-  }, []);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    window.localStorage.setItem('bld-theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
 
   const handleToggleDarkMode = () => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      document.documentElement.classList.toggle('dark', next);
-      window.localStorage.setItem('bld-theme', next ? 'dark' : 'light');
-      return next;
-    });
+    setDarkMode((prev) => !prev);
   };
 
   return (
     <CartProvider>
-    <div className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-50">
+    <div className="storefront-shell min-h-screen transition-colors">
       <Navbar darkMode={darkMode} onToggleDarkMode={handleToggleDarkMode} onOpenCart={() => setCartOpen(true)} />
       <ScrollToTopOnRouteChange />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
       <CartSummaryBar onOpenCart={() => setCartOpen(true)} />
 
-      <main className="pb-16 pt-4 md:pt-8">
+      <main className="pb-28 pt-4 md:pb-16 md:pt-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -71,7 +63,7 @@ export default function App() {
             className="section-shell"
           >
             <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<HomePage onOpenCart={() => setCartOpen(true)} />} />
               <Route path="/products" element={<ProductsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
@@ -100,8 +92,8 @@ export default function App() {
       </main>
 
       <Footer />
+      <MobileBottomNav onOpenCart={() => setCartOpen(true)} />
       <ScrollToTopButton />
-      <WhatsAppChatButton />
     </div>
     </CartProvider>
   );

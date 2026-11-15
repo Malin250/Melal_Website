@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 export const PORT = process.env.PORT || 5000;
 
 export const INVENTORY_FILE_PATH =
-  process.env.INVENTORY_FILE_PATH || path.join(__dirname, '/../data', 'inventory.xlsx');
+  process.env.INVENTORY_FILE_PATH || path.join(__dirname, '/../data', 'inventory_categorized.xlsx');
 
 export const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY || '';
 

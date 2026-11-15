@@ -1,182 +1,196 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Clock, MessageCircle, MapPin, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, ChevronDown, Clock, Mail, MapPin, MessageCircle, ShoppingBag } from 'lucide-react';
 
-const containerVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }
-  }
-};
+const DIRECTIONS_URL = 'https://www.google.com/maps/place/34CQ%2BG77,+KG+11+Ave,+Kigali/@-1.9286798,30.1381128,17z';
+const WHATSAPP_URL = 'https://wa.me/250794018454';
+const QUICK_QUESTION_URL = `${WHATSAPP_URL}?text=${encodeURIComponent('Hello! I have a question about a product.')}`;
+const MAP_EMBED_URL = 'https://www.google.com/maps?q=-1.9286798,30.1381128&z=17&output=embed';
 
 const DAILY_HOURS = [
-  { day: 'Monday',    hours: '8:00 AM – 10:00 PM' },
-  { day: 'Tuesday',   hours: '8:00 AM – 10:00 PM' },
+  { day: 'Monday', hours: '8:00 AM – 10:00 PM' },
+  { day: 'Tuesday', hours: '8:00 AM – 10:00 PM' },
   { day: 'Wednesday', hours: '8:00 AM – 10:00 PM' },
-  { day: 'Thursday',  hours: '8:00 AM – 10:00 PM' },
-  { day: 'Friday',    hours: '8:00 AM – 10:30 PM' },
-  { day: 'Saturday',  hours: '8:00 AM – 10:30 PM' },
-  { day: 'Sunday',    hours: '8:00 AM – 10:30 PM' },
+  { day: 'Thursday', hours: '8:00 AM – 10:00 PM' },
+  { day: 'Friday', hours: '8:00 AM – 10:30 PM' },
+  { day: 'Saturday', hours: '8:00 AM – 10:30 PM' },
+  { day: 'Sunday', hours: '8:00 AM – 10:30 PM' }
 ];
 
-// getDay() returns 0=Sun…6=Sat; DAILY_HOURS index is 0=Mon…6=Sun
 function getDailyHours(dayIndex) {
-  const idx = dayIndex === 0 ? 6 : dayIndex - 1;
-  return DAILY_HOURS[idx].hours;
+  const index = dayIndex === 0 ? 6 : dayIndex - 1;
+  return DAILY_HOURS[index].hours;
 }
 
 export function ContactPage() {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
 
-  function handleWhatsApp(e) {
-    e.preventDefault();
+  function handleWhatsApp(event) {
+    event.preventDefault();
     const text = encodeURIComponent(`Hello, my name is ${name.trim()}. ${message.trim()}`);
-    window.open(`https://wa.me/250794018454?text=${text}`, '_blank', 'noreferrer');
+    window.open(`${WHATSAPP_URL}?text=${text}`, '_blank', 'noopener,noreferrer');
   }
 
-  const todayIndex = new Date().getDay(); // 0=Sun
+  const todayIndex = new Date().getDay();
   const tomorrowIndex = (todayIndex + 1) % 7;
-  // Day name for highlighting
   const todayName = DAILY_HOURS[todayIndex === 0 ? 6 : todayIndex - 1].day;
 
+  const quickActions = [
+    {
+      icon: ShoppingBag,
+      eyebrow: 'Ready to shop?',
+      title: 'Browse the shelves',
+      description: 'Explore snacks, beverages, pantry staples, baby care, and personal-care essentials.',
+      href: '/products',
+      label: 'Shop products',
+      internal: true,
+      layout: 'sm:col-span-7 lg:col-span-5 lg:mt-4'
+    },
+    {
+      icon: MessageCircle,
+      eyebrow: 'Need a quick answer?',
+      title: 'Ask us on WhatsApp',
+      description: 'Send a ready-to-go message about a product.',
+      href: QUICK_QUESTION_URL,
+      label: 'Start a chat',
+      layout: 'sm:col-span-5 lg:col-span-3 lg:-mt-3'
+    },
+    {
+      icon: MapPin,
+      eyebrow: 'Prefer to visit?',
+      title: 'Find us in Zindiro',
+      description: 'Open directions to Boutique La Différence.',
+      href: DIRECTIONS_URL,
+      label: 'Get directions',
+      layout: 'sm:col-span-12 lg:col-span-4 lg:mt-1'
+    }
+  ];
+
   return (
-    <div className="space-y-10 pb-12">
-      <section className="max-w-2xl">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Contact Boutique La Différence
-        </h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Have a question about stock, pricing, or deliveries? Reach out and we&apos;ll be happy to
-          assist. Send us a WhatsApp message or visit the shop in Zindiro, Kigali.
-        </p>
+    <div className="space-y-8 pb-12 sm:space-y-10">
+      <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#0B4536] px-6 py-9 text-white shadow-[0_26px_70px_-52px_rgba(20,50,34,0.8)] sm:px-10 sm:py-12">
+        <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border border-white/10" />
+        <div className="relative grid gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.72fr)] lg:items-center">
+          <div className="max-w-3xl">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F28C28]">Here to help · Zindiro, Kigali</p>
+            <h1 className="mt-4 font-display text-4xl leading-[1.02] tracking-[-0.04em] sm:text-6xl">
+              How can we <span className="text-[#F28C28]">make your day easier?</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-emerald-50/80 sm:text-base sm:leading-7">
+              Shop online, ask us a quick question, or come by the store. Choose the easiest way for you.
+            </p>
+          </div>
+          <aside className="relative rounded-[1.4rem] border border-white/20 bg-white/[0.08] p-5 shadow-xl backdrop-blur-sm sm:p-6 lg:mt-10 lg:rotate-1">
+            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#F28C28]">A real local team</p>
+            <p className="mt-2 font-display text-2xl leading-tight text-white">Around the corner in Zindiro.</p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
+              <span className="text-xs text-emerald-50/80">{getDailyHours(todayIndex)} · daily hours</span>
+              <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#F28C28] px-3 py-2 text-[10px] font-extrabold text-[#15392f] transition hover:-translate-y-0.5 hover:bg-[#ff9d3e]">
+                Find the shop <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={containerVariants}
-        className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)] md:items-start"
-      >
-        {/* Left column: WhatsApp form + contact info */}
-        <div className="space-y-5">
-          <div className="card-base p-5">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-              Send us a message on WhatsApp
+      <section className="-mt-5 grid gap-3 px-2 sm:grid-cols-12 sm:px-4" aria-label="Choose how to get in touch">
+        {quickActions.map((action) => {
+          const Icon = action.icon;
+          const content = (
+            <>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9F3EF] text-[#0F5C45]">
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="mt-4 block text-[9px] font-bold uppercase tracking-[0.15em] text-[#0F5C45] dark:text-emerald-300">{action.eyebrow}</span>
+              <span className="mt-1 block font-display text-xl text-[#26392c] dark:text-white">{action.title}</span>
+              <span className="mt-2 block min-h-10 text-xs leading-5 text-[#6c766c] dark:text-slate-400">{action.description}</span>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0F5C45] dark:text-emerald-300">
+                {action.label}
+                {action.internal ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
+              </span>
+            </>
+          );
+          const className = `group rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] p-5 shadow-[0_16px_40px_-32px_rgba(25,45,35,0.4)] transition duration-300 hover:-translate-y-1 hover:border-[#cbd9c7] hover:shadow-[0_22px_44px_-30px_rgba(25,45,35,0.4)] dark:border-slate-800 dark:bg-slate-900 ${action.layout}`;
+
+          return action.internal ? (
+            <Link key={action.title} to={action.href} className={className}>{content}</Link>
+          ) : (
+            <a key={action.title} href={action.href} target="_blank" rel="noreferrer" className={className}>{content}</a>
+          );
+        })}
+      </section>
+
+      <section className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+        <div id="store-hours" className="rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:mt-8">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[#26392c] dark:text-white">
+              <Clock className="h-4 w-4 text-[#0F5C45]" /> Store hours
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Fill in your name and message and you&apos;ll be taken straight to WhatsApp with it
-              pre-filled — works on mobile and desktop.
-            </p>
-            <form className="mt-4 space-y-3 text-sm" onSubmit={handleWhatsApp}>
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-xs font-medium text-slate-600 dark:text-slate-300"
-                >
-                  Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="input-base mt-1"
-                  placeholder="Your full name"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-xs font-medium text-slate-600 dark:text-slate-300"
-                >
-                  Message <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="4"
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  className="input-base mt-1"
-                  placeholder="How can we help you?"
-                />
-              </div>
-              <button
-                type="submit"
-                className="btn-primary mt-2 inline-flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Open in WhatsApp
-              </button>
-            </form>
+            <span className="rounded-full bg-[#E9F3EF] px-3 py-1 text-[10px] font-bold text-[#0F5C45]">Open 7 days</span>
           </div>
-
-          {/* Contact info: address + email */}
-          <div className="card-base p-5">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Find us</h2>
-            <div className="mt-3 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                <span>KG 27 Ave, Zindiro, Kigali, Rwanda</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-brand" />
-                <a
-                  href="mailto:boutiqueladifference250@gmail.com"
-                  className="break-all hover:text-brand"
-                >
-                  boutiqueladifference250@gmail.com
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Right column: Opening hours */}
-        <div className="card-base p-5 text-sm">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <Clock className="h-4 w-4 text-brand" />
-            Opening Hours
-          </h2>
-
-          {/* Full daily schedule */}
           <div className="mt-4 space-y-1">
             {DAILY_HOURS.map(({ day, hours }) => {
               const isToday = day === todayName;
               return (
-                <div
-                  key={day}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition ${
-                    isToday
-                      ? 'bg-brand/10 font-semibold text-brand dark:bg-brand/20'
-                      : 'text-slate-600 odd:bg-slate-50 dark:text-slate-300 dark:odd:bg-slate-800/40'
-                  }`}
-                >
-                  <span>{day}</span>
+                <div key={day} className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs ${isToday ? 'bg-[#E9F3EF] font-bold text-[#0F5C45]' : 'text-[#59645b] odd:bg-[#f7f7f2] dark:text-slate-300 dark:odd:bg-slate-800/40'}`}>
+                  <span>{day}{isToday ? ' · Today' : ''}</span>
                   <span className="tabular-nums">{hours}</span>
                 </div>
               );
             })}
           </div>
-
-          {/* Today / Tomorrow highlight */}
-          <div className="mt-4 rounded-xl border border-brand/20 bg-brand/5 px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
-            <p>
-              <span className="font-semibold">Today:</span> {getDailyHours(todayIndex)}
-            </p>
-            <p className="mt-1">
-              <span className="font-semibold">Tomorrow:</span> {getDailyHours(tomorrowIndex)}
-            </p>
+          <div className="mt-4 border-t border-[#eceee8] pt-3 text-xs text-[#667166] dark:text-slate-400">
+            <p><span className="font-semibold text-[#334638] dark:text-slate-200">Today:</span> {getDailyHours(todayIndex)}</p>
+            <p className="mt-1"><span className="font-semibold text-[#334638] dark:text-slate-200">Tomorrow:</span> {getDailyHours(tomorrowIndex)}</p>
           </div>
         </div>
-      </motion.section>
+
+        <div className="overflow-hidden rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] dark:border-slate-800 dark:bg-slate-900 lg:-mt-2">
+          <div className="p-5 sm:p-6">
+            <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#0F5C45]">Come see us</p>
+            <h2 className="mt-1 font-display text-2xl text-[#26392c] dark:text-white">Find us in Zindiro.</h2>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#59645b] dark:text-slate-300">
+              <span className="inline-flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-[#0F5C45]" /> KG 27 Ave, Zindiro, Kigali</span>
+              <a href="tel:+250794018454" className="font-semibold hover:text-[#0F5C45]">+250 794 018 454</a>
+              <a href="mailto:boutiqueladifference250@gmail.com" className="inline-flex items-center gap-1.5 font-semibold hover:text-[#0F5C45]"><Mail className="h-3.5 w-3.5" /> Email us</a>
+            </div>
+          </div>
+          <div className="relative h-48 bg-[#f1efe6] sm:h-56">
+            <iframe
+              title="Boutique La Différence location in Zindiro, Kigali"
+              src={MAP_EMBED_URL}
+              className="h-full w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-xl bg-[#0B4536] px-4 py-2.5 text-xs font-bold text-white shadow-lg transition hover:bg-[#0F5C45]">
+              Directions <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <details className="group rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+        <summary className="cursor-pointer list-none text-sm font-bold text-[#26392c] marker:hidden dark:text-white">
+          Have a different question? <span className="font-normal text-[#6c766c] dark:text-slate-400">Write us a custom WhatsApp message.</span>
+          <ChevronDown className="float-right h-4 w-4 text-[#0F5C45] transition group-open:rotate-180" />
+        </summary>
+        <form className="mt-5 grid gap-4 border-t border-[#eceee8] pt-5 sm:grid-cols-2" onSubmit={handleWhatsApp}>
+          <label className="text-xs font-medium text-[#59645b] dark:text-slate-300">
+            Your name
+            <input id="name" name="name" type="text" required value={name} onChange={(event) => setName(event.target.value)} className="input-base mt-1" placeholder="Your full name" />
+          </label>
+          <label className="text-xs font-medium text-[#59645b] dark:text-slate-300 sm:row-span-2">
+            Your message
+            <textarea id="message" name="message" rows="4" required value={message} onChange={(event) => setMessage(event.target.value)} className="input-base mt-1" placeholder="How can we help you?" />
+          </label>
+          <button type="submit" className="btn-primary mt-1 inline-flex w-fit items-center justify-center gap-2 self-start">
+            <MessageCircle className="h-4 w-4" /> Open in WhatsApp
+          </button>
+        </form>
+      </details>
     </div>
   );
 }

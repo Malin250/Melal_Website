@@ -24,14 +24,14 @@ function saveCart(items) {
 function cartReducer(state, action) {
   switch (action.type) {
     case 'ADD_ITEM': {
-      const { id, name, imageUrl, price, costPrice } = action.payload;
+      const { id, name, imageUrl, imageFallbackUrl, price, costPrice } = action.payload;
       const existing = state.find((item) => item.id === id);
       if (existing) {
         return state.map((item) =>
           item.id === id ? { ...item, qty: item.qty + 1 } : item
         );
       }
-      return [...state, { id, name, imageUrl, price, costPrice, qty: 1 }];
+      return [...state, { id, name, imageUrl, imageFallbackUrl, price, costPrice, qty: 1 }];
     }
     case 'REMOVE_ITEM':
       return state.filter((item) => item.id !== action.payload);

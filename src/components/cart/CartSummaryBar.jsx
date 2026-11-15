@@ -14,7 +14,7 @@ export function CartSummaryBar({ onOpenCart }) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 96, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-          className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2"
+          className="fixed bottom-6 left-1/2 z-40 hidden -translate-x-1/2 md:block"
         >
           <button
             type="button"

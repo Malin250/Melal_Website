@@ -40,7 +40,10 @@ function normalizeCategoryFromSheetName(sheetName) {
 }
 
 function normalizeHeaderLabel(value) {
-  return normalizeWhitespace(String(value || '')).toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  return normalizeWhitespace(String(value || ''))
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 }
 
 function parseNumericValue(value) {
@@ -68,6 +71,8 @@ function isNonProductRow(row) {
 
 function findHeaderIndex(rawRows) {
   const productAliases = [
+    'product name standardized',
+    'standardized product name',
     'product name',
     'product',
     'item name',
@@ -120,7 +125,12 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
   const allProducts = [];
   let idCounter = 1;
 
-  workbook.SheetNames.forEach((sheetName) => {
+  const masterInventorySheet = workbook.SheetNames.find(
+    (sheetName) => normalizeHeaderLabel(sheetName) === 'master inventory'
+  );
+  const sheetNames = masterInventorySheet ? [masterInventorySheet] : workbook.SheetNames;
+
+  sheetNames.forEach((sheetName) => {
     const sheet = workbook.Sheets[sheetName];
     if (!sheet) return;
 
@@ -144,6 +154,8 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
       }
 
       const rawName = getRowValue(row, headerMap, [
+        'product name standardized',
+        'standardized product name',
         'product name',
         'product',
         'item name',
@@ -151,10 +163,23 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
         'name'
       ]);
 
+      const rawSku = getRowValue(row, headerMap, [
+        'sku code',
+        'sku',
+        'product code',
+        'code'
+      ]);
+
+      const rawCategory = getRowValue(row, headerMap, ['category', 'department']);
+      const rawCompany = getRowValue(row, headerMap, ['brand', 'company', 'manufacturer']);
+      const rawSubcategory = getRowValue(row, headerMap, ['subcategory', 'sub category']);
+      const rawSize = getRowValue(row, headerMap, ['size spec', 'size', 'unit']);
+
       const rawQuantity = getRowValue(row, headerMap, [
         'quantity',
         'qty',
         'stock',
+        'stock qty',
         'available quantity',
         'available qty',
         'units'
@@ -164,6 +189,7 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
         'price',
         'selling price',
         'unit price',
+        'unit price rwf',
         'amount',
         'rate'
       ]);
@@ -187,16 +213,21 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
       }
 
       const company = normalizeCompanyFromName(nameClean);
+      const normalizedCompany = normalizeWhitespace(rawCompany) || company;
 
       const price = parseNumericValue(rawPrice);
       const quantity = parseNumericValue(rawQuantity);
       const costPrice = parseNumericValue(rawCostPrice);
+      const sku = normalizeWhitespace(rawSku);
 
       allProducts.push({
-        id: idCounter++,
+        id: sku || idCounter++,
+        sku,
         name: nameClean,
-        company,
-        category,
+        company: normalizedCompany,
+        category: normalizeWhitespace(rawCategory) || category,
+        subcategory: normalizeWhitespace(rawSubcategory),
+        size: normalizeWhitespace(rawSize),
         price,
         quantity,
         costPrice

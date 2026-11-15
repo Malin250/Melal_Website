@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ShoppingBag, MessageCircle } from 'lucide-react';
+import { ArrowRight, X, Minus, Plus, Trash2, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
+import { formatKigaliTime, getMomentInventoryNote, getShoppingMoment, getTimeBasedPicks } from './shoppingMoment.js';
+import { loadProductCatalog } from '../../utils/productCatalog.js';
 
 const WHATSAPP_NUMBER = '250794018454';
 
@@ -32,9 +35,147 @@ function buildWhatsAppMessage(items, totalPrice) {
   return lines.join('\n');
 }
 
+function CartRecommendations({ currentTime, moment, inventoryNote, loading, error, products, source, onAdd }) {
+  return (
+    <section aria-label="Time-aware picks">
+      <div className="mb-3 rounded-xl border border-[#e7e9e1] bg-[#f8f9f5] p-3 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#0F5C45] dark:text-emerald-300">Time-aware picks · Kigali</p>
+          <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-300">{formatKigaliTime(currentTime)} · {moment.windowLabel}</span>
+        </div>
+        <h3 className="mt-2 font-display text-xl text-slate-800 dark:text-white">{moment.title}</h3>
+        <p className="mt-1 text-[11px] leading-4 text-slate-500 dark:text-slate-400">{moment.description}</p>
+        <p className="mt-2 text-[11px] leading-4 text-slate-600 dark:text-slate-300">
+          {source === 'snapshot'
+            ? 'Saved catalog · confirm current prices and availability on WhatsApp.'
+            : 'Suggestions follow local time and date, using the current catalog—not live sales counts.'}
+        </p>
+      </div>
+      {inventoryNote && (
+        <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-[10px] leading-4 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          {inventoryNote}
+        </p>
+      )}
+      {loading && (
+        <div className="space-y-2" aria-label="Loading quick picks">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div key={index} className="flex items-center gap-3 rounded-xl border border-slate-100 p-2 dark:border-slate-800">
+              <div className="h-14 w-14 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+              <div className="flex-1 space-y-2"><div className="h-3 w-3/4 animate-pulse rounded bg-slate-100 dark:bg-slate-800" /><div className="h-3 w-1/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" /></div>
+            </div>
+          ))}
+        </div>
+      )}
+      {!loading && error && (
+        <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          {error}
+        </p>
+      )}
+      {!loading && !error && products.length > 0 && (
+        <ul className="space-y-2">
+          {products.map((product) => (
+            <li key={product.id} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-2 dark:border-slate-800 dark:bg-slate-900">
+              <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-slate-50 dark:bg-slate-800">
+                <img
+                  src={product.imageUrl}
+                  alt=""
+                  className="h-full w-full object-contain p-1"
+                  loading="lazy"
+                  onError={(event) => {
+                    const fallback = product.imageFallbackUrl || PLACEHOLDER_IMAGE;
+                    if (event.currentTarget.getAttribute('src') !== fallback) {
+                      event.currentTarget.src = fallback;
+                    }
+                  }}
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="line-clamp-2 text-xs font-semibold leading-4 text-slate-800 dark:text-slate-100">{product.name}</p>
+                <p className="mt-1 text-xs font-bold text-[#0F5C45] dark:text-emerald-300">RWF {Number(product.price).toLocaleString()}</p>
+              </div>
+              <button type="button" onClick={() => onAdd(product)} className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-[#E9F3EF] px-3 py-2 text-[10px] font-bold text-[#0F5C45] transition hover:bg-[#0F5C45] hover:text-white dark:bg-emerald-900/40 dark:text-emerald-200 dark:hover:bg-emerald-600 dark:hover:text-white">
+                <Plus className="h-3 w-3" /> Add
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!loading && !error && products.length === 0 && (
+        <p className="rounded-xl border border-slate-100 px-3 py-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          No quick picks are available right now. Browse the full shop to see what’s on the shelves.
+        </p>
+      )}
+    </section>
+  );
+}
+
 export function CartDrawer({ open, onClose }) {
-  const { items, removeItem, updateQty, clearCart, totalItems, totalPrice, totalProfit } = useCart();
+  const { items, addItem, removeItem, updateQty, clearCart, totalItems, totalPrice, totalProfit } = useCart();
   const [showConfirm, setShowConfirm] = useState(false);
+  const [catalogProducts, setCatalogProducts] = useState([]);
+  const [catalogSource, setCatalogSource] = useState('');
+  const [quickPicksLoading, setQuickPicksLoading] = useState(false);
+  const [quickPicksError, setQuickPicksError] = useState('');
+  const [currentTime, setCurrentTime] = useState(() => new Date());
+  const catalogLoaded = useRef(false);
+
+  useEffect(() => {
+    if (!open || catalogLoaded.current) return undefined;
+
+    let active = true;
+    setQuickPicksLoading(true);
+    setQuickPicksError('');
+
+    loadProductCatalog()
+      .then(({ products, source }) => {
+        if (active) {
+          setCatalogProducts(products);
+          setCatalogSource(source);
+          catalogLoaded.current = true;
+        }
+      })
+      .catch((error) => {
+        if (active) setQuickPicksError(error.message || 'Quick picks could not be loaded.');
+      })
+      .finally(() => {
+        if (active) setQuickPicksLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    setCurrentTime(new Date());
+    const intervalId = window.setInterval(() => setCurrentTime(new Date()), 60_000);
+    return () => window.clearInterval(intervalId);
+  }, [open]);
+
+  const shoppingMoment = useMemo(() => getShoppingMoment(currentTime), [currentTime]);
+  const quickPicks = useMemo(
+    () => getTimeBasedPicks(
+      catalogProducts.filter((product) => !items.some((item) => item.id === product.id)),
+      shoppingMoment.key
+    ),
+    [catalogProducts, items, shoppingMoment.key]
+  );
+  const momentInventoryNote = useMemo(
+    () => getMomentInventoryNote(catalogProducts, shoppingMoment.key),
+    [catalogProducts, shoppingMoment.key]
+  );
+
+  const addQuickPick = (product) => {
+    addItem({
+      id: product.id,
+      name: product.name,
+      imageUrl: product.imageUrl,
+      imageFallbackUrl: product.imageFallbackUrl,
+      price: product.price,
+      costPrice: product.costPrice
+    });
+  };
 
   const handleOrderWhatsApp = () => {
     const message = buildWhatsAppMessage(items, totalPrice);
@@ -79,7 +220,7 @@ export function CartDrawer({ open, onClose }) {
               <div className="flex items-center gap-2">
                 <ShoppingBag className="h-5 w-5 text-brand" />
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Your Cart
+                Your Basket
                 </h2>
                 {totalItems > 0 && (
                   <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
@@ -100,27 +241,51 @@ export function CartDrawer({ open, onClose }) {
             {/* Items */}
             <div className="flex-1 overflow-y-auto px-5 py-4">
               {items.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <ShoppingBag className="mb-3 h-10 w-10 text-slate-300 dark:text-slate-600" />
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Your cart is empty
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
-                    Browse products and add items to get started.
-                  </p>
+                <div className="space-y-6">
+                  <div className="rounded-2xl bg-[#E9F3EF] p-5 dark:bg-emerald-950/40">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0F5C45] shadow-sm dark:bg-slate-900 dark:text-emerald-300">
+                      <ShoppingBag className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-4 font-display text-2xl text-[#26392c] dark:text-white">Let’s start your basket.</h3>
+                    <p className="mt-1 text-xs leading-5 text-[#657165] dark:text-slate-300">
+                      Add a quick pick below or browse all the shelves. We’ll confirm your order with you on WhatsApp.
+                    </p>
+                  </div>
+
+                  <CartRecommendations
+                    currentTime={currentTime}
+                    moment={shoppingMoment}
+                    inventoryNote={momentInventoryNote}
+                    loading={quickPicksLoading}
+                    error={quickPicksError}
+                    products={quickPicks}
+                    source={catalogSource}
+                    onAdd={addQuickPick}
+                  />
+
+                  <Link to="/products" onClick={onClose} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F5C45] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0F5C45]">
+                    Browse the full shop <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
               ) : (
-                <ul className="space-y-3">
-                  {items.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900/50"
-                    >
+                <div className="space-y-6">
+                  <ul className="space-y-3">
+                    {items.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900/50"
+                      >
                       <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
                         <img
                           src={item.imageUrl || PLACEHOLDER_IMAGE}
                           alt={item.name}
                           className="h-full w-full object-contain p-1"
+                          onError={(event) => {
+                            const fallback = item.imageFallbackUrl || PLACEHOLDER_IMAGE;
+                            if (event.currentTarget.getAttribute('src') !== fallback) {
+                              event.currentTarget.src = fallback;
+                            }
+                          }}
                         />
                       </div>
                       <div className="flex flex-1 flex-col justify-between">
@@ -170,9 +335,20 @@ export function CartDrawer({ open, onClose }) {
                           )}
                         </div>
                       </div>
-                    </li>
-                  ))}
-                </ul>
+                      </li>
+                    ))}
+                  </ul>
+                  <CartRecommendations
+                    currentTime={currentTime}
+                    moment={shoppingMoment}
+                    inventoryNote={momentInventoryNote}
+                    loading={quickPicksLoading}
+                    error={quickPicksError}
+                    products={quickPicks}
+                    source={catalogSource}
+                    onAdd={addQuickPick}
+                  />
+                </div>
               )}
             </div>
 
