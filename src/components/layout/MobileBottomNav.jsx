@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, MessageCircle, ShoppingBag, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
+import { playHaptic } from '../../utils/audioHaptics.js';
 
 const WHATSAPP_URL = 'https://wa.me/250794018454';
 
@@ -32,7 +33,10 @@ export function MobileBottomNav({ onOpenCart }) {
         </NavLink>
         <button
           type="button"
-          onClick={onOpenCart}
+          onClick={() => {
+            playHaptic('click');
+            onOpenCart();
+          }}
           className={`${navItemClass(false)} relative`}
           aria-label={`Open basket${totalItems ? `, ${totalItems} items` : ''}`}
         >

@@ -1,21 +1,32 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, X, Minus, Plus, Trash2, ShoppingBag, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, FileText, MapPin, MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
 import { formatKigaliTime, getMomentInventoryNote, getShoppingMoment, getTimeBasedPicks } from './shoppingMoment.js';
 import { loadProductCatalog } from '../../utils/productCatalog.js';
+import { playHaptic } from '../../utils/audioHaptics.js';
 
 const WHATSAPP_NUMBER = '250794018454';
 
 const PLACEHOLDER_IMAGE =
   'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2UyZThmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk0YTNiOCI+Tm8gSW1hZ2U8L3RleHQ+PC9zdmc+';
 
-function buildWhatsAppMessage(items, totalPrice) {
+const KIGALI_NEIGHBORHOODS = [
+  { id: 'zindiro-pickup', name: 'Zindiro (Store Pickup)', time: 'Ready in 10–15 mins', fare: 'Free' },
+  { id: 'zindiro-doorstep', name: 'Zindiro / Bumbogo (Doorstep)', time: '15–20 mins moto', fare: 'Free (> 10k RWF)' },
+  { id: 'kimironko', name: 'Kimironko / Kibagabaga', time: '20–30 mins moto', fare: 'Est. ~1,000 RWF' },
+  { id: 'nyarutarama', name: 'Nyarutarama / Remera / Gishushu', time: '30–40 mins moto', fare: 'Est. ~1,500 RWF' },
+  { id: 'kacyiru', name: 'Kacyiru / Kiyovu / Downtown', time: '40–55 mins moto', fare: 'Est. ~2,000 RWF' },
+  { id: 'other', name: 'Other Kigali Neighborhood', time: 'Courier confirmed on WhatsApp', fare: 'Fare on WhatsApp' }
+];
+
+function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName) {
   const lines = [
-    'Hello, I would like to place an order:',
+    `Hello Boutique La Différence!${customerName ? ` My name is ${customerName.trim()}.` : ''}`,
+    'I would like to place an order from your online store.',
     '',
-    '🛒 Order Details:',
+    '🛒 Basket Items:'
   ];
 
   items.forEach((item) => {
@@ -23,14 +34,26 @@ function buildWhatsAppMessage(items, totalPrice) {
       Number(item.price) > 0
         ? ` — RWF ${(Number(item.price) * item.qty).toLocaleString()}`
         : '';
-    lines.push(`- ${item.name} × ${item.qty}${lineTotal}`);
+    lines.push(`• ${item.name} × ${item.qty}${lineTotal}`);
   });
 
   if (totalPrice > 0) {
-    lines.push('', `💰 Total: RWF ${totalPrice.toLocaleString()}`);
+    lines.push('', `💰 Total Basket: RWF ${totalPrice.toLocaleString()}`);
   }
 
-  lines.push('', 'Please confirm availability.', '', 'Thank you.');
+  if (neighborhood) {
+    lines.push(
+      '',
+      `📍 Destination: ${neighborhood.name}`,
+      `⏱️ Delivery window: ${neighborhood.time} (${neighborhood.fare})`
+    );
+  }
+
+  lines.push(
+    '',
+    'Payment via MTN MoMo, Airtel Money, or Cash on Delivery.',
+    'Please confirm availability. Murakoze cyane!'
+  );
 
   return lines.join('\n');
 }
@@ -81,6 +104,7 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
                   alt=""
                   className="h-full w-full object-contain p-1"
                   loading="lazy"
+                  decoding="async"
                   onError={(event) => {
                     const fallback = product.imageFallbackUrl || PLACEHOLDER_IMAGE;
                     if (event.currentTarget.getAttribute('src') !== fallback) {
@@ -93,7 +117,14 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
                 <p className="line-clamp-2 text-xs font-semibold leading-4 text-slate-800 dark:text-slate-100">{product.name}</p>
                 <p className="mt-1 text-xs font-bold text-[#0F5C45] dark:text-emerald-300">RWF {Number(product.price).toLocaleString()}</p>
               </div>
-              <button type="button" onClick={() => onAdd(product)} className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-[#E9F3EF] px-3 py-2 text-[10px] font-bold text-[#0F5C45] transition hover:bg-[#0F5C45] hover:text-white dark:bg-emerald-900/40 dark:text-emerald-200 dark:hover:bg-emerald-600 dark:hover:text-white">
+              <button
+                type="button"
+                onClick={() => {
+                  playHaptic('pop');
+                  onAdd(product);
+                }}
+                className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-[#E9F3EF] px-3 py-2 text-[10px] font-bold text-[#0F5C45] transition hover:bg-[#0F5C45] hover:text-white dark:bg-emerald-900/40 dark:text-emerald-200 dark:hover:bg-emerald-600 dark:hover:text-white"
+              >
                 <Plus className="h-3 w-3" /> Add
               </button>
             </li>
@@ -112,12 +143,20 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
 export function CartDrawer({ open, onClose }) {
   const { items, addItem, removeItem, updateQty, clearCart, totalItems, totalPrice, totalProfit } = useCart();
   const [showConfirm, setShowConfirm] = useState(false);
+  const [showReceiptPreview, setShowReceiptPreview] = useState(false);
+  const [customerName, setCustomerName] = useState('');
+  const [selectedNeighborhoodId, setSelectedNeighborhoodId] = useState('zindiro-doorstep');
   const [catalogProducts, setCatalogProducts] = useState([]);
   const [catalogSource, setCatalogSource] = useState('');
   const [quickPicksLoading, setQuickPicksLoading] = useState(false);
   const [quickPicksError, setQuickPicksError] = useState('');
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const catalogLoaded = useRef(false);
+
+  const selectedNeighborhood = useMemo(
+    () => KIGALI_NEIGHBORHOODS.find((n) => n.id === selectedNeighborhoodId) || KIGALI_NEIGHBORHOODS[0],
+    [selectedNeighborhoodId]
+  );
 
   useEffect(() => {
     if (!open || catalogLoaded.current) return undefined;
@@ -178,19 +217,27 @@ export function CartDrawer({ open, onClose }) {
   };
 
   const handleOrderWhatsApp = () => {
-    const message = buildWhatsAppMessage(items, totalPrice);
+    playHaptic('pop');
+    const message = buildWhatsAppMessage(items, totalPrice, selectedNeighborhood, customerName);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
 
-    // Notify store owner via self-hosted whatsapp-web.js backend (fire-and-forget)
+    // Notify store owner via self-hosted backend if active
     fetch('/api/notify-owner', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items, totalPrice, totalProfit }),
-    }).catch(() => {/* non-critical – silently ignore */});
+      body: JSON.stringify({
+        items,
+        totalPrice,
+        totalProfit,
+        neighborhood: selectedNeighborhood.name,
+        customerName: customerName.trim()
+      })
+    }).catch(() => {});
 
     clearCart();
     setShowConfirm(false);
+    setShowReceiptPreview(false);
     onClose();
   };
 
@@ -213,24 +260,27 @@ export function CartDrawer({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-slate-200/80 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950"
+            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-slate-200/80 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-4 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="h-5 w-5 text-brand" />
+                <ShoppingBag className="h-5 w-5 text-[#0F5C45] dark:text-emerald-400" />
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                Your Basket
+                  Your Basket
                 </h2>
                 {totalItems > 0 && (
-                  <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
+                  <span className="rounded-full bg-[#E9F3EF] dark:bg-emerald-950 px-2.5 py-0.5 text-xs font-bold text-[#0F5C45] dark:text-emerald-300">
                     {totalItems}
                   </span>
                 )}
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  playHaptic('pop');
+                  onClose();
+                }}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
                 aria-label="Close cart"
               >
@@ -238,20 +288,26 @@ export function CartDrawer({ open, onClose }) {
               </button>
             </div>
 
-            {/* Items */}
-            <div className="flex-1 overflow-y-auto px-5 py-4">
+            {/* Items & Agaseke Delivery Section */}
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
               {items.length === 0 ? (
                 <div className="space-y-6">
                   <div className="rounded-2xl bg-[#E9F3EF] p-5 dark:bg-emerald-950/40">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0F5C45] shadow-sm dark:bg-slate-900 dark:text-emerald-300">
                       <ShoppingBag className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-4 font-display text-2xl text-[#26392c] dark:text-white">Let’s start your basket.</h3>
+                    <h3 className="mt-4 font-display text-2xl text-[#26392c] dark:text-white">Your basket is empty.</h3>
                     <p className="mt-1 text-xs leading-5 text-[#657165] dark:text-slate-300">
-                      Add a quick pick below or browse all the shelves. We’ll confirm your order with you on WhatsApp.
+                      Explore fresh groceries, Rwandan snacks, and daily home essentials.
                     </p>
+                    <Link
+                      to="/products"
+                      onClick={onClose}
+                      className="btn-primary mt-5 inline-flex items-center gap-2 text-xs"
+                    >
+                      Browse the shelves <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
-
                   <CartRecommendations
                     currentTime={currentTime}
                     moment={shoppingMoment}
@@ -262,82 +318,138 @@ export function CartDrawer({ open, onClose }) {
                     source={catalogSource}
                     onAdd={addQuickPick}
                   />
-
-                  <Link to="/products" onClick={onClose} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F5C45] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0F5C45]">
-                    Browse the full shop <ArrowRight className="h-4 w-4" />
-                  </Link>
                 </div>
               ) : (
-                <div className="space-y-6">
+                <div className="space-y-5">
+                  {/* Agaseke Neighborhood Delivery Estimator */}
+                  <div className="rounded-2xl border border-[#0F5C45]/20 bg-[#F7FAF8] p-3.5 dark:border-white/10 dark:bg-slate-900">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0F5C45] dark:text-emerald-300">
+                        <MapPin className="w-3.5 h-3.5 text-[#F28C28]" />
+                        Delivery Destination:
+                      </span>
+                      <span className="text-[10px] font-bold text-[#F28C28]">
+                        {selectedNeighborhood.fare}
+                      </span>
+                    </div>
+
+                    <div className="relative">
+                      <select
+                        value={selectedNeighborhoodId}
+                        onChange={(e) => {
+                          playHaptic('click');
+                          setSelectedNeighborhoodId(e.target.value);
+                        }}
+                        className="w-full appearance-none rounded-xl border border-[#0F5C45]/20 bg-white dark:bg-slate-800 dark:border-white/10 px-3 py-2 text-xs font-semibold text-[#15392f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F5C45]"
+                      >
+                        {KIGALI_NEIGHBORHOODS.map((n) => (
+                          <option key={n.id} value={n.id}>
+                            {n.name} — {n.time}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-slate-400" />
+                    </div>
+
+                    <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>Estimated delivery:</span>
+                      <span className="font-bold text-[#0F5C45] dark:text-emerald-300">{selectedNeighborhood.time}</span>
+                    </div>
+                  </div>
+
+                  {/* Optional Customer Name Input */}
+                  <div className="px-1">
+                    <input
+                      type="text"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="Your name for the order (optional)"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-white focus:border-[#0F5C45] focus:outline-none"
+                    />
+                  </div>
+
+                  {/* Cart Items List */}
                   <ul className="space-y-3">
                     {items.map((item) => (
                       <li
                         key={item.id}
-                        className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900/50"
+                        className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/50"
                       >
-                      <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
-                        <img
-                          src={item.imageUrl || PLACEHOLDER_IMAGE}
-                          alt={item.name}
-                          className="h-full w-full object-contain p-1"
-                          onError={(event) => {
-                            const fallback = item.imageFallbackUrl || PLACEHOLDER_IMAGE;
-                            if (event.currentTarget.getAttribute('src') !== fallback) {
-                              event.currentTarget.src = fallback;
-                            }
-                          }}
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-sm font-semibold leading-tight text-slate-900 dark:text-white">
-                            {item.name}
-                          </h3>
-                          <button
-                            type="button"
-                            onClick={() => removeItem(item.id)}
-                            className="flex-shrink-0 rounded-lg p-1 text-slate-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/30"
-                            aria-label={`Remove ${item.name}`}
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
+                        <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-white dark:bg-slate-800">
+                          <img
+                            src={item.imageUrl || PLACEHOLDER_IMAGE}
+                            alt={item.name}
+                            className="h-full w-full object-contain p-1"
+                            loading="lazy"
+                            decoding="async"
+                            onError={(event) => {
+                              const fallback = item.imageFallbackUrl || PLACEHOLDER_IMAGE;
+                              if (event.currentTarget.getAttribute('src') !== fallback) {
+                                event.currentTarget.src = fallback;
+                              }
+                            }}
+                          />
                         </div>
-                        {Number(item.price) > 0 && (
-                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                            RWF {Number(item.price).toLocaleString()} each
-                          </p>
-                        )}
-                        <div className="mt-1 flex items-center justify-between">
-                          <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+                        <div className="flex flex-1 flex-col justify-between">
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="text-xs font-bold leading-tight text-slate-900 dark:text-white">
+                              {item.name}
+                            </h3>
                             <button
                               type="button"
-                              onClick={() => updateQty(item.id, item.qty - 1)}
-                              disabled={item.qty <= 1}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-l-lg text-slate-500 transition hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-700"
+                              onClick={() => {
+                                playHaptic('pop');
+                                removeItem(item.id);
+                              }}
+                              className="flex-shrink-0 rounded-lg p-1 text-slate-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/30"
+                              aria-label={`Remove ${item.name}`}
                             >
-                              <Minus className="h-3 w-3" />
-                            </button>
-                            <span className="min-w-[1.5rem] text-center text-xs font-semibold text-slate-900 dark:text-white">
-                              {item.qty}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => updateQty(item.id, item.qty + 1)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-r-lg text-slate-500 transition hover:bg-slate-100 dark:hover:bg-slate-700"
-                            >
-                              <Plus className="h-3 w-3" />
+                              <Trash2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
                           {Number(item.price) > 0 && (
-                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                              RWF {(Number(item.price) * item.qty).toLocaleString()}
-                            </span>
+                            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                              RWF {Number(item.price).toLocaleString()} each
+                            </p>
                           )}
+                          <div className="mt-1 flex items-center justify-between">
+                            <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  playHaptic('click');
+                                  updateQty(item.id, item.qty - 1);
+                                }}
+                                disabled={item.qty <= 1}
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-l-lg text-slate-500 transition hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-700"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span className="min-w-[1.5rem] text-center text-xs font-bold text-slate-900 dark:text-white">
+                                {item.qty}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  playHaptic('click');
+                                  updateQty(item.id, item.qty + 1);
+                                }}
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-r-lg text-slate-500 transition hover:bg-slate-100 dark:hover:bg-slate-700"
+                              >
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
+                            {Number(item.price) > 0 && (
+                              <span className="text-xs font-bold text-[#0F5C45] dark:text-emerald-300">
+                                RWF {(Number(item.price) * item.qty).toLocaleString()}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
                       </li>
                     ))}
                   </ul>
+
                   <CartRecommendations
                     currentTime={currentTime}
                     moment={shoppingMoment}
@@ -352,39 +464,152 @@ export function CartDrawer({ open, onClose }) {
               )}
             </div>
 
-            {/* Footer */}
+            {/* Footer with Subtotal & WhatsApp Ordering */}
             {items.length > 0 && (
-              <div className="border-t border-slate-200/80 px-5 py-4 dark:border-slate-800">
+              <div className="border-t border-slate-200/80 px-5 py-4 dark:border-slate-800 bg-[#fbfdfc] dark:bg-slate-900/60">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
-                    {totalItems} item{totalItems !== 1 ? 's' : ''} in your cart
-                  </span>
-                  {totalPrice > 0 && (
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">
-                      RWF {totalPrice.toLocaleString()}
+                  <div className="text-left">
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">
+                      {totalItems} item{totalItems !== 1 ? 's' : ''} in basket
                     </span>
+                    <span className="text-[10px] text-[#0F5C45] dark:text-emerald-300 font-bold">
+                      {selectedNeighborhood.name}
+                    </span>
+                  </div>
+                  {totalPrice > 0 && (
+                    <div className="text-right">
+                      <span className="block text-[10px] uppercase font-bold text-slate-400">Total Basket</span>
+                      <span className="text-base font-extrabold text-[#0F5C45] dark:text-white font-mono">
+                        RWF {totalPrice.toLocaleString()}
+                      </span>
+                    </div>
                   )}
                 </div>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playHaptic('click');
+                      setShowReceiptPreview((v) => !v);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0F5C45]/20 bg-white px-3.5 py-3 text-xs font-bold text-[#0F5C45] hover:bg-[#E9F3EF] dark:border-white/15 dark:bg-slate-800 dark:text-emerald-200 transition"
+                    title="View printable receipt preview"
+                  >
+                    <FileText className="h-4 w-4" />
+                    <span>Receipt</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playHaptic('pop');
+                      setShowConfirm(true);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1ebe57] hover:shadow-md"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Order via WhatsApp</span>
+                  </button>
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => setShowConfirm(true)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe57] hover:shadow-md"
+                  onClick={() => {
+                    playHaptic('pop');
+                    clearCart();
+                  }}
+                  className="mt-2.5 w-full text-center text-[11px] font-semibold text-slate-400 transition hover:text-red-500"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  Order on WhatsApp
-                </button>
-                <button
-                  type="button"
-                  onClick={clearCart}
-                  className="mt-2 w-full text-center text-xs font-medium text-slate-400 transition hover:text-red-500"
-                >
-                  Clear cart
+                  Clear basket
                 </button>
               </div>
             )}
           </motion.aside>
 
-          {/* Confirmation popup */}
+          {/* Artisan Paper Receipt Slip Modal */}
+          <AnimatePresence>
+            {showReceiptPreview && (
+              <motion.div
+                className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setShowReceiptPreview(false)}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 15 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 15 }}
+                  className="w-full max-w-sm rounded-2xl bg-[#fffef9] p-6 text-[#142d22] shadow-2xl border border-[#e5dfd0] font-mono text-xs relative"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {/* Receipt Header */}
+                  <div className="text-center border-b border-dashed border-[#c5bfae] pb-4">
+                    <p className="font-black text-sm uppercase tracking-wider text-[#0F5C45]">Boutique La Différence</p>
+                    <p className="text-[10px] text-slate-500">Zindiro, Kigali · Near SP Station</p>
+                    <p className="text-[10px] text-slate-500">+250 794 018 454</p>
+                    <p className="mt-2 text-[10px] text-slate-400">{currentTime.toLocaleString('en-GB')}</p>
+                    {customerName && <p className="mt-1 font-bold text-xs">Customer: {customerName}</p>}
+                  </div>
+
+                  {/* Receipt Items */}
+                  <div className="py-4 space-y-1.5 border-b border-dashed border-[#c5bfae] max-h-60 overflow-y-auto">
+                    {items.map((item) => (
+                      <div key={item.id} className="flex justify-between items-start text-[11px]">
+                        <span className="truncate pr-2">{item.name} × {item.qty}</span>
+                        <span className="shrink-0 font-bold">
+                          RWF {(Number(item.price) * item.qty).toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Receipt Totals & Destination */}
+                  <div className="py-3 space-y-1 text-xs">
+                    <div className="flex justify-between font-bold text-sm text-[#0F5C45]">
+                      <span>GRAND TOTAL:</span>
+                      <span>RWF {totalPrice.toLocaleString()}</span>
+                    </div>
+                    <div className="mt-2 text-[10px] text-slate-600 flex justify-between">
+                      <span>Destination:</span>
+                      <span className="font-bold">{selectedNeighborhood.name}</span>
+                    </div>
+                    <div className="text-[10px] text-slate-600 flex justify-between">
+                      <span>Delivery est.:</span>
+                      <span>{selectedNeighborhood.time}</span>
+                    </div>
+                  </div>
+
+                  {/* Receipt Footer */}
+                  <div className="pt-3 border-t border-dashed border-[#c5bfae] text-center text-[10px] text-slate-500 space-y-1">
+                    <p>MTN MoMo & Airtel Money accepted</p>
+                    <p className="italic handwritten-note text-base text-[#F28C28]">Murakoze cyane!</p>
+                  </div>
+
+                  <div className="mt-5 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowReceiptPreview(false)}
+                      className="flex-1 rounded-xl border border-slate-300 py-2 text-xs font-bold text-slate-600"
+                    >
+                      Close Slip
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleOrderWhatsApp}
+                      className="flex-1 rounded-xl bg-[#25D366] text-white py-2 text-xs font-bold flex items-center justify-center gap-1.5"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Send Order
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* WhatsApp Order Dispatch Confirmation */}
           <AnimatePresence>
             {showConfirm && (
               <motion.div
@@ -407,18 +632,18 @@ export function CartDrawer({ open, onClose }) {
                       <MessageCircle className="h-6 w-6 text-[#25D366]" />
                     </div>
                     <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
-                      Send Order via WhatsApp
+                      Confirm WhatsApp Dispatch
                     </h3>
-                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                      You will be redirected to WhatsApp to complete your order. The store will confirm availability and total price.
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      We will open WhatsApp with your itemized basket and delivery destination for <strong className="text-[#0F5C45] dark:text-emerald-300">{selectedNeighborhood.name}</strong>.
                     </p>
 
                     {/* Order preview */}
                     <div className="mt-4 w-full rounded-xl bg-slate-50 p-3 text-left dark:bg-slate-800/50">
-                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        Order Preview
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        Basket Breakdown ({totalItems} items)
                       </p>
-                      <ul className="space-y-1">
+                      <ul className="space-y-1 max-h-36 overflow-y-auto">
                         {items.map((item) => (
                           <li
                             key={item.id}
@@ -432,29 +657,29 @@ export function CartDrawer({ open, onClose }) {
                             )}
                           </li>
                         ))}
-                        {totalPrice > 0 && (
-                          <li className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-xs font-bold text-slate-900 dark:border-slate-700 dark:text-white">
-                            <span>Total</span>
-                            <span>RWF {totalPrice.toLocaleString()}</span>
-                          </li>
-                        )}
                       </ul>
+                      {totalPrice > 0 && (
+                        <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-xs font-bold text-slate-900 dark:border-slate-700 dark:text-white">
+                          <span>Total</span>
+                          <span>RWF {totalPrice.toLocaleString()}</span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="mt-5 flex w-full gap-2">
                       <button
                         type="button"
                         onClick={() => setShowConfirm(false)}
-                        className="flex-1 rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                        className="flex-1 rounded-full border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                       >
-                        Cancel
+                        Back
                       </button>
                       <button
                         type="button"
                         onClick={handleOrderWhatsApp}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1ebe57]"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1ebe57]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" />
+                        <MessageCircle className="h-4 w-4" />
                         Send Order
                       </button>
                     </div>

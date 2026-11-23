@@ -189,6 +189,13 @@ export function HomePage({ onOpenCart }) {
     window.setTimeout(() => setAddedId(null), 1200);
   };
 
+  const kigaliGreeting = useMemo(() => {
+    const hour = currentTime.getHours();
+    if (hour >= 5 && hour < 12) return 'Mwaramutse · Good morning from Zindiro';
+    if (hour >= 12 && hour < 17) return 'Mwiriwe · Good afternoon from Zindiro';
+    return 'Mwiriwe neza · Good evening from Zindiro';
+  }, [currentTime]);
+
   const handleAddMomentBasket = () => {
     momentPicks.forEach(handleAddToCart);
     onOpenCart?.();
@@ -196,6 +203,27 @@ export function HomePage({ onOpenCart }) {
 
   return (
     <div className="pb-12">
+      {/* Ambient Kigali Vibe & Cultural Greeting Bar */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0F5C45]/15 bg-[#E9F3EF]/70 px-4 py-2.5 text-xs font-semibold text-[#0F5C45] backdrop-blur-sm dark:border-emerald-900/40 dark:bg-emerald-950/40 dark:text-emerald-200 shadow-sm">
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+          </span>
+          <span>{kigaliGreeting}</span>
+          <span className="opacity-40">&bull;</span>
+          <span className="font-mono text-[11px] text-[#0B4536] dark:text-emerald-300">
+            {formatKigaliTime(currentTime)}
+          </span>
+        </div>
+        <div className="flex items-center gap-3 text-[11px]">
+          <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[#0F5C45] shadow-xs dark:bg-emerald-900/50 dark:text-emerald-200 font-bold">
+            Near SP Station
+          </span>
+          <span className="text-[#4e645c] dark:text-slate-300">Open Daily 8:00 AM – 10:30 PM</span>
+        </div>
+      </div>
+
       <section className="relative isolate overflow-hidden rounded-[2rem] border border-[#dce9e3] bg-white shadow-[0_26px_70px_-52px_rgba(15,61,47,0.42)]">
         <div className="grid md:grid-cols-[1.02fr_0.98fr]">
           <motion.div
@@ -473,16 +501,38 @@ export function HomePage({ onOpenCart }) {
           { icon: MessageCircle, title: 'Order on WhatsApp', text: 'We confirm your items directly' },
           { icon: BadgeCheck, title: 'Availability confirmed', text: 'We’ll check your picks on WhatsApp' }
         ].map((item) => (
-          <div key={item.title} className="flex items-center gap-3 rounded-2xl border border-[#e8e7df] bg-[#fffefa] px-4 py-4 shadow-[0_10px_28px_-24px_rgba(15,23,42,0.4)]">
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#E9F3EF] text-[#0F5C45]">
+          <div key={item.title} className="flex items-center gap-3 rounded-2xl border border-[#e8e7df] bg-[#fffefa] px-4 py-4 shadow-[0_10px_28px_-24px_rgba(15,23,42,0.4)] dark:border-slate-800 dark:bg-slate-900">
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#E9F3EF] text-[#0F5C45] dark:bg-emerald-950 dark:text-emerald-300">
               <item.icon className="h-4 w-4" />
             </span>
             <span>
-              <span className="block text-xs font-bold text-[#293c2f]">{item.title}</span>
-              <span className="mt-0.5 block text-[11px] text-slate-500">{item.text}</span>
+              <span className="block text-xs font-bold text-[#293c2f] dark:text-white">{item.title}</span>
+              <span className="mt-0.5 block text-[11px] text-slate-500 dark:text-slate-400">{item.text}</span>
             </span>
           </div>
         ))}
+      </section>
+
+      {/* Express Motorcycle Courier Callout */}
+      <section className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#F28C28]/25 bg-gradient-to-r from-[#fff8f0] to-[#fff3e5] p-4 text-[#8a4a12] shadow-sm dark:border-amber-900/30 dark:from-amber-950/30 dark:to-[#17221b] dark:text-amber-200">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F28C28] text-white font-bold text-lg shadow-sm">
+            ⚡
+          </span>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#d66e10] dark:text-amber-300">Express Kigali Courier Delivery</p>
+            <p className="text-xs sm:text-sm font-medium">Fast motorcycle courier to Zindiro, Kimironko, Nyarutarama, Gishushu & Remera.</p>
+          </div>
+        </div>
+        <a
+          href={`${WHATSAPP_URL}?text=${encodeURIComponent('Hello! I would like to check home delivery to my neighborhood.')}`}
+          target="_blank"
+          rel="noreferrer"
+          className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#0F5C45] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0B4536]"
+        >
+          <span>Ask Delivery</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
       </section>
 
       <section className="mt-12 sm:mt-16">

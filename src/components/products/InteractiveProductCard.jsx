@@ -59,6 +59,7 @@ export function InteractiveProductCard({
                 alt={product.imageAlt || product.name}
                 className="h-full w-full object-contain p-4"
                 loading="lazy"
+                decoding="async"
                 onError={handleImageError}
               />
             ) : (

@@ -1,3 +1,5 @@
+let cachedCatalogPromise = null;
+
 async function readProducts(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Product catalog request failed (${response.status}).`);
@@ -10,9 +12,10 @@ async function readProducts(url) {
 
 let snapshotWarningLogged = false;
 
-export async function loadProductCatalog() {
+async function fetchCatalogInternal() {
   try {
-    return { products: await readProducts('/api/products'), source: 'live' };
+    const products = await readProducts('/api/products');
+    return { products, source: 'live' };
   } catch (liveError) {
     if (liveError?.name === 'AbortError') throw liveError;
 
@@ -31,4 +34,22 @@ export async function loadProductCatalog() {
       throw error;
     }
   }
+}
+
+/**
+ * Loads the product catalog with in-memory singleton promise caching
+ * to prevent redundant fetches across routes and components.
+ */
+export function loadProductCatalog() {
+  if (!cachedCatalogPromise) {
+    cachedCatalogPromise = fetchCatalogInternal();
+  }
+  return cachedCatalogPromise;
+}
+
+/**
+ * Invalidate cache if a manual refresh is requested
+ */
+export function invalidateProductCatalogCache() {
+  cachedCatalogPromise = null;
 }

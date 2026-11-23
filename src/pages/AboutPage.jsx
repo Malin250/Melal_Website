@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, HeartHandshake, MapPin, MessageCircle, ShoppingBag, Store } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, HeartHandshake, MapPin, MessageCircle, ShoppingBag, Sparkles, Store } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const DIRECTIONS_URL = 'https://www.google.com/maps/place/34CQ%2BG77,+KG+11+Ave,+Kigali/@-1.9286798,30.1381128,17z';
@@ -84,32 +84,38 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-3 xl:grid-cols-12">
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
             icon: MapPin,
             eyebrow: 'Close to home',
             title: 'Proudly in Zindiro',
-            text: 'A neighborhood store serving Kigali with convenient access and reliable hours.'
+            text: 'A neighborhood store serving Kigali with convenient access near the SP station and reliable daily hours.'
           },
           {
             icon: ShoppingBag,
             eyebrow: 'Everyday essentials',
-            title: 'More for daily life',
-            text: 'Explore the updated selection across seven product departments.'
+            title: 'Curated Shelves',
+            text: 'Explore our updated selection across seven departments: fresh breakfast, pantry staples, and baby care.'
           },
           {
             icon: HeartHandshake,
             eyebrow: 'Personal service',
-            title: 'A real local team',
-            text: 'Build your basket online and we will confirm your order with you on WhatsApp.'
+            title: 'Real Local Team',
+            text: 'Build your basket online and our storekeepers will confirm every detail with you directly on WhatsApp.'
+          },
+          {
+            icon: Sparkles,
+            eyebrow: 'Seamless & Fair',
+            title: 'Transparent MoMo',
+            text: 'Clear pricing in Rwandan Francs with fast MTN Mobile Money, Airtel Money, and Cash on Delivery.'
           }
         ].map((item, index) => (
-          <article key={item.title} className={`rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] p-5 dark:border-slate-800 dark:bg-slate-900 ${index === 0 ? 'xl:col-span-5 xl:translate-y-4' : index === 1 ? 'xl:col-span-3 xl:-translate-y-3' : 'xl:col-span-4 xl:translate-y-6'}`}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9F3EF] text-[#0F5C45]">
+          <article key={item.title} className={`rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] p-5 dark:border-slate-800 dark:bg-slate-900 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${index % 2 === 1 ? 'sm:translate-y-2' : ''}`}>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9F3EF] text-[#0F5C45] dark:bg-emerald-950 dark:text-emerald-300">
               <item.icon className="h-4 w-4" />
             </span>
-            <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.15em] text-[#0F5C45]">{item.eyebrow}</p>
+            <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.15em] text-[#0F5C45] dark:text-emerald-300">{item.eyebrow}</p>
             <h3 className="mt-1 font-display text-xl text-[#26392c] dark:text-white">{item.title}</h3>
             <p className="mt-2 text-xs leading-5 text-[#6c766c] dark:text-slate-400">{item.text}</p>
           </article>

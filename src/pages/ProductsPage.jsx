@@ -14,6 +14,7 @@ import { useCart } from '../context/CartContext.jsx';
 import { InteractiveProductCard } from '../components/products/InteractiveProductCard.jsx';
 import { loadProductCatalog } from '../utils/productCatalog.js';
 import { normalizeSearchText } from '../utils/productSearch.js';
+import { playHaptic } from '../utils/audioHaptics.js';
 
 function formatPrice(value) {
   return `RWF ${Number(value).toLocaleString()}`;
@@ -222,6 +223,7 @@ export function ProductsPage() {
   };
 
   const handleAddToCart = (product) => {
+    playHaptic('pop');
     addItem({
       id: product.id,
       name: product.name,
@@ -456,6 +458,31 @@ export function ProductsPage() {
               </motion.div>
             )}
           </AnimatePresence>
+          {/* Quick Curated Filter Chips */}
+          <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 pt-2 text-xs [scrollbar-width:none]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F5C45] dark:text-emerald-300 shrink-0 mr-1">
+              Quick Aisles:
+            </span>
+            {[
+              { label: 'Under RWF 2,000', apply: () => { setMaxPrice('2000'); setMinPrice(''); } },
+              { label: 'Drinks & Milk', apply: () => { setSelectedCategories(['drinks & beverages']); } },
+              { label: 'Rwandan Coffee & Tea', apply: () => { setSelectedCategories(['tea, coffee & hot beverages']); } },
+              { label: 'Biscuits & Snacks', apply: () => { setSelectedCategories(['biscuits, snacks & confectionery']); } },
+              { label: 'Pantry & Staples', apply: () => { setSelectedCategories(['cereals & staples', 'spreads, sauces & pantry']); } }
+            ].map((pill) => (
+              <button
+                key={pill.label}
+                type="button"
+                onClick={() => {
+                  playHaptic('click');
+                  pill.apply();
+                }}
+                className="shrink-0 rounded-full border border-[#0F5C45]/15 bg-[#F4F8F6] dark:bg-slate-800 dark:border-white/10 dark:text-slate-200 px-3 py-1 font-semibold text-[#0F5C45] hover:bg-[#E9F3EF] hover:border-[#0F5C45] transition text-[11px]"
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

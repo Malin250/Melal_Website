@@ -172,12 +172,61 @@ export function ContactPage() {
         </div>
       </section>
 
+      {/* Kigali Neighborhood Delivery Guide */}
+      <section className="rounded-[1.5rem] border border-[#0F5C45]/20 bg-gradient-to-br from-[#E9F3EF]/60 to-[#fff8f0] p-5 dark:border-white/10 dark:from-emerald-950/30 dark:to-slate-900 sm:p-6 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F5C45] dark:text-emerald-300">Fast Doorstep Dispatch</p>
+            <h2 className="mt-0.5 font-display text-2xl text-[#26392c] dark:text-white">Kigali Neighborhood Courier Guide</h2>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-slate-800 px-3 py-1 text-xs font-bold text-[#0F5C45] dark:text-emerald-300 border border-[#0F5C45]/15 dark:border-white/10">
+            🛵 Dedicated Moto Couriers
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { zone: 'Zindiro & Bumbogo', time: '15–20 mins', fare: 'Free (orders > 10k RWF)', highlight: true },
+            { zone: 'Kimironko & Kibagabaga', time: '20–30 mins', fare: 'Est. ~1,000 RWF' },
+            { zone: 'Nyarutarama & Remera', time: '30–40 mins', fare: 'Est. ~1,500 RWF' },
+            { zone: 'Kacyiru, Kiyovu & City Center', time: '40–55 mins', fare: 'Est. ~2,000 RWF' }
+          ].map((item) => (
+            <div key={item.zone} className={`rounded-xl p-3.5 border transition ${item.highlight ? 'bg-[#0F5C45] text-white border-[#0F5C45]' : 'bg-white dark:bg-slate-800/80 text-[#26392c] dark:text-white border-[#0F5C45]/10 dark:border-white/10'}`}>
+              <p className={`text-xs font-bold ${item.highlight ? 'text-emerald-100' : 'text-[#0F5C45] dark:text-emerald-300'}`}>{item.zone}</p>
+              <p className="mt-1 font-display text-lg leading-tight">{item.time}</p>
+              <p className={`mt-1 text-[11px] font-medium ${item.highlight ? 'text-white/80' : 'text-slate-500 dark:text-slate-400'}`}>{item.fare}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <details className="group rounded-[1.5rem] border border-[#e8e7df] bg-[#fffefa] p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
         <summary className="cursor-pointer list-none text-sm font-bold text-[#26392c] marker:hidden dark:text-white">
           Have a different question? <span className="font-normal text-[#6c766c] dark:text-slate-400">Write us a custom WhatsApp message.</span>
           <ChevronDown className="float-right h-4 w-4 text-[#0F5C45] transition group-open:rotate-180" />
         </summary>
-        <form className="mt-5 grid gap-4 border-t border-[#eceee8] pt-5 sm:grid-cols-2" onSubmit={handleWhatsApp}>
+        <form className="mt-5 grid gap-4 border-t border-[#eceee8] dark:border-white/10 pt-5 sm:grid-cols-2" onSubmit={handleWhatsApp}>
+          <div className="sm:col-span-2">
+            <span className="block text-[11px] font-bold text-[#0F5C45] dark:text-emerald-300 uppercase tracking-wider mb-2">
+              Quick Question Topics:
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                'Do you currently have fresh milk & bread in stock?',
+                'Can I get an order delivered to Kimironko this afternoon?',
+                'I would like to inquire about bulk prices for an upcoming event.',
+                'Do you have Rwandan specialty coffee (Dormans / Gorilla)?'
+              ].map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => setMessage(topic)}
+                  className="rounded-full border border-[#0F5C45]/20 bg-[#F4F8F6] dark:bg-slate-800 dark:border-white/10 px-3 py-1 text-xs text-[#0F5C45] dark:text-emerald-200 hover:bg-[#E9F3EF] transition"
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+          </div>
           <label className="text-xs font-medium text-[#59645b] dark:text-slate-300">
             Your name
             <input id="name" name="name" type="text" required value={name} onChange={(event) => setName(event.target.value)} className="input-base mt-1" placeholder="Your full name" />
