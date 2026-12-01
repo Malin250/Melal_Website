@@ -1,0 +1,306 @@
+{
+  "DRK-001": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/AgahozoMineralWater1.5L800_0050792d-ec5d-4fbf-8746-2f7d6523baaf.jpg?v=1775492811&width=800",
+    "sourcePage": "https://murukali.com/collections/all-products/products/agahozo-mineral-water-1-5l",
+    "source": "Agahozo Mineral Water — Murukali.com",
+    "alt": "Agahozo packaged drinking water 1.5L plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-002": {
+    "match": "unresolved",
+    "reason": "Official and retailer pages confirm a 500mL variant, but no directly accessible photo was verified as the exact 500mL bottle rather than the 1.5L variant."
+  },
+  "DRK-003": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Inyange-Mineral-Water-L-murukali-com-115.jpg",
+    "sourcePage": "https://murukali.com/products/inyange-water-l",
+    "source": "Inyange Mineral Water 1L — Murukali.com",
+    "alt": "Inyange Natural Mineral Water 1L plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-004": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Untitleddesign38_68077e7a242e9.png",
+    "sourcePage": "https://www.findit.rw/products/inyange-drinking-water-500ml",
+    "source": "Findit Rwanda / Isokko — Inyange Drinking Water 500mL",
+    "alt": "Inyange Natural Mineral Water 500mL plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-005": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/01/128_6787bf7893138_compressed_261kb_10.png",
+    "sourcePage": "https://app.isokko.com/shop-item/10465/source-du-nil-packaged-drinking-water-15l",
+    "source": "Source du Nil Packaged Drinking Water 1.5L — Isokko",
+    "alt": "Nil packaged drinking water 1.5L plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-006": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/1_67efb75521436.jfif",
+    "sourcePage": "https://www.findit.rw/products/nil-mineral-water-1l",
+    "source": "Nil Mineral Water 1L — Findit Rwanda",
+    "alt": "Nil packaged drinking water 1L plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-007": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/NILMineralWater5L_6807abcf9d837_compressed_189kb_5.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11110/nil-mineral-water-5l",
+    "source": "NIL Mineral Water 5L — Isokko",
+    "alt": "Nil packaged drinking water 5L handled plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-008": {
+    "match": "unresolved",
+    "reason": "A 330mL Champ flavored-drink photo was found, but the source did not identify or visibly confirm the Ginger flavor."
+  },
+  "DRK-009": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/09/Screenshot_20250922-135138_68d1393a795d9.png",
+    "sourcePage": "https://app.isokko.com/shop-item/18098/coca-cola-15l",
+    "source": "Coca Cola 1.5L — Isokko",
+    "alt": "Coca-Cola Original Taste carbonated soft drink 1.5L PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-010": {
+    "imageUrl": "https://pub-810d40ebd5464e22a2939f7ad693ad30.r2.dev/products/freshtodaymarket.com/20f9c9278a18a6ae1b5fbe709e844343f86a9d17c518f755ca6d6fe7b5a7bcc7.webp",
+    "sourcePage": "https://www.findit.rw/products/coca-cola-500ml",
+    "source": "Coca-Cola 500mL — Findit Rwanda",
+    "alt": "Coca-Cola Original Taste carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "DRK-011": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/12/239_676ee016cc425.png",
+    "sourcePage": "https://app.isokko.com/shop-item/9920/cocacola-zero-sugar-500ml",
+    "source": "Coca-Cola Zero Sugar 500mL — Isokko",
+    "alt": "Coca-Cola Zero Sugar 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-012": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/11/Designsanstitre-2024-11-07T174848857_672ce1ccbad93_compressed_184kb_4.png",
+    "sourcePage": "https://app.isokko.com/shop-item/5581/fanta-citron-soft-drink-15l",
+    "source": "Simba Supermarket via Isokko — Fanta Citron 1.5L",
+    "alt": "Fanta Citron carbonated soft drink 1.5L PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-013": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Fantacitron500ml_6807eedf7f6b8.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11160/fanta-citron-500ml",
+    "source": "Isokko Rwanda — Fanta Citron 500mL",
+    "alt": "Fanta Citron carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-015": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Fanta-orange-500ml-plastic-murukali-com-5578_700x700.jpg?v=1744977185",
+    "sourcePage": "https://murukali.com/products/fanta-orange-plastic",
+    "source": "Fanta Orange 500mL Plastic Bottle — Murukali.com",
+    "alt": "Fanta Orange carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-016": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Fanta-orange-500ml-plastic-murukali-com-5578_700x700.jpg?v=1744977185",
+    "sourcePage": "https://murukali.com/products/fanta-orange-plastic",
+    "source": "Fanta Orange 500mL Plastic Bottle — Murukali.com",
+    "alt": "Fanta Orange carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-017": {
+    "imageUrl": "https://www.shoppi.cd/cdn/shop/files/ITM049901_Jeremy_9e72901f-28b4-4298-ac18-0a033d6cb743_1024x1024.jpg?v=1724323643",
+    "sourcePage": "https://www.shoppi.cd/products/fanta-anana-plastic-btl-1-5ltr",
+    "source": "Shoppi — Fanta Pineapple 1.5L",
+    "alt": "Fanta Pineapple carbonated soft drink 1.5L PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-018": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/10/FantaPineappleflavoreddrink500ml_6719791ba6ea3_compressed_22kb_0.jpg",
+    "sourcePage": "https://app.isokko.com/shop-item/4411/fanta-pineapple-flavored-drink-500ml",
+    "source": "Isokko Rwanda — Fanta Pineapple 500mL",
+    "alt": "Fanta Pineapple carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "DRK-022": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/01/103_6790858dd32d9.png",
+    "sourcePage": "https://app.isokko.com/shop-item/10645/mirinda-fruity-carbonated-mixed-berry-flavoured-drink-500ml",
+    "source": "Isokko Rwanda, verified against Crown Beverages Uganda — Mirinda Fruity 500mL",
+    "alt": "Uganda Mirinda Fruity mixed berry soda 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-023": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Mirinda-Orange-Soda-_-2L-Carbonated-Soft-Drink-Murukali.com-120509258.jpg?v=1755576479&width=800",
+    "sourcePage": "https://murukali.com/products/mirinda-orange-soda-2l-carbonated-soft-drink",
+    "source": "Mirinda Orange Soft Drink 2L — Murukali.com",
+    "alt": "Mirinda Orange carbonated soft drink 2L PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-033": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/09/Screenshot_20250923-022355_68d1f961786d3.png",
+    "sourcePage": "https://app.isokko.com/shop-item/18256/apple-malti-flavored-non-alcoholic-500ml",
+    "source": "Apple & Malti Flavored Non-Alcoholic 500mL — Isokko",
+    "alt": "Malti apple and malt flavoured non-alcoholic drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "DRK-034": {
+    "match": "unresolved",
+    "reason": "The catalog item is explicitly unbranded/general, so an exact brand and package match cannot be established."
+  },
+  "DRK-035": {
+    "match": "unresolved",
+    "reason": "No retailer or manufacturer photo was found that verifies Ambiance Orange in the exact 2L package."
+  },
+  "DRK-036": {
+    "match": "unresolved",
+    "reason": "No retailer or manufacturer photo was found that verifies Ambiance Orange in the exact 5L package."
+  },
+  "DRK-037": {
+    "match": "unresolved",
+    "reason": "Search results did not produce an exact Ambiance Passion 2L product-package photo."
+  },
+  "DRK-038": {
+    "match": "unresolved",
+    "reason": "Search results did not produce an exact Ambiance Passion 5L product-package photo."
+  },
+  "DRK-039": {
+    "match": "unresolved",
+    "reason": "Search results did not produce an exact Ambiance Strawberry 2L product-package photo."
+  },
+  "DRK-040": {
+    "match": "unresolved",
+    "reason": "Search results did not produce an exact Ambiance Strawberry 5L product-package photo."
+  },
+  "DRK-041": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/5008d1da-92e3-4cbd-a074-22af9fb0f600.jpg?v=1774288546&width=800",
+    "sourcePage": "https://murukali.com/rw/collections/hot-deals/products/sun-sip-concentrated-5l",
+    "source": "Sun-Sip Concentrated 5L — Murukali.com",
+    "alt": "Sun-Sip concentrated apple flavoured drink 5L handled plastic container",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "DRK-042": {
+    "match": "unresolved",
+    "reason": "A 5L Sun-Sip variant page lists Mango, but its accessible product image shows the Apple package rather than Mango."
+  },
+  "DRK-043": {
+    "match": "unresolved",
+    "reason": "The only exact-flavor Sun-Sip Strawberry photo found is a 3L container, not the required 5L package."
+  },
+  "DRK-044": {
+    "match": "unresolved",
+    "reason": "No exact Kalungi Apple 1L package photo was found; search results only established the product name in certification data."
+  },
+  "DRK-045": {
+    "match": "unresolved",
+    "reason": "No exact Kalungi Strawberry 1L package photo was found."
+  },
+  "DRK-046": {
+    "match": "unresolved",
+    "reason": "No exact Kalungi Strawberry 2L package photo was found; similarly named Karungi listings were not accepted as the same brand."
+  },
+  "DRK-047": {
+    "match": "unresolved",
+    "reason": "No exact Nice Day passion drink 1L package photo was found."
+  },
+  "DRK-050": {
+    "match": "unresolved",
+    "reason": "The exact Savanah Strawberry 5L photo found is labeled as a ready-to-drink fruit drink, while the catalog classifies this SKU as a syrup/concentrate; package form is not an exact match."
+  },
+  "DRK-051": {
+    "match": "unresolved",
+    "reason": "The available 1L Heaven package photo says passion fruit drink rather than syrup, so the requested package form was not verified."
+  },
+  "DRK-052": {
+    "imageUrl": "https://honestsupermarket.com/uploads/cloudinary-migration/107aa07c9b47c655e433b948a75ef944a4b0e4b63be0823cd21b8ab98f913d96.png",
+    "sourcePage": "https://www.nhonestsupermarket.com/products/evervess-tonic-carbonated-soft-drink-500ml",
+    "source": "EVERVESS Tonic Carbonated Soft Drink 500mL — N.Honest Supermarket",
+    "alt": "Evervess Tonic carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-053": {
+    "imageUrl": "https://pub-810d40ebd5464e22a2939f7ad693ad30.r2.dev/products/app.isokko.com/679b55de8052c6a3d5417d2e4cf990315dec7a22b54110e278edd42e75111a9b.webp",
+    "sourcePage": "https://www.findit.rw/products/vitalo-sparkling-water-500ml",
+    "source": "Vitalo Sparkling Water 500mL — Findit Rwanda",
+    "alt": "Vital'O Eau Gazeuse sparkling water 50cL green glass bottle",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "DRK-055": {
+    "imageUrl": "https://kanis.rw/storage/app/public/product/2024-08-07-66b31cc117d62.png",
+    "sourcePage": "https://kanis.rw/product/del-monte-mango-juice-blend-1l",
+    "source": "Del Monte Mango Juice Blend 1L — Kanis Rwanda",
+    "alt": "Del Monte Mango Juice Blend 1L carton",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-056": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Del-Monte-Mixed-Berry-Juice-1L-Murukali.com-56207371_667x700.jpg?v=1752691758",
+    "sourcePage": "https://murukali.com/products/del-monte-mixed-berry-juice-1l",
+    "source": "Del Monte Mixed Berry Juice 1L — Murukali.com",
+    "alt": "Del Monte Quality Mixed Berries Juice Blend 1L carton",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-057": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/DelMonteAppleJuiceBlend1L_6807e10f4d75f.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11139/del-monte-apple-juice-blend-1l",
+    "source": "Del Monte Apple Juice Blend 1L — Isokko",
+    "alt": "Del Monte Quality 100% Pure Apple Juice 1L carton",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-058": {
+    "imageUrl": "https://kanis.rw/storage/app/public/product/2024-08-07-66b31cc117d62.png",
+    "sourcePage": "https://kanis.rw/product/del-monte-mango-juice-blend-1l",
+    "source": "Del Monte Mango Juice Blend 1L — Kanis Rwanda",
+    "alt": "Del Monte Quality Mango Juice Blend 1L carton",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-059": {
+    "match": "unresolved",
+    "reason": "An Orange Smoothie with Milk 500mL photo was found, but the package brand is spelled Fruiticana rather than the catalog's Fruticana, so the exact-brand rule was not met."
+  },
+  "DRK-060": {
+    "match": "unresolved",
+    "reason": "A Yellow Smoothie 500mL photo was found, but the package brand is spelled Fruiticana rather than the catalog's Fruticana, so the exact-brand rule was not met."
+  },
+  "DRK-062": {
+    "imageUrl": "https://honestsupermarket.com/uploads/cloudinary-migration/8367a859268a5bbbe275c01e6d91f643b9daac34a9acebb9b99ab2d86b97c8ce.png",
+    "sourcePage": "https://www.nhonestsupermarket.com/products/inyange-apple-juice-250ml",
+    "source": "Inyange Apple Juice 250mL — N.Honest Supermarket",
+    "alt": "Inyange Apple fruit-based soft drink 250mL carton",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-065": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/InyangemangoJuice250ml_680783654def0.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11062/inyange-mango-juice-250ml",
+    "source": "Inyange Mango Juice 250mL — Isokko",
+    "alt": "Inyange Mango fruit-based soft drink 250mL carton",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-067": {
+    "match": "unresolved",
+    "reason": "The catalog supplies neither a flavor nor a package size beyond Standard, so an exact Jambo product match cannot be claimed."
+  },
+  "DRK-068": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/12/76_6761c27d8404a_compressed_578kb_10.png",
+    "sourcePage": "https://app.isokko.com/shop-item/9410/inyange-uht-whole-milk-1l",
+    "source": "Inyange UHT Whole Milk 1L — Isokko",
+    "alt": "Inyange Whole Milk long-life UHT milk 1L carton",
+    "match": "matched",
+    "whiteBackground": true
+  }
+}

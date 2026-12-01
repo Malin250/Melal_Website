@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Boutique La Différence shop interior</title>
+  <desc id="desc">A warm, realistic illustrated view of a compact neighborhood shop with fridges, shelves, a central staples island and a protected checkout.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#193d32"/><stop offset="1" stop-color="#0c211a"/></linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#536e5d"/><stop offset="1" stop-color="#1d3328"/></linearGradient>
+    <linearGradient id="fridge" x1="0" x2="1"><stop stop-color="#223b4b"/><stop offset=".52" stop-color="#8db8b7"/><stop offset="1" stop-color="#172c39"/></linearGradient>
+    <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#754525"/><stop offset=".5" stop-color="#bd7b3f"/><stop offset="1" stop-color="#51301e"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7ffff" stop-opacity=".84"/><stop offset=".5" stop-color="#7ec8ca" stop-opacity=".2"/><stop offset="1" stop-color="#193d43" stop-opacity=".8"/></linearGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+  <path d="M0 570 1600 470v530H0Z" fill="url(#floor)"/>
+  <path d="m0 760 1600-172M0 900l1600-178M250 570l-80 430M580 550l30 450M980 520l110 480M1330 495l260 430" fill="none" stroke="#b4cfb8" stroke-opacity=".15" stroke-width="5"/>
+  <ellipse cx="795" cy="782" rx="620" ry="120" fill="#07130e" opacity=".5" filter="url(#shadow)"/>
+  <!-- back wall shelves -->
+  <g transform="translate(390 130)">
+    <rect width="620" height="290" rx="18" fill="#102a20" stroke="#e8bc70" stroke-opacity=".28" stroke-width="8"/>
+    <g fill="url(#wood)"><rect x="24" y="48" width="572" height="18" rx="8"/><rect x="24" y="130" width="572" height="18" rx="8"/><rect x="24" y="212" width="572" height="18" rx="8"/></g>
+    <g fill="#f1c35d"><rect x="48" y="74" width="42" height="54" rx="6"/><rect x="106" y="75" width="35" height="53" rx="6" fill="#e98c45"/><rect x="160" y="78" width="50" height="50" rx="6" fill="#df6c58"/><rect x="228" y="73" width="39" height="55" rx="6" fill="#77b87d"/><rect x="286" y="78" width="62" height="50" rx="6" fill="#ebd899"/><rect x="376" y="73" width="48" height="55" rx="6" fill="#8cb4d0"/><rect x="445" y="74" width="36" height="54" rx="6" fill="#e07b62"/><rect x="501" y="78" width="60" height="50" rx="6" fill="#e6b24d"/></g>
+    <g fill="#f4d38a"><rect x="42" y="157" width="52" height="54" rx="6"/><rect x="116" y="155" width="41" height="56" rx="6" fill="#d58045"/><rect x="183" y="158" width="58" height="53" rx="6" fill="#b8ca7a"/><rect x="267" y="155" width="43" height="56" rx="6" fill="#e79b82"/><rect x="335" y="156" width="55" height="55" rx="6" fill="#8cb7ca"/><rect x="417" y="155" width="41" height="56" rx="6" fill="#d7a04e"/><rect x="484" y="159" width="65" height="52" rx="6" fill="#96bd84"/></g>
+  </g>
+  <!-- left and right chillers -->
+  <g transform="translate(74 310)"><rect width="230" height="410" rx="20" fill="url(#fridge)" stroke="#aacfc9" stroke-opacity=".45" stroke-width="7"/><path d="M18 180h194M18 305h194" stroke="#d6f2e8" stroke-opacity=".45" stroke-width="5"/><g fill="#dd5b47"><rect x="40" y="45" width="34" height="105" rx="8"/><rect x="94" y="48" width="34" height="102" rx="8" fill="#f0c45e"/><rect x="148" y="46" width="34" height="104" rx="8" fill="#75a8cd"/></g><g fill="#d5f3e7"><rect x="37" y="210" width="42" height="76" rx="10"/><rect x="95" y="210" width="42" height="76" rx="10" fill="#ecdfab"/><rect x="153" y="210" width="42" height="76" rx="10" fill="#b1d9e4"/></g><path d="M28 20h175" stroke="#fff" stroke-opacity=".45" stroke-width="4"/></g>
+  <g transform="translate(1296 275)"><rect width="230" height="450" rx="20" fill="url(#fridge)" stroke="#aacfc9" stroke-opacity=".45" stroke-width="7"/><path d="M18 190h194M18 330h194" stroke="#d6f2e8" stroke-opacity=".45" stroke-width="5"/><g fill="#ed5c42"><rect x="38" y="48" width="42" height="118" rx="10"/><rect x="96" y="47" width="42" height="118" rx="10" fill="#f6c260"/><rect x="154" y="48" width="42" height="118" rx="10" fill="#78a9cd"/></g><g fill="#d6f3e4"><rect x="36" y="220" width="48" height="90" rx="10"/><rect x="94" y="220" width="48" height="90" rx="10" fill="#ecdfab"/><rect x="152" y="220" width="48" height="90" rx="10" fill="#b1d9e4"/></g></g>
+  <!-- center island -->
+  <g transform="translate(555 550)"><path d="m0 72 400-100 260 105-385 112Z" fill="#7b4a2a" stroke="#e5b86f" stroke-opacity=".5" stroke-width="8"/><path d="m25 85 402-95 214 86-387 110Z" fill="url(#wood)"/><g fill="#f0bd58"><rect x="88" y="47" width="80" height="54" rx="7" transform="rotate(-13 88 47)"/><rect x="203" y="21" width="72" height="53" rx="7" transform="rotate(-13 203 21)" fill="#e8d099"/><rect x="325" y="-5" width="80" height="55" rx="7" transform="rotate(-13 325 -5)" fill="#d57f4d"/><rect x="449" y="17" width="74" height="53" rx="7" transform="rotate(13 449 17)" fill="#9fca7c"/></g></g>
+  <!-- protected counter -->
+  <g transform="translate(1020 710)"><path d="M0 0h300l65 65H75Z" fill="#9b6d43"/><path d="M75 65h290v160H75Z" fill="#17392c" stroke="#e2b96f" stroke-width="6"/><path d="M92 90h256v105H92Z" fill="url(#glass)" stroke="#c5f1e9" stroke-opacity=".55" stroke-width="4"/><rect x="122" y="212" width="135" height="20" rx="8" fill="#e5b969"/></g>
+  <!-- ceiling lights and logo -->
+  <g fill="#ffe4a0" opacity=".9"><ellipse cx="300" cy="78" rx="70" ry="13"/><ellipse cx="800" cy="58" rx="90" ry="15"/><ellipse cx="1260" cy="80" rx="70" ry="13"/></g>
+  <text x="800" y="112" text-anchor="middle" fill="#f3c878" font-family="Georgia,serif" font-size="42" letter-spacing="8">BOUTIQUE LA DIFFÉRENCE</text>
+  <g transform="translate(747 770)"><path d="M0 0h106v160H0Z" fill="#132720" stroke="#9ea9a1" stroke-width="10"/><path d="M8 8h90v98H8Z" fill="url(#glass)"/><path d="M53 8v98M8 57h90" stroke="#d8fff5" stroke-opacity=".45" stroke-width="3"/><circle cx="86" cy="116" r="6" fill="#e8bc70"/></g>
+  <circle cx="795" cy="950" r="5" fill="#f28c28" opacity=".7"/>
+</svg>

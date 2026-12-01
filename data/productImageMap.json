@@ -150,10 +150,16 @@
     "source": "\"Buy Britannia Good Day Butter Cookies 200 g Online at Best Prices in India - JioMart."
   },
   "britannia good day cashew biscuit 200g": {
-    "imageUrl": "https://ik.imagekit.io/wlfr/wellness/images/products/317455-1.jpg",
-    "alt": "Britannia Good Day Cashew Cookies",
+    "imageUrl": "https://www.pobara.com/images/thumbs/0009784_britannia-good-day-cashew-cookies-200g.jpeg",
+    "alt": "Britannia Good Day Cashew Cookies 200g",
     "match": "matched",
-    "source": "\\nBuy Britannia Good Day Biscuits Rich Cashew 200g  Online at Best Prices | Wellness Forever"
+    "source": "Britannia Good Day Cashew Cookies 200g | Pobara"
+  },
+  "fanta citron drink 1.5l": {
+    "imageUrl": "https://halalcourses.com/3840-fpf_image/fanta-citron.jpg",
+    "alt": "Fanta Citron Drink 1.5L Bottle",
+    "match": "matched",
+    "source": "Fanta Citron product listing"
   },
   "britannia nutro chocolate 75g": {
     "imageUrl": "https://eraa.ca/cdn/shop/files/br-nutru-wafers-new-chocolate-75g_1.webp?crop=center&height=1200&v=1756242819&width=1200",
@@ -264,10 +270,16 @@
     "source": "\"Pepsi Cola Bottles 500ml | Iceland Foods"
   },
   "fanta citron drink 500ml": {
-    "imageUrl": "https://www.matthewclark.co.uk/ProductImages/00029520.jpg",
-    "alt": "Fanta Lemon PET 500ml Bottle",
+    "imageUrl": "https://cdn.foodomarket.com/media/cache/front_card_2x/ba/ef/356a913d152b0e5c0f2a25fcd597.png",
+    "alt": "Fanta Citron Drink 500mL Bottle",
     "match": "matched",
-    "source": "\"Fanta Lemon PET | Matthew Clark"
+    "source": "Fanta Citron 50cl | Foodomarket"
+  },
+  "fanta pineapple drink 1.5l": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Fantapineapple1L_6807efeeefcdd.png",
+    "alt": "Fanta Pineapple Drink 1.5L Bottle",
+    "match": "matched",
+    "source": "Fanta Pineapple | Isokko / Amper Supermarket Kigali"
   },
   "fanta orange drink 500ml": {
     "imageUrl": "https://www.kff.co.uk/images_products/HD_244_15cb4dabb90475fca87831ebf53996e1.jpg",
@@ -282,10 +294,10 @@
     "source": "\"Sprite - 500 Ml Price in Pakistan - View Latest Collection of Asian Health Drinks"
   },
   "fanta pineapple drink 500ml": {
-    "imageUrl": "https://media.sobeys.com/screen/1321092_EA_ml_primary_front_na_040325_VOILA-S_8c8e50d0c9a9409135750d10c6510a4f16381d04.JPG",
-    "alt": "Fanta Pineapple Sparkling Beverage",
+    "imageUrl": "https://www.supermart.ng/cdn/shop/files/spbvcd1465_fanta-pineapple-pet-500ml.jpg?v=1689113290",
+    "alt": "Fanta Pineapple Drink 500mL Bottle",
     "match": "matched",
-    "source": "\"Buy Fanta Sparkling Beverage Pineapple 500 ml"
+    "source": "Fanta Pineapple PET Bottle 500mL | Supermart.ng"
   },
   "cocacola drink 500ml": {
     "imageUrl": "https://www.kff.co.uk/images_products/HD_233_77df88bee240f16509f179d983602473.jpg",
@@ -550,5 +562,327 @@
     "alt": "Mirinda Apple-Flavored Soda (2L)",
     "match": "matched",
     "source": "MIRINDA Apple Flavored Soda 2L"
+  },
+  "drk-001": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/AgahozoMineralWater1.5L800_0050792d-ec5d-4fbf-8746-2f7d6523baaf.jpg?v=1775492811&width=800",
+    "sourcePage": "https://murukali.com/collections/all-products/products/agahozo-mineral-water-1-5l",
+    "source": "Agahozo Mineral Water — Murukali.com",
+    "alt": "Agahozo packaged drinking water 1.5L plastic bottle",
+    "match": "matched"
+  },
+  "drk-003": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Inyange-Mineral-Water-L-murukali-com-115.jpg",
+    "sourcePage": "https://murukali.com/products/inyange-water-l",
+    "source": "Inyange Mineral Water 1L — Murukali.com",
+    "alt": "Inyange Natural Mineral Water 1L plastic bottle",
+    "match": "matched"
+  },
+  "drk-005": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/01/128_6787bf7893138_compressed_261kb_10.png",
+    "sourcePage": "https://app.isokko.com/shop-item/10465/source-du-nil-packaged-drinking-water-15l",
+    "source": "Source du Nil Packaged Drinking Water 1.5L — Isokko",
+    "alt": "Nil packaged drinking water 1.5L plastic bottle",
+    "match": "matched"
+  },
+  "drk-006": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/1_67efb75521436.jfif",
+    "sourcePage": "https://www.findit.rw/products/nil-mineral-water-1l",
+    "source": "Nil Mineral Water 1L — Findit Rwanda",
+    "alt": "Nil packaged drinking water 1L plastic bottle",
+    "match": "matched"
+  },
+  "drk-007": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/NILMineralWater5L_6807abcf9d837_compressed_189kb_5.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11110/nil-mineral-water-5l",
+    "source": "NIL Mineral Water 5L — Isokko",
+    "alt": "Nil packaged drinking water 5L handled plastic bottle",
+    "match": "matched"
+  },
+  "drk-009": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/09/Screenshot_20250922-135138_68d1393a795d9.png",
+    "sourcePage": "https://app.isokko.com/shop-item/18098/coca-cola-15l",
+    "source": "Coca Cola 1.5L — Isokko",
+    "alt": "Coca-Cola Original Taste carbonated soft drink 1.5L PET bottle",
+    "match": "matched"
+  },
+  "drk-010": {
+    "imageUrl": "https://pub-810d40ebd5464e22a2939f7ad693ad30.r2.dev/products/freshtodaymarket.com/20f9c9278a18a6ae1b5fbe709e844343f86a9d17c518f755ca6d6fe7b5a7bcc7.webp",
+    "sourcePage": "https://www.findit.rw/products/coca-cola-500ml",
+    "source": "Coca-Cola 500mL — Findit Rwanda",
+    "alt": "Coca-Cola Original Taste carbonated soft drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-011": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/12/239_676ee016cc425.png",
+    "sourcePage": "https://app.isokko.com/shop-item/9920/cocacola-zero-sugar-500ml",
+    "source": "Coca-Cola Zero Sugar 500mL — Isokko",
+    "alt": "Coca-Cola Zero Sugar 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-015": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Fanta-orange-500ml-plastic-murukali-com-5578_700x700.jpg?v=1744977185",
+    "sourcePage": "https://murukali.com/products/fanta-orange-plastic",
+    "source": "Fanta Orange 500mL Plastic Bottle — Murukali.com",
+    "alt": "Fanta Orange carbonated soft drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-016": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Fanta-orange-500ml-plastic-murukali-com-5578_700x700.jpg?v=1744977185",
+    "sourcePage": "https://murukali.com/products/fanta-orange-plastic",
+    "source": "Fanta Orange 500mL Plastic Bottle — Murukali.com",
+    "alt": "Fanta Orange carbonated soft drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-023": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Mirinda-Orange-Soda-_-2L-Carbonated-Soft-Drink-Murukali.com-120509258.jpg?v=1755576479&width=800",
+    "sourcePage": "https://murukali.com/products/mirinda-orange-soda-2l-carbonated-soft-drink",
+    "source": "Mirinda Orange Soft Drink 2L — Murukali.com",
+    "alt": "Mirinda Orange carbonated soft drink 2L PET bottle",
+    "match": "matched"
+  },
+  "drk-033": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/09/Screenshot_20250923-022355_68d1f961786d3.png",
+    "sourcePage": "https://app.isokko.com/shop-item/18256/apple-malti-flavored-non-alcoholic-500ml",
+    "source": "Apple & Malti Flavored Non-Alcoholic 500mL — Isokko",
+    "alt": "Malti apple and malt flavoured non-alcoholic drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-041": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/5008d1da-92e3-4cbd-a074-22af9fb0f600.jpg?v=1774288546&width=800",
+    "sourcePage": "https://murukali.com/rw/collections/hot-deals/products/sun-sip-concentrated-5l",
+    "source": "Sun-Sip Concentrated 5L — Murukali.com",
+    "alt": "Sun-Sip concentrated apple flavoured drink 5L handled plastic container",
+    "match": "matched"
+  },
+  "drk-052": {
+    "imageUrl": "https://honestsupermarket.com/uploads/cloudinary-migration/107aa07c9b47c655e433b948a75ef944a4b0e4b63be0823cd21b8ab98f913d96.png",
+    "sourcePage": "https://www.nhonestsupermarket.com/products/evervess-tonic-carbonated-soft-drink-500ml",
+    "source": "EVERVESS Tonic Carbonated Soft Drink 500mL — N.Honest Supermarket",
+    "alt": "Evervess Tonic carbonated soft drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-053": {
+    "imageUrl": "https://pub-810d40ebd5464e22a2939f7ad693ad30.r2.dev/products/app.isokko.com/679b55de8052c6a3d5417d2e4cf990315dec7a22b54110e278edd42e75111a9b.webp",
+    "sourcePage": "https://www.findit.rw/products/vitalo-sparkling-water-500ml",
+    "source": "Vitalo Sparkling Water 500mL — Findit Rwanda",
+    "alt": "Vital'O Eau Gazeuse sparkling water 50cL green glass bottle",
+    "match": "matched"
+  },
+  "drk-055": {
+    "imageUrl": "https://kanis.rw/storage/app/public/product/2024-08-07-66b31cc117d62.png",
+    "sourcePage": "https://kanis.rw/product/del-monte-mango-juice-blend-1l",
+    "source": "Del Monte Mango Juice Blend 1L — Kanis Rwanda",
+    "alt": "Del Monte Mango Juice Blend 1L carton",
+    "match": "matched"
+  },
+  "drk-056": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/Del-Monte-Mixed-Berry-Juice-1L-Murukali.com-56207371_667x700.jpg?v=1752691758",
+    "sourcePage": "https://murukali.com/products/del-monte-mixed-berry-juice-1l",
+    "source": "Del Monte Mixed Berry Juice 1L — Murukali.com",
+    "alt": "Del Monte Quality Mixed Berries Juice Blend 1L carton",
+    "match": "matched"
+  },
+  "drk-057": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/DelMonteAppleJuiceBlend1L_6807e10f4d75f.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11139/del-monte-apple-juice-blend-1l",
+    "source": "Del Monte Apple Juice Blend 1L — Isokko",
+    "alt": "Del Monte Quality 100% Pure Apple Juice 1L carton",
+    "match": "matched"
+  },
+  "drk-058": {
+    "imageUrl": "https://kanis.rw/storage/app/public/product/2024-08-07-66b31cc117d62.png",
+    "sourcePage": "https://kanis.rw/product/del-monte-mango-juice-blend-1l",
+    "source": "Del Monte Mango Juice Blend 1L — Kanis Rwanda",
+    "alt": "Del Monte Quality Mango Juice Blend 1L carton",
+    "match": "matched"
+  },
+  "drk-062": {
+    "imageUrl": "https://honestsupermarket.com/uploads/cloudinary-migration/8367a859268a5bbbe275c01e6d91f643b9daac34a9acebb9b99ab2d86b97c8ce.png",
+    "sourcePage": "https://www.nhonestsupermarket.com/products/inyange-apple-juice-250ml",
+    "source": "Inyange Apple Juice 250mL — N.Honest Supermarket",
+    "alt": "Inyange Apple fruit-based soft drink 250mL carton",
+    "match": "matched"
+  },
+  "drk-065": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/InyangemangoJuice250ml_680783654def0.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11062/inyange-mango-juice-250ml",
+    "source": "Inyange Mango Juice 250mL — Isokko",
+    "alt": "Inyange Mango fruit-based soft drink 250mL carton",
+    "match": "matched"
+  },
+  "drk-068": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/12/76_6761c27d8404a_compressed_578kb_10.png",
+    "sourcePage": "https://app.isokko.com/shop-item/9410/inyange-uht-whole-milk-1l",
+    "source": "Inyange UHT Whole Milk 1L — Isokko",
+    "alt": "Inyange Whole Milk long-life UHT milk 1L carton",
+    "match": "matched"
+  },
+  "spr-004": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/27739/1748239203/27739_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/strawberry-jam/zesta-strawberry-jam-1kg/p/27739",
+    "source": "Carrefour Kenya — Zesta Strawberry Jam 1Kg",
+    "alt": "Zesta Strawberry Jam 1kg jar",
+    "match": "matched"
+  },
+  "spr-005": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/191399/1748242804/191399_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/strawberry-jam/zesta-strawberry-jam-400g/p/191399",
+    "source": "Carrefour Kenya — Zesta Strawberry Jam 400g",
+    "alt": "Zesta Strawberry Jam 400g jar",
+    "match": "matched"
+  },
+  "spr-006": {
+    "imageUrl": "https://diciistores.co.ke/wp-content/uploads/2026/01/Untitled-2-21.jpg",
+    "sourcePage": "https://diciistores.co.ke/product/blue-band-chocolate-spread-250g/",
+    "source": "DICII Supermarket — Blue Band Chocolate Spread 250G",
+    "alt": "Blue Band Chocolate Spread 250g tub",
+    "match": "matched"
+  },
+  "spr-007": {
+    "imageUrl": "https://www.blueband.com/en-ke/-/media/Project/Florafoodgroup/Brands/Blue-Band-Global/Blue-Band-Consumer-KE/Assets/Products/BlueBand-Original-1kg-IML.jpg?rev=9fdaac4973fd496186464ebc74fec203",
+    "sourcePage": "https://www.blueband.com/en-ke/products/blue-band-original",
+    "source": "Blue Band Kenya — Blue Band Original",
+    "alt": "Blue Band Original Margarine 1kg tub",
+    "match": "matched"
+  },
+  "spr-008": {
+    "imageUrl": "https://www.blueband.com/en-gh/-/media/Project/Florafoodgroup/Brands/Blue-Band/Blue-Band-GH/Products/New/BB_Original250g.png?rev=e056db3a90954bcf904bc8315fbf06dd&w=1920",
+    "sourcePage": "https://www.blueband.com/en-gh/products/original/original-250",
+    "source": "Blue Band Ghana — Blue Band Original 250g",
+    "alt": "Blue Band Original Margarine 250g tub",
+    "match": "matched"
+  },
+  "spr-009": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/243796/1794834000/243796_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/other-spreadables/blue-band-vanilla-1kg/p/243796",
+    "source": "Carrefour Kenya — BlueBand Vanilla 1Kg",
+    "alt": "Blue Band Vanilla Margarine 1kg tub",
+    "match": "matched"
+  },
+  "spr-010": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/243797/1794834000/243797_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/other-spreadables/blue-band-vanilla-500g/p/243797",
+    "source": "Carrefour Kenya — BlueBand Vanilla 500G",
+    "alt": "Blue Band Vanilla Margarine 500g tub",
+    "match": "matched"
+  },
+  "spr-011": {
+    "imageUrl": "https://www.britishpantry.co.uk/wp-content/uploads/2026/09/american-garden-mayonnaise-473ml-usa-1.jpg",
+    "sourcePage": "https://www.britishpantry.co.uk/product/american-garden-real-mayonnaise-473ml-creamy-classic-mayo-made-in-usa/",
+    "source": "BritishPantry — American Garden Real Mayonnaise 473ml",
+    "alt": "American Garden Real Mayonnaise 473mL jar",
+    "match": "matched"
+  },
+  "spr-012": {
+    "imageUrl": "https://adeeg.com/cdn/shop/files/1727350451.png?v=1684828338",
+    "sourcePage": "https://adeeg.com/products/american-garden-real-mayonnaise-original-887ml",
+    "source": "Adeeg — American Garden Real Mayonnaise Original 887ML",
+    "alt": "American Garden Real Mayonnaise Original 887mL jar",
+    "match": "matched"
+  },
+  "spr-016": {
+    "imageUrl": "https://tuma250.com/wp-content/uploads/2021/12/Blue-Band-Peanut-Butte-Beurre-darachide-400g.png",
+    "sourcePage": "https://tuma250.com/shop/breakfast-diary/jams/blue-band-peanut-butte-beurre-darachide-400g/",
+    "source": "Tuma 250 — Blue Band Smooth & Creamy Peanut Butter 400g",
+    "alt": "Blue Band Smooth & Creamy Peanut Butter 400g jar",
+    "match": "matched"
+  },
+  "spr-017": {
+    "imageUrl": "https://www.blueband.com/en-ke/-/media/Project/Florafoodgroup/Brands/Blue-Band-Global/Blue-Band-Consumer-KE/Assets/Products/800G-Preview_front.jpg?rev=6d68f369df014d54a59b9bf1f01d471a",
+    "sourcePage": "https://www.blueband.com/en-ke/products/blue-band-peanut-butter",
+    "source": "Blue Band Kenya — Blue Band Peanut Butter",
+    "alt": "Blue Band Peanut Butter 800g jar",
+    "match": "matched"
+  },
+  "tea-002": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/117252/1747389603/117252_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/mixes-sachets/dormans-3in1-irish-coffee-cream-18g/p/117252",
+    "source": "Carrefour Kenya — Dormans 3-In-1 Irish Cream Coffee Mix 18g",
+    "alt": "Dormans 3-In-1 Irish Cream Coffee Mix 18g sachet",
+    "match": "matched"
+  },
+  "tea-003": {
+    "imageUrl": "https://d16zmt6hgq1jhj.cloudfront.net/product/7721/Ovaltine%20Malted%20Food%20Drink%20Jar%20400g.webp",
+    "sourcePage": "https://naivas.online/ovaltine-malted-food-drink-jar-400g",
+    "source": "Naivas Kenya — Ovaltine Malted Food Drink Jar 400g",
+    "alt": "Ovaltine Malted Food Drink 400g jar",
+    "match": "matched"
+  },
+  "drk-004": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Untitleddesign38_68077e7a242e9.png",
+    "sourcePage": "https://www.findit.rw/products/inyange-drinking-water-500ml",
+    "source": "Findit Rwanda / Isokko — Inyange Drinking Water 500mL",
+    "alt": "Inyange Natural Mineral Water 500mL plastic bottle",
+    "match": "matched"
+  },
+  "drk-012": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/11/Designsanstitre-2024-11-07T174848857_672ce1ccbad93_compressed_184kb_4.png",
+    "sourcePage": "https://app.isokko.com/shop-item/5581/fanta-citron-soft-drink-15l",
+    "source": "Simba Supermarket via Isokko — Fanta Citron 1.5L",
+    "alt": "Fanta Citron carbonated soft drink 1.5L PET bottle",
+    "match": "matched"
+  },
+  "drk-013": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Fantacitron500ml_6807eedf7f6b8.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11160/fanta-citron-500ml",
+    "source": "Isokko Rwanda — Fanta Citron 500mL",
+    "alt": "Fanta Citron carbonated soft drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-017": {
+    "imageUrl": "https://www.shoppi.cd/cdn/shop/files/ITM049901_Jeremy_9e72901f-28b4-4298-ac18-0a033d6cb743_1024x1024.jpg?v=1724323643",
+    "sourcePage": "https://www.shoppi.cd/products/fanta-anana-plastic-btl-1-5ltr",
+    "source": "Shoppi — Fanta Pineapple 1.5L",
+    "alt": "Fanta Pineapple carbonated soft drink 1.5L PET bottle",
+    "match": "matched"
+  },
+  "drk-018": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/10/FantaPineappleflavoreddrink500ml_6719791ba6ea3_compressed_22kb_0.jpg",
+    "sourcePage": "https://app.isokko.com/shop-item/4411/fanta-pineapple-flavored-drink-500ml",
+    "source": "Isokko Rwanda — Fanta Pineapple 500mL",
+    "alt": "Fanta Pineapple carbonated soft drink 500mL PET bottle",
+    "match": "matched"
+  },
+  "drk-022": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/01/103_6790858dd32d9.png",
+    "sourcePage": "https://app.isokko.com/shop-item/10645/mirinda-fruity-carbonated-mixed-berry-flavoured-drink-500ml",
+    "source": "Isokko Rwanda, verified against Crown Beverages Uganda — Mirinda Fruity 500mL",
+    "alt": "Uganda Mirinda Fruity mixed berry soda 500mL PET bottle",
+    "match": "matched"
+  },
+  "inf-005": {
+    "imageUrl": "https://img-cdn.heureka.group/v1/dbd2b939-20f5-4d12-9922-5aeb6acc8acf.jpg",
+    "sourcePage": "https://dojcenske-mlieka.heureka.sk/france-lait-1-400-g/",
+    "source": "Heureka — France Lait 1 400g",
+    "alt": "France Lait Stage 1 infant formula 400g tin",
+    "match": "matched"
+  },
+  "inf-006": {
+    "imageUrl": "https://i0.wp.com/www.taibaoline.com/wp-content/uploads/2023/12/Remove-bg.ai_1749999198282.png?fit=1000%2C1000&ssl=1",
+    "sourcePage": "https://www.taibaoline.com/product/france-lait-2er-age-900g/",
+    "source": "Superette Taiba — France Lait Stage 2 900g",
+    "alt": "France Lait Stage 2 follow-on formula 900g tin",
+    "match": "matched"
+  },
+  "inf-007": {
+    "imageUrl": "https://www.france-lait.com/app/uploads/2023/10/francelait-fl-2age-faa-400g.png",
+    "sourcePage": "https://www.france-lait.com/en/our-products/france-lait-2-en/",
+    "source": "France Lait — France Lait 2 follow-on formula 400g",
+    "alt": "France Lait Stage 2 follow-on formula 400g tin",
+    "match": "matched"
+  },
+  "inf-008": {
+    "imageUrl": "https://img.tgdd.vn/imgt/ecom/f_webp%2Cfit_outside%2Cquality_95/https%3A/cdn.tgdd.vn/Products/Images/9079/317155/sua-bot-france-lait-3-900g-lon-1.jpg",
+    "sourcePage": "https://www.avakids.com/sua-bot-cho-be/sua-bot-france-lait-3-900g-lon",
+    "source": "AVAKids — France Lait Stage 3 growing-up milk 900g",
+    "alt": "France Lait Stage 3 growing-up milk 900g tin",
+    "match": "matched"
+  },
+  "tea-005": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/WhatsAppImage2026-07-24at11.39.21_2_1200x1600.jpg?v=1784988174",
+    "sourcePage": "https://murukali.com/products/damarara-pure-elegant-instant-coffee-200g",
+    "source": "Murukali.com — Damarara Pure & Elegant Instant Coffee 200g",
+    "alt": "Damarara Pure & Elegant Instant Coffee 200g jar",
+    "match": "matched"
   }
 }

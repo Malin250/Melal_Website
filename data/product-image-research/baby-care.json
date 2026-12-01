@@ -1,0 +1,50 @@
+{
+  "INF-001": {
+    "match": "unresolved",
+    "reason": "Catalog size is listed only as Standard, so an exact package-size match cannot be verified."
+  },
+  "INF-002": {
+    "match": "unresolved",
+    "reason": "Catalog size is listed only as Standard, so an exact Baby Line petroleum jelly package cannot be verified."
+  },
+  "INF-003": {
+    "match": "unresolved",
+    "reason": "The catalog gives an age range but no package weight; exact Cow & Gate pack size cannot be verified."
+  },
+  "INF-004": {
+    "match": "unresolved",
+    "reason": "The catalog gives an age range but no package weight; exact Cow & Gate pack size cannot be verified."
+  },
+  "INF-005": {
+    "imageUrl": "https://img-cdn.heureka.group/v1/dbd2b939-20f5-4d12-9922-5aeb6acc8acf.jpg",
+    "sourcePage": "https://dojcenske-mlieka.heureka.sk/france-lait-1-400-g/",
+    "source": "Heureka — France Lait 1 400g",
+    "alt": "France Lait Stage 1 infant formula 400g tin",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "INF-006": {
+    "imageUrl": "https://i0.wp.com/www.taibaoline.com/wp-content/uploads/2023/12/Remove-bg.ai_1749999198282.png?fit=1000%2C1000&ssl=1",
+    "sourcePage": "https://www.taibaoline.com/product/france-lait-2er-age-900g/",
+    "source": "Superette Taiba — France Lait Stage 2 900g",
+    "alt": "France Lait Stage 2 follow-on formula 900g tin",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "INF-007": {
+    "imageUrl": "https://www.france-lait.com/app/uploads/2023/10/francelait-fl-2age-faa-400g.png",
+    "sourcePage": "https://www.france-lait.com/en/our-products/france-lait-2-en/",
+    "source": "France Lait — France Lait 2 follow-on formula 400g",
+    "alt": "France Lait Stage 2 follow-on formula 400g tin",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "INF-008": {
+    "imageUrl": "https://img.tgdd.vn/imgt/ecom/f_webp%2Cfit_outside%2Cquality_95/https%3A/cdn.tgdd.vn/Products/Images/9079/317155/sua-bot-france-lait-3-900g-lon-1.jpg",
+    "sourcePage": "https://www.avakids.com/sua-bot-cho-be/sua-bot-france-lait-3-900g-lon",
+    "source": "AVAKids — France Lait Stage 3 growing-up milk 900g",
+    "alt": "France Lait Stage 3 growing-up milk 900g tin",
+    "match": "matched",
+    "whiteBackground": true
+  }
+}

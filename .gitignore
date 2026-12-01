@@ -129,4 +129,6 @@ dist-ssr
 .wwebjs_auth/
 .wwebjs_cache/
 server/cache/
+server/data/orders.json
+server/data/orders.json.tmp
 public/products.json

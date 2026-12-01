@@ -7,8 +7,11 @@ import { enrichProductsWithImages } from '../server/services/imageService.js';
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outputDirectory = path.join(projectRoot, 'public');
 const outputPath = path.join(outputDirectory, 'products.json');
-const products = enrichProductsWithImages(parseInventoryFile());
+const products = enrichProductsWithImages(parseInventoryFile()).map(({ costPrice, quantity, ...product }) => ({
+  ...product,
+  availability: Number(quantity) > 5 ? 'in-stock' : Number(quantity) > 0 ? 'low-stock' : 'confirm'
+}));
 
 fs.mkdirSync(outputDirectory, { recursive: true });
-fs.writeFileSync(outputPath, JSON.stringify({ products }));
+fs.writeFileSync(outputPath, JSON.stringify({ generatedAt: new Date().toISOString(), products }));
 console.log(`Generated ${products.length} products at ${outputPath}`);

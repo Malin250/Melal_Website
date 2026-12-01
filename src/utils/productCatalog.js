@@ -7,32 +7,27 @@ async function readProducts(url) {
   const data = await response.json();
   if (!Array.isArray(data.products)) throw new Error('Product catalog response is invalid.');
 
-  return data.products;
+  return {
+    products: data.products,
+    generatedAt: typeof data.generatedAt === 'string' ? data.generatedAt : ''
+  };
 }
 
 let snapshotWarningLogged = false;
 
 async function fetchCatalogInternal() {
   try {
-    const products = await readProducts('/api/products');
-    return { products, source: 'live' };
-  } catch (liveError) {
-    if (liveError?.name === 'AbortError') throw liveError;
-
-    try {
-      const products = await readProducts('/products.json');
-      if (!snapshotWarningLogged) {
-        console.warn('Live product catalog unavailable; using the saved catalog snapshot.', liveError);
-        snapshotWarningLogged = true;
-      }
-      return { products, source: 'snapshot' };
-    } catch (snapshotError) {
-      if (snapshotError?.name === 'AbortError') throw snapshotError;
-
-      const error = new Error('The live catalog and saved snapshot are unavailable. Please try again later.');
-      error.cause = { liveError, snapshotError };
-      throw error;
+    const catalog = await readProducts('/products.json');
+    return { ...catalog, source: 'snapshot' };
+  } catch (snapshotError) {
+    if (snapshotError?.name === 'AbortError') throw snapshotError;
+    if (!snapshotWarningLogged) {
+      console.error('The local product catalog could not be loaded.', snapshotError);
+      snapshotWarningLogged = true;
     }
+    const error = new Error('The saved product catalog is unavailable. Please try again later.');
+    error.cause = snapshotError;
+    throw error;
   }
 }
 

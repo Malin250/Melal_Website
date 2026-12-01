@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4faff"/>
+  <path d="M0 0h470v630H0z" fill="#082d4c"/>
+  <circle cx="1075" cy="80" r="190" fill="#8fd6ff"/>
+  <circle cx="1050" cy="590" r="270" fill="#8fd6ff" opacity=".38"/>
+  <rect x="78" y="76" width="84" height="84" rx="26" fill="#8fd6ff"/>
+  <path d="M102 107h36v39h-36zM96 102l24-18 24 18" fill="none" stroke="#082d4c" stroke-width="9" stroke-linejoin="round"/>
+  <text x="78" y="248" fill="#8fd6ff" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">ZINDIRO · KIGALI</text>
+  <text x="78" y="324" fill="#f4faff" font-family="Arial, sans-serif" font-size="58" font-weight="800">Boutique</text>
+  <text x="78" y="390" fill="#f4faff" font-family="Arial, sans-serif" font-size="58" font-weight="800">La Différence</text>
+  <text x="78" y="464" fill="#f4faff" font-family="Arial, sans-serif" font-size="25">Your neighborhood shop,</text>
+  <text x="78" y="500" fill="#f4faff" font-family="Arial, sans-serif" font-size="25">ready on WhatsApp.</text>
+  <g transform="translate(585 118)">
+    <rect width="475" height="392" rx="56" fill="#f4faff" stroke="#082d4c" stroke-width="8"/>
+    <path d="M58 108h359M58 216h359M58 324h359" stroke="#082d4c" stroke-width="10" stroke-linecap="round" opacity=".2"/>
+    <g fill="#082d4c">
+      <rect x="88" y="49" width="74" height="74" rx="18"/>
+      <rect x="201" y="49" width="74" height="74" rx="37"/>
+      <rect x="314" y="49" width="74" height="74" rx="14"/>
+      <rect x="88" y="158" width="74" height="74" rx="37"/>
+      <rect x="201" y="158" width="74" height="74" rx="14"/>
+      <rect x="314" y="158" width="74" height="74" rx="18"/>
+      <rect x="88" y="267" width="74" height="74" rx="14"/>
+      <rect x="201" y="267" width="74" height="74" rx="18"/>
+      <rect x="314" y="267" width="74" height="74" rx="37"/>
+    </g>
+    <g fill="#8fd6ff">
+      <circle cx="125" cy="86" r="13"/><circle cx="238" cy="86" r="13"/><circle cx="351" cy="86" r="13"/>
+      <circle cx="125" cy="195" r="13"/><circle cx="238" cy="195" r="13"/><circle cx="351" cy="195" r="13"/>
+      <circle cx="125" cy="304" r="13"/><circle cx="238" cy="304" r="13"/><circle cx="351" cy="304" r="13"/>
+    </g>
+  </g>
+</svg>

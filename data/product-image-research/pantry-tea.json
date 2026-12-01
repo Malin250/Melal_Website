@@ -1,0 +1,182 @@
+{
+  "SPR-001": {
+    "match": "unresolved",
+    "reason": "No exact Fresho Cooking Cream 150g package was found; results were for Fresho Fresh Cream or flavored Fresho cream products."
+  },
+  "SPR-002": {
+    "match": "unresolved",
+    "reason": "The catalog entry explicitly requires specification verification and does not identify the exact Bertini oil variant or pack size."
+  },
+  "SPR-003": {
+    "match": "unresolved",
+    "reason": "Natural Honey 500g has no brand or exact packaged-product variant."
+  },
+  "SPR-004": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/27739/1748239203/27739_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/strawberry-jam/zesta-strawberry-jam-1kg/p/27739",
+    "source": "Carrefour Kenya — Zesta Strawberry Jam 1Kg",
+    "alt": "Zesta Strawberry Jam 1kg jar",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-005": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/191399/1748242804/191399_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/strawberry-jam/zesta-strawberry-jam-400g/p/191399",
+    "source": "Carrefour Kenya — Zesta Strawberry Jam 400g",
+    "alt": "Zesta Strawberry Jam 400g jar",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-006": {
+    "imageUrl": "https://diciistores.co.ke/wp-content/uploads/2026/01/Untitled-2-21.jpg",
+    "sourcePage": "https://diciistores.co.ke/product/blue-band-chocolate-spread-250g/",
+    "source": "DICII Supermarket — Blue Band Chocolate Spread 250G",
+    "alt": "Blue Band Chocolate Spread 250g tub",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-007": {
+    "imageUrl": "https://www.blueband.com/en-ke/-/media/Project/Florafoodgroup/Brands/Blue-Band-Global/Blue-Band-Consumer-KE/Assets/Products/BlueBand-Original-1kg-IML.jpg?rev=9fdaac4973fd496186464ebc74fec203",
+    "sourcePage": "https://www.blueband.com/en-ke/products/blue-band-original",
+    "source": "Blue Band Kenya — Blue Band Original",
+    "alt": "Blue Band Original Margarine 1kg tub",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-008": {
+    "imageUrl": "https://www.blueband.com/en-gh/-/media/Project/Florafoodgroup/Brands/Blue-Band/Blue-Band-GH/Products/New/BB_Original250g.png?rev=e056db3a90954bcf904bc8315fbf06dd&w=1920",
+    "sourcePage": "https://www.blueband.com/en-gh/products/original/original-250",
+    "source": "Blue Band Ghana — Blue Band Original 250g",
+    "alt": "Blue Band Original Margarine 250g tub",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "SPR-009": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/243796/1794834000/243796_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/other-spreadables/blue-band-vanilla-1kg/p/243796",
+    "source": "Carrefour Kenya — BlueBand Vanilla 1Kg",
+    "alt": "Blue Band Vanilla Margarine 1kg tub",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-010": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/243797/1794834000/243797_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/other-spreadables/blue-band-vanilla-500g/p/243797",
+    "source": "Carrefour Kenya — BlueBand Vanilla 500G",
+    "alt": "Blue Band Vanilla Margarine 500g tub",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-011": {
+    "imageUrl": "https://www.britishpantry.co.uk/wp-content/uploads/2026/09/american-garden-mayonnaise-473ml-usa-1.jpg",
+    "sourcePage": "https://www.britishpantry.co.uk/product/american-garden-real-mayonnaise-473ml-creamy-classic-mayo-made-in-usa/",
+    "source": "BritishPantry — American Garden Real Mayonnaise 473ml",
+    "alt": "American Garden Real Mayonnaise 473mL jar",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-012": {
+    "imageUrl": "https://adeeg.com/cdn/shop/files/1727350451.png?v=1684828338",
+    "sourcePage": "https://adeeg.com/products/american-garden-real-mayonnaise-original-887ml",
+    "source": "Adeeg — American Garden Real Mayonnaise Original 887ML",
+    "alt": "American Garden Real Mayonnaise Original 887mL jar",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-013": {
+    "match": "unresolved",
+    "reason": "Blue Band Mayonnaise with Lemon has no pack size, so an exact package cannot be selected."
+  },
+  "SPR-014": {
+    "match": "unresolved",
+    "reason": "Culino Mayonnaise 470g / 500mL exists in distinct lemon and egg variants, but the catalog entry does not identify which variant is intended."
+  },
+  "SPR-015": {
+    "match": "unresolved",
+    "reason": "The catalog entry explicitly requires specification verification and does not identify the Silverio product, variant, or size."
+  },
+  "SPR-016": {
+    "imageUrl": "https://tuma250.com/wp-content/uploads/2021/12/Blue-Band-Peanut-Butte-Beurre-darachide-400g.png",
+    "sourcePage": "https://tuma250.com/shop/breakfast-diary/jams/blue-band-peanut-butte-beurre-darachide-400g/",
+    "source": "Tuma 250 — Blue Band Smooth & Creamy Peanut Butter 400g",
+    "alt": "Blue Band Smooth & Creamy Peanut Butter 400g jar",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "SPR-017": {
+    "imageUrl": "https://www.blueband.com/en-ke/-/media/Project/Florafoodgroup/Brands/Blue-Band-Global/Blue-Band-Consumer-KE/Assets/Products/800G-Preview_front.jpg?rev=6d68f369df014d54a59b9bf1f01d471a",
+    "sourcePage": "https://www.blueband.com/en-ke/products/blue-band-peanut-butter",
+    "source": "Blue Band Kenya — Blue Band Peanut Butter",
+    "alt": "Blue Band Peanut Butter 800g jar",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "SPR-018": {
+    "match": "unresolved",
+    "reason": "Exact 400g packages exist for both Zesta Smooth and Zesta Crunchy Peanut Butter, but the catalog entry does not identify the variant."
+  },
+  "SPR-019": {
+    "match": "unresolved",
+    "reason": "Meat Tenderizer has no brand, exact variant, or pack size."
+  },
+  "SPR-020": {
+    "match": "unresolved",
+    "reason": "Paprika Spice has no brand, exact variant, or pack size."
+  },
+  "SPR-021": {
+    "match": "unresolved",
+    "reason": "Pure Ground Cumin Spice has no brand or pack size."
+  },
+  "SPR-022": {
+    "match": "unresolved",
+    "reason": "White Pepper Spice has no brand, exact variant, or pack size."
+  },
+  "TEA-001": {
+    "match": "unresolved",
+    "reason": "Drinking Chocolate Powder 225g has no brand or exact product variant."
+  },
+  "TEA-002": {
+    "imageUrl": "https://cdn.mafrservices.com/pim-content/KEN/media/product/117252/1747389603/117252_main.jpg",
+    "sourcePage": "https://www.carrefour.ke/mafken/en/mixes-sachets/dormans-3in1-irish-coffee-cream-18g/p/117252",
+    "source": "Carrefour Kenya — Dormans 3-In-1 Irish Cream Coffee Mix 18g",
+    "alt": "Dormans 3-In-1 Irish Cream Coffee Mix 18g sachet",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "TEA-003": {
+    "imageUrl": "https://d16zmt6hgq1jhj.cloudfront.net/product/7721/Ovaltine%20Malted%20Food%20Drink%20Jar%20400g.webp",
+    "sourcePage": "https://naivas.online/ovaltine-malted-food-drink-jar-400g",
+    "source": "Naivas Kenya — Ovaltine Malted Food Drink Jar 400g",
+    "alt": "Ovaltine Malted Food Drink 400g jar",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "TEA-004": {
+    "match": "unresolved",
+    "reason": "Search results identify DRI Medium Roasted 100% Arabica Coffee Beans 500g, but the catalog entry does not specify roast level or beans versus ground coffee."
+  },
+  "TEA-005": {
+    "imageUrl": "https://murukali.com/cdn/shop/files/WhatsAppImage2026-07-24at11.39.21_2_1200x1600.jpg?v=1784988174",
+    "sourcePage": "https://murukali.com/products/damarara-pure-elegant-instant-coffee-200g",
+    "source": "Murukali.com — Damarara Pure & Elegant Instant Coffee 200g",
+    "alt": "Damarara Pure & Elegant Instant Coffee 200g jar",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "TEA-006": {
+    "match": "unresolved",
+    "reason": "Damarara Roasted Coffee does not specify pack size, roast level, or beans versus ground coffee."
+  },
+  "TEA-007": {
+    "match": "unresolved",
+    "reason": "Gorilla's Roasted Coffee does not specify pack size, roast level, or beans versus ground coffee."
+  },
+  "TEA-008": {
+    "match": "unresolved",
+    "reason": "Rwanda Ground Coffee 250g has no brand, roast level, or exact product variant."
+  },
+  "TEA-009": {
+    "match": "unresolved",
+    "reason": "Rwanda Ground Coffee 500g has no brand, roast level, or exact product variant."
+  }
+}

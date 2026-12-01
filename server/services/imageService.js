@@ -11,6 +11,10 @@ const productImageDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../../public/product-images'
 );
+const productPhotoDirectory = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../public/product-photos'
+);
 let illustrationFingerprint = '';
 
 function normalizeName(value) {
@@ -164,6 +168,15 @@ function getIllustrationPath(product) {
   return `/product-images/${id || 'product'}.svg`;
 }
 
+function getLocalPhotoPath(product) {
+  const id = String(product?.sku || product?.id || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-');
+  if (!id) return null;
+  const publicPath = `/product-photos/${id}.webp`;
+  return fs.existsSync(path.join(productPhotoDirectory, `${id}.webp`)) ? publicPath : null;
+}
+
 function writeProductIllustrations(products) {
   const fingerprint = JSON.stringify(
     products.map(({ sku, id, name, company, category, subcategory, size, unit }) => (
@@ -193,15 +206,20 @@ export function getProductImageMatch(product, nameCounts) {
   const match = getImageMapEntry(product, nameCounts);
   const profile = getProductImageProfile(product);
   const illustrationUrl = getIllustrationPath(product);
-  const hasPhoto = Boolean(match?.imageUrl);
+  const localPhotoUrl = getLocalPhotoPath(product);
+  const hasPhoto = Boolean(localPhotoUrl);
 
   return {
     ...profile,
-    imageUrl: match?.imageUrl || illustrationUrl,
+    imageUrl: localPhotoUrl || illustrationUrl,
     imageFallbackUrl: illustrationUrl,
-    imageAlt: match?.alt || `${product?.name || 'Product'} illustration; package photo not verified`,
+    imageAlt: localPhotoUrl && match?.alt
+      ? match.alt
+      : `${product?.name || 'Product'} illustration; package photo not verified`,
     imageStatus: hasPhoto ? 'matched' : 'illustration',
-    imageSource: match?.source || 'Locally generated product identification illustration'
+    imageSource: localPhotoUrl
+      ? match?.source || 'Locally cached verified product photo'
+      : 'Locally generated product identification illustration'
   };
 }
 

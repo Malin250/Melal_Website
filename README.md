@@ -2,20 +2,19 @@
 
 Premium, modern grocery and home utensils website for Boutique La Différence located in Zindiro, Kigali, Rwanda.
 
-This project is a full-stack web application featuring a React frontend (built with Vite) and a Node.js/Express backend that serves an API powered by an Excel inventory file.
+This project is a static React storefront built with Vite. The browser loads a generated product snapshot, hands completed baskets to WhatsApp, and keeps private order history in the customer’s browser storage.
 
 ## Features
 
 - **Modern User Interface:** Built with React, Tailwind CSS, and Framer Motion for a smooth, responsive, and aesthetically pleasing experience.
-- **Inventory Management:** Product data is sourced directly from an Excel file (`data/inventory.xlsx`), making it easy for store owners to update products without touching code.
-- **Product Filtering & Sorting:** The backend API supports dynamic filtering by category and company, as well as sorting by price, category, or company.
-- **Single-Server Deployment:** The Express backend is configured to serve both the API endpoints and the static files of the compiled React frontend, simplifying deployment.
-- **WhatsApp Integration:** Includes customer chat redirection and self-hosted owner notifications using `whatsapp-web.js`.
+- **Inventory Management:** Product data is generated from `data/inventory_categorized.xlsx` into the deployable `public/products.json` snapshot.
+- **Product Filtering & Sorting:** Search and filtering run locally in the browser.
+- **Private Order History:** WhatsApp handoffs are stored only in the current browser profile and can be repeated or deleted by that user.
+- **WhatsApp Integration:** Checkout opens an itemized WhatsApp message; no application backend receives the order.
 
 ## Tech Stack
 
 - **Frontend:** React 18, React Router, Vite, Tailwind CSS, Framer Motion, Lucide React
-- **Backend:** Node.js, Express, cors, dotenv
 - **Data Parsing:** xlsx (SheetJS)
 
 ## Prerequisites
@@ -26,51 +25,24 @@ This project is a full-stack web application featuring a React frontend (built w
 ## Local Development Setup
 
 1. **Install Dependencies:**
-   Run the following command in the root directory to install both frontend and backend dependencies:
+   Run the following command in the root directory:
    ```bash
    npm install
    ```
 
-2. **Environment Variables:**
-   Copy the `.env.example` file (if present) to a new `.env` file and configure any necessary environment variables.
+2. **Start the Vite development server:**
    ```bash
-   cp .env.example .env
+   npm run dev
    ```
+   The storefront is available at `http://localhost:5173`. No backend process is required.
 
-3. **Start the Development Servers:**
-   - **Frontend (Vite):**
-     ```bash
-     npm run dev
-     ```
-     This will start the Vite development server, usually on `http://localhost:5173`.
-   
-   - **Backend (Express):**
-     In a separate terminal window, start the Express server:
-     ```bash
-     npm run server
-     ```
-     This will start the backend server using nodemon for automatic restarts on changes, usually on `http://localhost:5000`.
+### WhatsApp Checkout and Local History
 
-### Self-Hosted WhatsApp Owner Notifications (100% Free)
-
-This project sends owner order/profit notifications with `whatsapp-web.js` (no paid API provider required).
-
-1. Set environment values in `.env`:
-   - `WHATSAPP_OWNER_NUMBER` (digits only, no `+`)
-   - `WHATSAPP_SESSION_NAME` (default `store-owner`)
-   - `WHATSAPP_HEADLESS=false` for first-time pairing
-   - `WHATSAPP_CHROME_EXECUTABLE_PATH` only if browser auto-detection fails
-
-2. Start the backend (`npm run server`) and scan the QR shown in terminal.
-
-3. When paired, server logs show `[whatsapp-web.js] Client is ready.` and `/api/notify-owner` starts sending messages to the owner automatically.
-
-4. Optional health check endpoint:
-   - `GET /api/whatsapp/status` → `{ configured, initialized, ready }`
+When checkout is confirmed, the storefront saves an order snapshot to browser `localStorage`, clears the basket, and opens WhatsApp with the itemized message. The website cannot detect whether the customer presses WhatsApp’s final Send button, so the history status means “handed to WhatsApp.” Browser storage is private to the origin and browser profile; it is not automatically shared across different browsers or devices.
 
 ## Production Build & Deployment
 
-The application is configured to run as a single Node.js service in production. The Express server serves the API on `/api/*` and falls back to serving the built React frontend (`dist/index.html`) for all other routes.
+The storefront deploys as a static Vite build.
 
 1. **Build the Frontend:**
    Compile the React application into static files in the `dist` directory.
@@ -78,26 +50,15 @@ The application is configured to run as a single Node.js service in production. 
    npm run build
    ```
 
-2. **Start the Production Server:**
-   Run the Express server to serve the API and the static build.
-   ```bash
-   npm start
-   ```
+2. Deploy the generated `dist` directory to a static host such as Netlify.
 
-### Deployment (e.g., Render, Railway, Heroku)
-
-To deploy to a PaaS provider like Render:
-1. Connect your GitHub repository.
-2. Set the Environment to `Node`.
-3. Set the **Build Command** to: `npm install && npm run build`
-4. Set the **Start Command** to: `npm start`
-5. Ensure any environment variables from your local `.env` are added to the service's environment configuration.
+Set `VITE_SITE_URL` to the final public origin (for example, `https://shop.example`) in the hosting environment. Netlify also provides `URL` automatically. The prebuild step uses that origin to generate `robots.txt` and `sitemap.xml`, while the application uses it for canonical and social-sharing metadata.
 
 ## Project Structure
 
 - `/src`: React frontend source code (components, pages, styles).
-- `/server`: Node.js Express backend API and services.
-- `/data`: Contains the `inventory.xlsx` file used as the database.
+- `/server`: Legacy optional server code; it is not used by storefront checkout.
+- `/data`: Contains the `inventory_categorized.xlsx` file used as the database.
 - `/dist`: (Generated) The compiled, production-ready frontend build.
 
 ## License

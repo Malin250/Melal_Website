@@ -1,0 +1,50 @@
+{
+  "DRK-004": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Untitleddesign38_68077e7a242e9.png",
+    "sourcePage": "https://www.findit.rw/products/inyange-drinking-water-500ml",
+    "source": "Findit Rwanda / Isokko — Inyange Drinking Water 500mL",
+    "alt": "Inyange Natural Mineral Water 500mL plastic bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-012": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/11/Designsanstitre-2024-11-07T174848857_672ce1ccbad93_compressed_184kb_4.png",
+    "sourcePage": "https://app.isokko.com/shop-item/5581/fanta-citron-soft-drink-15l",
+    "source": "Simba Supermarket via Isokko — Fanta Citron 1.5L",
+    "alt": "Fanta Citron carbonated soft drink 1.5L PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-013": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/04/Fantacitron500ml_6807eedf7f6b8.png",
+    "sourcePage": "https://app.isokko.com/shop-item/11160/fanta-citron-500ml",
+    "source": "Isokko Rwanda — Fanta Citron 500mL",
+    "alt": "Fanta Citron carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-017": {
+    "imageUrl": "https://www.shoppi.cd/cdn/shop/files/ITM049901_Jeremy_9e72901f-28b4-4298-ac18-0a033d6cb743_1024x1024.jpg?v=1724323643",
+    "sourcePage": "https://www.shoppi.cd/products/fanta-anana-plastic-btl-1-5ltr",
+    "source": "Shoppi — Fanta Pineapple 1.5L",
+    "alt": "Fanta Pineapple carbonated soft drink 1.5L PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  },
+  "DRK-018": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2024/10/FantaPineappleflavoreddrink500ml_6719791ba6ea3_compressed_22kb_0.jpg",
+    "sourcePage": "https://app.isokko.com/shop-item/4411/fanta-pineapple-flavored-drink-500ml",
+    "source": "Isokko Rwanda — Fanta Pineapple 500mL",
+    "alt": "Fanta Pineapple carbonated soft drink 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": false
+  },
+  "DRK-022": {
+    "imageUrl": "https://isokko.com/m/media/upload/photos/2025/01/103_6790858dd32d9.png",
+    "sourcePage": "https://app.isokko.com/shop-item/10645/mirinda-fruity-carbonated-mixed-berry-flavoured-drink-500ml",
+    "source": "Isokko Rwanda, verified against Crown Beverages Uganda — Mirinda Fruity 500mL",
+    "alt": "Uganda Mirinda Fruity mixed berry soda 500mL PET bottle",
+    "match": "matched",
+    "whiteBackground": true
+  }
+}
