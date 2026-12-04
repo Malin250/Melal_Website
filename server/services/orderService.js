@@ -19,6 +19,7 @@ async function writeOrders(orders) {
   await fs.mkdir(path.dirname(ORDER_STORE_PATH), { recursive: true });
   const temporaryPath = `${ORDER_STORE_PATH}.tmp`;
   await fs.writeFile(temporaryPath, JSON.stringify(orders, null, 2), { mode: 0o600 });
+  await fs.chmod(temporaryPath, 0o600);
   await fs.rename(temporaryPath, ORDER_STORE_PATH);
 }
 

@@ -2,8 +2,9 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Asterisk, MapPin, Menu, Monitor, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Asterisk, Home, History, MapPin, Monitor, Moon, Search, ShoppingBag, Store, Sun, UserRound } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { getStoreStatus, STORE } from '../../config/store.js';
 import { playHaptic } from '../../utils/audioHaptics.js';
 import './chrome.css';
@@ -15,9 +16,22 @@ const links = [
   { to: '/contact', label: 'Visit' }
 ];
 
+function AccountAvatar({ user, compact = false }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  useEffect(() => setImageFailed(false), [user?.uid, user?.photoURL]);
+  const name = user?.displayName || user?.email?.split('@')[0] || 'Account';
+
+  return (
+    <span className={`fc-account-avatar${compact ? ' fc-account-avatar--compact' : ''}`} aria-hidden="true">
+      {user?.photoURL && !imageFailed
+        ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} />
+        : user ? name.charAt(0).toUpperCase() : <UserRound size={compact ? 18 : 17} />}
+    </span>
+  );
+}
+
 export function Navbar({ theme, onCycleTheme, onOpenCart }) {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [storeStatus, setStoreStatus] = useState(getStoreStatus);
   const headerRef = useRef(null);
@@ -25,6 +39,7 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
   const dialogRef = useRef(null);
   const navigate = useNavigate();
   const { totalItems } = useCart();
+  const { user } = useAuth();
   const reducedMotion = useReducedMotion();
   const nextTheme = { light: 'dark', dark: 'system', system: 'light' }[theme];
 
@@ -53,12 +68,10 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
     const handleKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setMobileOpen(false);
         setSearchOpen(true);
       }
       if (event.key === 'Escape') {
         setSearchOpen(false);
-        setMobileOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -100,7 +113,6 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
     playHaptic('pop');
     navigate(value ? `/products?search=${encodeURIComponent(value)}` : '/products');
     setSearchOpen(false);
-    setMobileOpen(false);
   };
 
   const tap = (callback) => {
@@ -109,7 +121,6 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
   };
 
   const openSearch = () => {
-    setMobileOpen(false);
     setSearchOpen(true);
   };
 
@@ -136,12 +147,19 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
             <button type="button" onClick={() => tap(openSearch)} className="fc-icon-button" aria-label="Search the catalog" aria-haspopup="dialog"><Search size={17} aria-hidden="true" /></button>
             <button type="button" onClick={(event) => { const origin = event.currentTarget; tap(() => onCycleTheme(origin)); }} className="fc-icon-button" aria-label={`Current theme: ${theme}. Switch to ${nextTheme} theme`} title={`Theme: ${theme} (switch to ${nextTheme})`}>{theme === 'system' ? <Monitor size={17} aria-hidden="true" /> : theme === 'dark' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}</button>
             <button type="button" data-basket-target onClick={() => tap(onOpenCart)} className="fc-basket" aria-label={`Open basket with ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}><ShoppingBag size={16} aria-hidden="true" /><span className="fc-basket-label">Basket</span><span className="fc-basket-count" data-basket-count aria-hidden="true"><span data-basket-count-value>{totalItems}</span></span></button>
-            <button type="button" onClick={() => tap(() => setMobileOpen((value) => !value))} className="fc-icon-button fc-menu-toggle" aria-expanded={mobileOpen} aria-controls="fc-mobile-navigation" aria-label={mobileOpen ? 'Close menu' : 'Open menu'}>{mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}</button>
+            <Link to="/account" className={`fc-account-button${user ? ' fc-account-button--signed-in' : ''}`} aria-label={user ? `Your account, signed in as ${user.displayName || user.email || 'customer'}` : 'Sign in to your account'} title={user ? 'Your account' : 'Sign in'}>
+              <AccountAvatar user={user} />
+              <span>{user ? 'Account' : 'Sign in'}</span>
+            </Link>
           </div>
         </div>
-        <AnimatePresence initial={false}>
-          {mobileOpen && <motion.nav id="fc-mobile-navigation" className="fc-mobile-nav" aria-label="Mobile navigation" initial={reducedMotion ? { opacity: 0.6 } : { clipPath: 'inset(0 0 100% 0)', opacity: 0 }} animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }} exit={reducedMotion ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)', opacity: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}><div className="fc-shell fc-mobile-links">{links.map((link) => <NavLink key={link.to} to={link.to} end={link.end} onClick={() => setMobileOpen(false)} className={({ isActive }) => `fc-nav-link${isActive ? ' fc-active' : ''}`}>{link.label}<ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}</div></motion.nav>}
-        </AnimatePresence>
+        <nav id="fc-mobile-navigation" className="fc-mobile-nav" aria-label="Mobile navigation">
+          <NavLink to="/" end className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><Home size={19} aria-hidden="true" /><span>Home</span></NavLink>
+          <NavLink to="/products" className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><Store size={19} aria-hidden="true" /><span>Shop</span></NavLink>
+          <NavLink to="/contact" className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><MapPin size={19} aria-hidden="true" /><span>Visit</span></NavLink>
+          <NavLink to="/orders" className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><History size={19} aria-hidden="true" /><span>Orders</span></NavLink>
+          <NavLink to="/account" className={({ isActive }) => `fc-mobile-tab fc-mobile-profile${isActive ? ' fc-mobile-tab--active' : ''}`}><AccountAvatar user={user} compact /><span>{user ? 'Account' : 'Sign in'}</span></NavLink>
+        </nav>
       </header>
       <AnimatePresence>
         {searchOpen && <motion.div data-lenis-prevent className="fc-search-overlay" initial={{ opacity: reducedMotion ? 0.65 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} onClick={() => setSearchOpen(false)}>

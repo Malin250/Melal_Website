@@ -131,4 +131,7 @@ dist-ssr
 server/cache/
 server/data/orders.json
 server/data/orders.json.tmp
+.firebase/
+firestore-debug.log
+ui-debug.log
 public/products.json

@@ -8,6 +8,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const PORT = process.env.PORT || 5000;
+const configuredProxyHops = Number(process.env.TRUST_PROXY_HOPS || 0);
+export const TRUST_PROXY_HOPS = Number.isInteger(configuredProxyHops) && configuredProxyHops >= 0
+  ? configuredProxyHops
+  : 0;
 
 export const INVENTORY_FILE_PATH =
   process.env.INVENTORY_FILE_PATH || path.join(__dirname, '/../data', 'inventory_categorized.xlsx');

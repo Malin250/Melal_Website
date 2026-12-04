@@ -23,6 +23,8 @@ test('persists an order and updates its notification status', async () => {
 
   await saveOrder(order);
   assert.equal((await getOrder(order.orderId)).status, 'notification_pending');
+  const fileMode = (await fs.stat(path.join(testDirectory, 'orders.json'))).mode & 0o777;
+  assert.equal(fileMode, 0o600, 'persisted customer order data is owner-readable only');
 
   await updateOrder(order.orderId, { status: 'notification_sent', messageId: 'wamid.test' });
   const saved = await getOrder(order.orderId);

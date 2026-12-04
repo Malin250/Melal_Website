@@ -1,12 +1,14 @@
-import React, { createContext, useContext, useReducer, useEffect, useState } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { hasProductPrice } from '../utils/productPrice.js';
+import { useAuth } from './AuthContext.jsx';
+import { auth } from '../../firebase.js';
+import { createOrderHistoryStore } from '../utils/orderHistoryStore.js';
+import { watchAccountOrders, saveAccountOrder, deleteAccountOrder, clearAccountOrders } from '../services/orderHistory.js';
+import { eraseAccountData } from '../services/accountData.js';
 
 const CartContext = createContext(null);
 
 const STORAGE_KEY = 'bld-cart';
-const LAST_ORDER_KEY = 'bld-last-order';
-const ORDER_HISTORY_KEY = 'bld-order-history-v1';
-const MAX_ORDER_HISTORY = 50;
 
 function loadCart() {
   try {
@@ -25,23 +27,11 @@ function saveCart(items) {
   }
 }
 
-function loadLastOrder() {
+function browserStorage() {
   try {
-    const raw = window.localStorage.getItem(LAST_ORDER_KEY);
-    const items = raw ? JSON.parse(raw) : [];
-    return Array.isArray(items) ? items : [];
+    return window.localStorage;
   } catch {
-    return [];
-  }
-}
-
-function loadOrderHistory() {
-  try {
-    const raw = window.localStorage.getItem(ORDER_HISTORY_KEY);
-    const orders = raw ? JSON.parse(raw) : [];
-    return Array.isArray(orders) ? orders : [];
-  } catch {
-    return [];
+    return undefined;
   }
 }
 
@@ -52,7 +42,7 @@ function cartReducer(state, action) {
       const existing = state.find((item) => item.id === id);
       if (existing) {
         return state.map((item) =>
-          item.id === id ? { ...item, qty: item.qty + 1 } : item
+          item.id === id ? { ...item, qty: Math.min(100, item.qty + 1) } : item
         );
       }
       return [...state, { id, name, imageUrl, imageFallbackUrl, price, qty: 1 }];
@@ -62,7 +52,7 @@ function cartReducer(state, action) {
     case 'UPDATE_QTY':
       return state.map((item) =>
         item.id === action.payload.id
-          ? { ...item, qty: Math.max(1, action.payload.qty) }
+          ? { ...item, qty: Math.min(100, Math.max(1, action.payload.qty)) }
           : item
       );
     case 'CLEAR':
@@ -75,9 +65,25 @@ function cartReducer(state, action) {
 }
 
 export function CartProvider({ children }) {
+  const { user, loading: authLoading } = useAuth();
   const [items, dispatch] = useReducer(cartReducer, null, loadCart);
-  const [hasLastOrder, setHasLastOrder] = useState(() => loadLastOrder().length > 0);
-  const [orderHistory, setOrderHistory] = useState(loadOrderHistory);
+  const [history] = useState(() => createOrderHistoryStore({
+    storage: browserStorage(),
+    remote: { watch: watchAccountOrders, save: saveAccountOrder, remove: deleteAccountOrder, clear: clearAccountOrders, eraseAccountData },
+    getCurrentUid: () => auth.currentUser?.uid || null,
+    isOnline: () => navigator.onLine !== false
+  }));
+  const historySnapshot = useSyncExternalStore(history.subscribe, history.getSnapshot);
+  const uid = user?.uid || null;
+  // Gate in render as well as in callbacks: no frame can display another account.
+  const currentScope = historySnapshot.uid === uid && (auth.currentUser?.uid || null) === uid;
+  const orderHistory = currentScope && !authLoading ? historySnapshot.orders : [];
+  const historyLoading = authLoading || !currentScope || historySnapshot.loading;
+
+  useLayoutEffect(() => {
+    history.setIdentity(uid, !authLoading);
+    return () => history.stop();
+  }, [history, uid, authLoading]);
 
   useEffect(() => {
     saveCart(items);
@@ -85,13 +91,19 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     const syncBrowserStorage = (event) => {
-      if (event.key === ORDER_HISTORY_KEY) setOrderHistory(loadOrderHistory());
+      history.storageChanged(event.key);
       if (event.key === STORAGE_KEY) dispatch({ type: 'REPLACE', payload: loadCart() });
-      if (event.key === LAST_ORDER_KEY) setHasLastOrder(loadLastOrder().length > 0);
     };
+    const syncNetwork = () => history.networkChanged();
     window.addEventListener('storage', syncBrowserStorage);
-    return () => window.removeEventListener('storage', syncBrowserStorage);
-  }, []);
+    window.addEventListener('online', syncNetwork);
+    window.addEventListener('offline', syncNetwork);
+    return () => {
+      window.removeEventListener('storage', syncBrowserStorage);
+      window.removeEventListener('online', syncNetwork);
+      window.removeEventListener('offline', syncNetwork);
+    };
+  }, [history]);
 
   const addItem = (product) =>
     dispatch({ type: 'ADD_ITEM', payload: product });
@@ -107,39 +119,10 @@ export function CartProvider({ children }) {
     dispatch({ type: 'CLEAR' });
   };
 
-  const saveLastOrder = () => {
-    try {
-      window.localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(items));
-      setHasLastOrder(items.length > 0);
-    } catch {
-      /* storage full – ignore repeat-basket convenience */
-    }
-  };
-
-  const repeatLastOrder = () => {
-    loadLastOrder().forEach((item) => {
-      for (let index = 0; index < Math.min(Number(item.qty) || 1, 100); index += 1) {
-        dispatch({ type: 'ADD_ITEM', payload: item });
-      }
-    });
-  };
-
-  const saveOrder = (order) => {
-    try {
-      const nextHistory = [order, ...loadOrderHistory().filter((entry) => entry.id !== order.id)]
-        .slice(0, MAX_ORDER_HISTORY);
-      window.localStorage.setItem(ORDER_HISTORY_KEY, JSON.stringify(nextHistory));
-      window.localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order.items));
-      setOrderHistory(nextHistory);
-      setHasLastOrder(order.items.length > 0);
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
   const repeatOrder = (orderId) => {
-    const order = loadOrderHistory().find((entry) => entry.id === orderId);
+    const current = history.getSnapshot();
+    if (!current.ready || current.uid !== (auth.currentUser?.uid || null)) return;
+    const order = current.orders.find((entry) => entry.id === orderId);
     if (!order?.items?.length) return;
     order.items.forEach((item) => {
       for (let index = 0; index < Math.min(Number(item.qty) || 1, 100); index += 1) {
@@ -148,26 +131,7 @@ export function CartProvider({ children }) {
     });
   };
 
-  const deleteOrder = (orderId) => {
-    const nextHistory = loadOrderHistory().filter((entry) => entry.id !== orderId);
-    try {
-      window.localStorage.setItem(ORDER_HISTORY_KEY, JSON.stringify(nextHistory));
-    } catch {
-      return false;
-    }
-    setOrderHistory(nextHistory);
-    return true;
-  };
-
-  const clearOrderHistory = () => {
-    try {
-      window.localStorage.removeItem(ORDER_HISTORY_KEY);
-      setOrderHistory([]);
-      return true;
-    } catch {
-      return false;
-    }
-  };
+  const repeatLastOrder = () => repeatOrder(history.getSnapshot().orders[0]?.id);
 
   const totalItems = items.reduce((sum, i) => sum + i.qty, 0);
   const totalPrice = items.reduce((sum, i) => sum + (Number(i.price) || 0) * i.qty, 0);
@@ -180,17 +144,23 @@ export function CartProvider({ children }) {
         removeItem,
         updateQty,
         clearCart,
-        saveLastOrder,
         repeatLastOrder,
-        hasLastOrder,
+        hasLastOrder: orderHistory.length > 0,
         totalItems,
         totalPrice,
         hasUnpricedItems,
         orderHistory,
-        saveOrder,
+        saveOrder: history.save,
         repeatOrder,
-        deleteOrder,
-        clearOrderHistory
+        deleteOrder: history.remove,
+        clearOrderHistory: history.clear,
+        eraseAccountData: history.eraseAccountData,
+        historyLoading,
+        historyError: currentScope ? historySnapshot.error : '',
+        historySyncState: currentScope && !authLoading ? historySnapshot.syncState : 'loading',
+        historyBusy: currentScope && historySnapshot.busy,
+        pendingOrderCount: currentScope ? historySnapshot.pendingCount : 0,
+        retryHistorySync: history.retry
       }}
     >
       {children}

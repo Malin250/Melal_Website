@@ -334,7 +334,7 @@ export function ProductsPage() {
                   <fieldset className="catalog-filter-group">
                     <legend className="eyebrow mb-3 text-[color:var(--text-soft)]">Aisles</legend>
                     <div className="flex max-h-40 flex-wrap gap-2 overflow-y-auto">
-                      {categories.map((category, index) => <motion.button key={category.value} type="button" aria-pressed={selectedCategories.includes(category.value)} onClick={() => toggleCategory(category.value)} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .22, delay: reducedMotion ? 0 : Math.min(index * .018, .2) }} className={`catalog-category-chip morph-control rounded-full border px-3 py-2 text-[10px] font-bold ${selectedCategories.includes(category.value) ? 'is-selected' : ''}`}>{category.label} <span>{category.count}</span></motion.button>)}
+                      {categories.map((category, index) => <motion.button key={category.value} type="button" aria-pressed={selectedCategories.includes(category.value)} onClick={() => toggleCategory(category.value)} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} whileTap={reducedMotion ? undefined : { scale: .96 }} transition={{ duration: reducedMotion ? 0 : .22, delay: reducedMotion ? 0 : Math.min(index * .018, .2) }} className={`catalog-category-chip morph-control rounded-full border px-3 py-2 text-[10px] font-bold ${selectedCategories.includes(category.value) ? 'is-selected' : ''}`}>{category.label} <span>{category.count}</span></motion.button>)}
                     </div>
                   </fieldset>
 

@@ -44,12 +44,8 @@ export async function sendOwnerWhatsAppMessage(message) {
   const data = await response.json();
 
   if (!response.ok) {
-    // eslint-disable-next-line no-console
-    console.error('[whatsapp] Meta API error:', JSON.stringify(data));
-    throw new Error(data?.error?.message || `Meta API returned ${response.status}`);
+    throw new Error(`Meta WhatsApp API request failed with status ${response.status}.`);
   }
 
-  // eslint-disable-next-line no-console
-  console.log('[whatsapp] Message sent, id:', data?.messages?.[0]?.id);
   return data?.messages?.[0]?.id;
 }

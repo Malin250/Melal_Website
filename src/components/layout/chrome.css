@@ -33,13 +33,17 @@
 .fc-nav-link:hover { background: var(--bg-card); color: var(--text-primary); }
 .fc-nav-link.fc-active { background: var(--btn-primary-bg); color: var(--text-on-brand); }
 .fc-nav-actions { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
+.fc-account-button { display: inline-flex; min-height: 41px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 9px; padding: 4px 14px 4px 5px; border: 1px solid var(--border-color); border-radius: 30px; background: var(--bg-card); color: var(--text-primary); font-size: 11px; font-weight: 700; transition: border-color .2s, background .2s, color .2s; }
+.fc-account-button:hover { border-color: var(--brand-green); background: var(--btn-primary-bg); color: var(--text-on-brand); }
+.fc-account-avatar { display: grid; width: 30px; height: 30px; flex: 0 0 30px; overflow: hidden; place-items: center; border-radius: 50%; background: var(--brand-green); color: var(--text-on-brand); font-size: 12px; font-weight: 800; }
+.fc-account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.fc-account-button--signed-in .fc-account-avatar { background: var(--bg-page); color: var(--text-primary); }
 .fc-icon-button { display: grid; width: 39px; height: 39px; padding: 0; border: 1px solid var(--border-color); border-radius: 50%; color: var(--text-primary); background: transparent; place-items: center; transition: background .2s, color .2s, border-color .2s; }
 .fc-icon-button:hover { border-color: var(--accent-amber); background: var(--accent-amber); color: var(--text-on-accent); }
 .fc-basket { display: flex; height: 41px; align-items: center; gap: 8px; padding: 0 10px 0 15px; border: 0; border-radius: 40px; background: var(--btn-primary-bg); color: var(--text-on-brand); font-size: 11px; font-weight: 700; transition: background .2s; }
 .fc-basket:hover { background: var(--brand-green-hover); }
 .fc-basket-count { display: grid; min-width: 22px; height: 22px; padding-inline: 4px; border-radius: 50%; background: var(--bg-card); color: var(--text-primary); font-size: 10px; place-items: center; }
-.fc-menu-toggle { display: none; }
-.fc-mobile-nav { display: none; overflow: hidden; }
+.fc-mobile-nav { display: none; }
 .fc-search-overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: max(12vh, 32px) 20px 32px; background: var(--overlay); backdrop-filter: blur(12px); color: var(--text-primary); }
 .fc-search-dialog { width: 100%; max-width: 660px; padding: 30px; border: 1px solid var(--border-color); border-radius: 24px; background: var(--bg-card); box-shadow: 0 30px 100px rgb(0 0 0 / .25); }
 .fc-search-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -103,11 +107,19 @@
 
 @media (max-width: 960px) {
   .fc-primary-nav { display: none; }
-  .fc-menu-toggle { display: grid; }
-  .fc-mobile-nav { display: block; }
-  .fc-mobile-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 12px; padding-bottom: 18px; border-top: 1px solid var(--border-color); }
-  .fc-mobile-links .fc-nav-link { justify-content: space-between; padding: 12px 14px; background: var(--bg-card); }
-  .fc-mobile-links .fc-nav-link.fc-active { background: var(--btn-primary-bg); color: var(--text-on-brand); }
+  .fc-account-button { display: none; }
+  .fc-basket { height: 39px; gap: 6px; padding: 0 7px 0 10px; }
+  .fc-mobile-nav { position: fixed; z-index: 60; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 7px 0 calc(7px + env(safe-area-inset-bottom)); padding-left: max(9px, env(safe-area-inset-left)); padding-right: max(9px, env(safe-area-inset-right)); border-top: 1px solid var(--border-color); background: color-mix(in srgb, var(--bg-header) 92%, transparent); color: var(--text-muted); box-shadow: 0 -10px 35px rgb(0 0 0 / .08); backdrop-filter: blur(22px) saturate(1.35); -webkit-backdrop-filter: blur(22px) saturate(1.35); }
+  .fc-mobile-tab { position: relative; display: flex; min-width: 0; min-height: 53px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 2px; border: 0; border-radius: 14px; background: transparent; color: inherit; font: inherit; font-size: 9px; font-weight: 600; line-height: 1; -webkit-tap-highlight-color: transparent; }
+  .fc-mobile-tab svg { flex: 0 0 auto; }
+  .fc-mobile-tab--active { color: var(--brand-green); }
+  .fc-mobile-tab--active::before { position: absolute; top: 1px; width: 24px; height: 2px; border-radius: 2px; background: var(--brand-green); content: ''; }
+  .fc-mobile-profile .fc-account-avatar { width: 21px; height: 21px; flex-basis: 21px; font-size: 9px; }
+  .fc-mobile-profile .fc-account-avatar svg { width: 16px; height: 16px; }
+  .fc-mobile-nav a:focus-visible, .fc-mobile-nav button:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: -2px; }
+  #root { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .cart-summary-bar { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+  .fc-order-history-toast { bottom: calc(142px + env(safe-area-inset-bottom)) !important; }
   .fc-footer-details { gap: 35px; }
 }
 
@@ -126,7 +138,9 @@
   .fc-basket { height: 35px; padding: 0 6px 0 10px; gap: 5px; }
   .fc-basket-label { display: none; }
   .fc-basket-count { min-width: 18px; height: 18px; font-size: 9px; }
-  .fc-mobile-links { grid-template-columns: repeat(2, 1fr); }
+  .fc-mobile-nav { gap: 0; padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right)); }
+  .fc-mobile-tab { font-size: 8px; }
+  .fc-nav-actions > .fc-icon-button:nth-child(2) { display: none; }
   .fc-search-dialog { padding: 22px; border-radius: 20px; }
   .fc-search-dialog h2 { margin-block: 22px 26px; }
   .fc-search-field { gap: 8px; min-height: 57px; padding-left: 12px; }

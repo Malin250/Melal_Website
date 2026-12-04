@@ -11,6 +11,7 @@ import { FutureCursor } from './components/effects/FutureCursor.jsx';
 import { MotionLayer } from './components/effects/MotionLayer.jsx';
 import { BasketMotion, animateThemeChange } from './components/effects/BasketMotion.jsx';
 import { isLowPower } from './utils/motion.js';
+import { OrderHistoryNotice } from './components/ui/OrderHistoryNotice.jsx';
 import './styles/experience.css';
 
 // Lazy-loaded routes for performance & code-splitting
@@ -19,6 +20,9 @@ const ProductsPage = lazy(() => import('./pages/ProductsPage.jsx').then((m) => (
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx').then((m) => ({ default: m.ContactPage })));
 const OrderHistoryPage = lazy(() => import('./pages/OrderHistoryPage.jsx').then((m) => ({ default: m.OrderHistoryPage })));
+const AccountPage = lazy(() => import('./pages/AccountPage.jsx').then((m) => ({ default: m.AccountPage })));
+const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages.jsx').then((m) => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = lazy(() => import('./pages/LegalPages.jsx').then((m) => ({ default: m.TermsPage })));
 
 function ScrollToTopOnRouteChange() {
   const location = useLocation();
@@ -58,7 +62,7 @@ export default function App() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const isCatalog = location.pathname === '/products';
-  const isEditorial = ['/orders', '/about', '/contact'].includes(location.pathname);
+  const isEditorial = ['/orders', '/about', '/contact', '/account', '/sign-in', '/privacy', '/terms'].includes(location.pathname);
   const darkMode = theme === 'dark' || (theme === 'system' && systemDark);
 
   useLayoutEffect(() => {
@@ -104,6 +108,7 @@ export default function App() {
         <ScrollToTopOnRouteChange />
         <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
         <CartSummaryBar onOpenCart={() => setCartOpen(true)} />
+        <OrderHistoryNotice />
 
         <main className={isHome ? 'home-main' : isCatalog ? 'catalog-main' : isEditorial ? 'editorial-main' : 'pb-16 pt-4 md:pt-8'}>
             <div
@@ -117,6 +122,10 @@ export default function App() {
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/orders" element={<OrderHistoryPage onOpenCart={() => setCartOpen(true)} />} />
+                  <Route path="/account" element={<AccountPage />} />
+                  <Route path="/sign-in" element={<AccountPage />} />
+                  <Route path="/privacy" element={<PrivacyPolicyPage />} />
+                  <Route path="/terms" element={<TermsPage />} />
                   <Route
                     path="*"
                     element={

@@ -12,8 +12,26 @@ const ROUTE_METADATA = {
   },
   '/orders': {
     title: 'Your Order History | Boutique La Différence',
-    description: 'Review and repeat the Boutique La Différence orders saved privately in this browser.',
+    description: 'Review and repeat your Boutique La Différence orders. Sign in to keep your history across devices, or keep shopping as a guest.',
     robots: 'noindex,follow'
+  },
+  '/account': {
+    title: 'Your Account | Boutique La Différence',
+    description: 'Sign in with Google to keep your Boutique La Différence order history across devices. Guest shopping is always available.',
+    robots: 'noindex,follow'
+  },
+  '/sign-in': {
+    title: 'Sign In | Boutique La Différence',
+    description: 'Sign in with Google to keep your Boutique La Différence order history across devices. Guest shopping is always available.',
+    robots: 'noindex,follow'
+  },
+  '/privacy': {
+    title: 'Privacy Policy | Boutique La Différence',
+    description: 'Learn what information Boutique La Différence uses when you browse, sign in, or prepare an order.'
+  },
+  '/terms': {
+    title: 'Terms and Conditions | Boutique La Différence',
+    description: 'Read the terms for browsing the Boutique La Différence catalog and preparing a shop order.'
   },
   '/contact': {
     title: 'Visit or Contact Us | Boutique La Différence',

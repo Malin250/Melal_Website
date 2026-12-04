@@ -2,7 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { FRONTEND_ORIGINS, PORT } from './config.js';
+import { FRONTEND_ORIGINS, PORT, TRUST_PROXY_HOPS } from './config.js';
+import { applySecurityHeaders } from './securityHeaders.js';
 import { getProducts } from './services/excelService.js';
 import { enrichProductsWithImages } from './services/imageService.js';
 import { getOrder, saveOrder, updateOrder } from './services/orderService.js';
@@ -17,26 +18,9 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 app.disable('x-powered-by');
-app.set('trust proxy', 1);
+app.set('trust proxy', TRUST_PROXY_HOPS);
 
-app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  res.setHeader('Content-Security-Policy', [
-    "default-src 'self'",
-    "base-uri 'self'",
-    "object-src 'none'",
-    "frame-ancestors 'none'",
-    "img-src 'self' data: https:",
-    "style-src 'self' 'unsafe-inline'",
-    "script-src 'self'",
-    "connect-src 'self' https://graph.facebook.com",
-    "frame-src https://www.google.com https://www.google.com/maps/"
-  ].join('; '));
-  next();
-});
+app.use(applySecurityHeaders);
 
 app.use(
   cors({

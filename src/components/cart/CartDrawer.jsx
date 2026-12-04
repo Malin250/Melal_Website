@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Copy, FileText, MapPin, MessageCircle, Minus, Plus, Share2, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { useDeliveryLocation } from '../../context/DeliveryLocationContext.jsx';
+import { DEFAULT_NEIGHBORHOOD_ID, KIGALI_NEIGHBORHOODS } from '../../config/delivery.js';
 import { formatKigaliTime, getMomentInventoryNote, getShoppingMoment, getTimeBasedPicks } from './shoppingMoment.js';
 import { loadProductCatalog } from '../../utils/productCatalog.js';
 import { PixelProductImage } from '../effects/PixelProductImage.jsx';
@@ -58,16 +61,7 @@ async function copyOrderText(text) {
   if (!copied) throw new Error('Copy is unavailable.');
 }
 
-const KIGALI_NEIGHBORHOODS = [
-  { id: 'zindiro-pickup', name: 'Zindiro (Store Pickup)', time: 'Ready in 10–15 mins', fare: 'Free' },
-  { id: 'zindiro-doorstep', name: 'Zindiro / Bumbogo (Doorstep)', time: '15–20 mins moto', fare: 'Free (> 10k RWF)' },
-  { id: 'kimironko', name: 'Kimironko / Kibagabaga', time: '20–30 mins moto', fare: 'Est. ~1,000 RWF' },
-  { id: 'nyarutarama', name: 'Nyarutarama / Remera / Gishushu', time: '30–40 mins moto', fare: 'Est. ~1,500 RWF' },
-  { id: 'kacyiru', name: 'Kacyiru / Kiyovu / Downtown', time: '40–55 mins moto', fare: 'Est. ~2,000 RWF' },
-  { id: 'other', name: 'Other Kigali Neighborhood', time: 'Courier confirmed on WhatsApp', fare: 'Fare on WhatsApp' }
-];
-
-function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName) {
+function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName, deliveryDetails) {
   const hasUnpricedItems = items.some((item) => !hasProductPrice(item.price));
   const lines = [
     `Hello Boutique La Différence!${customerName ? ` My name is ${customerName.trim()}.` : ''}`,
@@ -93,6 +87,7 @@ function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName) {
     lines.push(
       '',
       `📍 Destination: ${neighborhood.name}`,
+      ...(deliveryDetails ? [`🏠 Directions / landmark: ${deliveryDetails}`] : []),
       `⏱️ Delivery window: ${neighborhood.time} (${neighborhood.fare})`
     );
   }
@@ -181,10 +176,15 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
 
 export function CartDrawer({ open, onClose }) {
   const { items, addItem, removeItem, updateQty, clearCart, saveOrder, repeatLastOrder, hasLastOrder, totalItems, totalPrice, hasUnpricedItems } = useCart();
+  const { user, loading: authLoading } = useAuth();
+  const { location: preferredLocation, loading: locationLoading, error: locationError, saveLocation } = useDeliveryLocation();
   const [showConfirm, setShowConfirm] = useState(false);
   const [showReceiptPreview, setShowReceiptPreview] = useState(false);
   const [customerName, setCustomerName] = useState('');
-  const [selectedNeighborhoodId, setSelectedNeighborhoodId] = useState('zindiro-doorstep');
+  const [selectedNeighborhoodId, setSelectedNeighborhoodId] = useState(DEFAULT_NEIGHBORHOOD_ID);
+  const [deliveryDetails, setDeliveryDetails] = useState('');
+  const [locationEdited, setLocationEdited] = useState(false);
+  const [saveLocationWithOrder, setSaveLocationWithOrder] = useState(false);
   const [catalogProducts, setCatalogProducts] = useState([]);
   const [catalogSource, setCatalogSource] = useState('');
   const [quickPicksLoading, setQuickPicksLoading] = useState(false);
@@ -194,13 +194,17 @@ export function CartDrawer({ open, onClose }) {
   const [checkoutOrderId, setCheckoutOrderId] = useState('');
   const drawerRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const accountName = user?.displayName?.trim()
+    || user?.providerData?.map((profile) => profile.displayName?.trim()).find(Boolean)
+    || '';
+  const orderCustomerName = accountName || customerName.trim();
 
   useEffect(() => {
     if (!open) return undefined;
     const returnFocus = document.activeElement;
     drawerRef.current?.focus();
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape' && orderStatus !== 'saving-location') onClose();
       if (event.key !== 'Tab') return;
       const modals = document.querySelectorAll('.basket-modal-card');
       const dialog = modals[modals.length - 1] || drawerRef.current;
@@ -224,13 +228,31 @@ export function CartDrawer({ open, onClose }) {
       window.removeEventListener('keydown', handleKeyDown);
       if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus();
     };
-  }, [open, onClose]);
+  }, [open, onClose, orderStatus]);
   const catalogLoaded = useRef(false);
 
   const selectedNeighborhood = useMemo(
     () => KIGALI_NEIGHBORHOODS.find((n) => n.id === selectedNeighborhoodId) || KIGALI_NEIGHBORHOODS[0],
     [selectedNeighborhoodId]
   );
+
+  useEffect(() => {
+    setSelectedNeighborhoodId(preferredLocation?.neighborhoodId || DEFAULT_NEIGHBORHOOD_ID);
+    setDeliveryDetails(preferredLocation?.details || '');
+    setLocationEdited(false);
+    setSaveLocationWithOrder(false);
+  }, [user?.uid]);
+
+  useEffect(() => {
+    setCustomerName(accountName);
+  }, [user?.uid, accountName]);
+
+  useEffect(() => {
+    if (!locationEdited && preferredLocation) {
+      setSelectedNeighborhoodId(preferredLocation.neighborhoodId);
+      setDeliveryDetails(preferredLocation.details);
+    }
+  }, [preferredLocation, locationEdited]);
 
   useEffect(() => {
     if (!open || catalogLoaded.current) return undefined;
@@ -297,7 +319,7 @@ export function CartDrawer({ open, onClose }) {
   const createCheckoutPayload = () => {
     const orderId = checkoutOrderId || createOrderId();
     if (!checkoutOrderId) setCheckoutOrderId(orderId);
-    const message = `${buildWhatsAppMessage(items, totalPrice, selectedNeighborhood, customerName)}\n\nOrder reference: ${orderId}`;
+    const message = `${buildWhatsAppMessage(items, totalPrice, selectedNeighborhood, orderCustomerName, deliveryDetails)}\n\nOrder reference: ${orderId}`;
     return {
       message,
       url: getWhatsAppUrl(message),
@@ -316,15 +338,16 @@ export function CartDrawer({ open, onClose }) {
         totalPrice,
         hasUnpricedItems,
         totalItems,
-        customerName: customerName.trim(),
+        customerName: orderCustomerName,
         neighborhood: selectedNeighborhood.name,
+        deliveryDetails,
         deliveryWindow: selectedNeighborhood.time,
         deliveryFare: selectedNeighborhood.fare
       }
     };
   };
 
-  const handleOrderWhatsApp = () => {
+  const handleOrderWhatsApp = async () => {
     if (!items.length) return;
     playHaptic('pop');
     setOrderStatus('sending');
@@ -336,10 +359,13 @@ export function CartDrawer({ open, onClose }) {
 
     const { order, url } = createCheckoutPayload();
 
-    if (!saveOrder(order)) {
-      whatsappWindow.close();
-      setOrderStatus('failed');
-      return;
+    if (user && saveLocationWithOrder && !preferredLocation) {
+      setOrderStatus('saving-location');
+      try {
+        await saveLocation({ neighborhoodId: selectedNeighborhoodId, details: deliveryDetails });
+      } catch {
+        // Keep the WhatsApp order available if saving the preference fails.
+      }
     }
 
     try {
@@ -351,8 +377,15 @@ export function CartDrawer({ open, onClose }) {
       return;
     }
 
+    // Opening WhatsApp stays tied to the click, even if saving history is unavailable.
+    let historySaved = false;
+    try {
+      historySaved = saveOrder(order);
+    } catch {
+      // A history failure must not interrupt a WhatsApp handoff that already opened.
+    }
     clearCart();
-    setOrderStatus('sent');
+    setOrderStatus(historySaved ? 'sent' : 'sent-history-failed');
     setCheckoutOrderId('');
     setShowConfirm(false);
     setShowReceiptPreview(false);
@@ -394,7 +427,7 @@ export function CartDrawer({ open, onClose }) {
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reducedMotion ? undefined : { opacity: 0 }}
-            onClick={onClose}
+            onClick={() => { if (orderStatus !== 'saving-location') onClose(); }}
           />
 
           {/* Drawer */}
@@ -426,6 +459,7 @@ export function CartDrawer({ open, onClose }) {
               </div>
               <button
                 type="button"
+                disabled={orderStatus === 'saving-location'}
                 onClick={() => {
                   playHaptic('pop');
                   onClose();
@@ -439,6 +473,7 @@ export function CartDrawer({ open, onClose }) {
 
             {/* Items & Agaseke Delivery Section */}
             <div data-lenis-prevent className="cart-drawer-scroll flex-1 overflow-y-auto px-5 py-4 space-y-5">
+              {!authLoading && !user && <p className="rounded-lg border border-[color:var(--line)] bg-[color:var(--surface)] px-3 py-3 text-base leading-6 text-[color:var(--text-soft)]"><Link to="/account" onClick={onClose} className="font-semibold text-[color:var(--text)] underline underline-offset-4">Sign in to save orders across devices.</Link> It’s optional — you can keep ordering as a guest.</p>}
               {items.length === 0 ? (
                 <div className="space-y-6">
                   <div className="cart-empty-card rounded-2xl bg-[color:var(--surface)] p-5">
@@ -493,6 +528,7 @@ export function CartDrawer({ open, onClose }) {
                         value={selectedNeighborhoodId}
                         onChange={(e) => {
                           playHaptic('click');
+                          setLocationEdited(true);
                           setSelectedNeighborhoodId(e.target.value);
                         }}
                         className="w-full appearance-none rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-card)] px-3 py-2 text-xs font-semibold text-[color:var(--text)] outline-none focus:ring-2 focus:ring-[color:var(--sky)]"
@@ -506,6 +542,30 @@ export function CartDrawer({ open, onClose }) {
                       <ChevronDown className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-[color:var(--text-soft)]" />
                     </div>
 
+                    <label className="mt-3 block px-0.5 text-[10px] font-semibold text-[color:var(--text)]">
+                      <span className="mb-1 block">Street, building, or nearby landmark · optional</span>
+                      <input
+                        type="text"
+                        maxLength={180}
+                        autoComplete="street-address"
+                        value={deliveryDetails}
+                        onChange={(event) => {
+                          setLocationEdited(true);
+                          setDeliveryDetails(event.target.value);
+                        }}
+                        placeholder="e.g. Blue gate near the market"
+                        className="w-full rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-card)] px-3 py-2 text-xs font-medium text-[color:var(--text)] outline-none focus:ring-2 focus:ring-[color:var(--sky)]"
+                      />
+                    </label>
+                    {user && !locationLoading && !preferredLocation && !locationError && (
+                      <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-3 text-[11px] leading-relaxed text-[color:var(--text)]">
+                        <input type="checkbox" className="mt-0.5 accent-[color:var(--brand)]" checked={saveLocationWithOrder} onChange={(event) => setSaveLocationWithOrder(event.target.checked)} />
+                        <span>Save this as my preferred delivery location so it’s ready next time. You can edit it anytime in your account.</span>
+                      </label>
+                    )}
+                    {preferredLocation && <p className="mt-2 px-1 text-[10px] text-[color:var(--text-soft)]">Your saved delivery location is selected. Edit it anytime from your account.</p>}
+                    {user && locationError && <p role="status" className="mt-2 px-1 text-[10px] text-[color:var(--text-soft)]">Your saved location could not be checked. You can continue ordering; manage it from your account.</p>}
+
                     <div className="mt-2 flex items-center justify-between text-[11px] text-[color:var(--text-soft)]">
                       <span>Estimated delivery:</span>
                       <span className="font-bold text-[color:var(--text)]">{selectedNeighborhood.time}</span>
@@ -517,11 +577,14 @@ export function CartDrawer({ open, onClose }) {
                     <label className="floating-field">
                       <input
                         type="text"
-                        value={customerName}
+                        maxLength={80}
+                        autoComplete="name"
+                        value={accountName || customerName}
+                        readOnly={Boolean(accountName)}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder=" "
                       />
-                      <span>Your name for the order · optional</span>
+                      <span>{accountName ? 'Name from your account' : 'Your name for the order · optional'}</span>
                     </label>
                   </div>
 
@@ -562,8 +625,9 @@ export function CartDrawer({ open, onClose }) {
                           )}
                           <div className="mt-1 flex items-center justify-between">
                             <div className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--line)] bg-[color:var(--bg-card)]">
-                              <button
+                              <motion.button
                                 type="button"
+                                whileTap={reducedMotion ? undefined : { scale: .88 }}
                                 onClick={() => {
                                   playHaptic('click');
                                   updateQty(item.id, item.qty - 1);
@@ -573,13 +637,14 @@ export function CartDrawer({ open, onClose }) {
                                 className="morph-control inline-flex h-7 w-7 items-center justify-center rounded-l-lg text-[color:var(--text-soft)] disabled:opacity-30"
                               >
                                 <Minus className="h-3 w-3" />
-                              </button>
+                              </motion.button>
                               <span className="min-w-[1.5rem] text-center text-xs font-bold text-[color:var(--text)]">
                                 {item.qty}
                               </span>
-                              <button
+                              <motion.button
                                 type="button"
                                 aria-label={`Increase ${item.name} quantity`}
+                                whileTap={reducedMotion ? undefined : { scale: .88 }}
                                 onClick={() => {
                                   playHaptic('click');
                                   updateQty(item.id, item.qty + 1);
@@ -587,7 +652,7 @@ export function CartDrawer({ open, onClose }) {
                                 className="morph-control inline-flex h-7 w-7 items-center justify-center rounded-r-lg text-[color:var(--text-soft)]"
                               >
                                 <Plus className="h-3 w-3" />
-                              </button>
+                              </motion.button>
                             </div>
                             {Number(item.price) > 0 && (
                               <span className="text-xs font-bold text-[color:var(--text)]">
@@ -701,7 +766,7 @@ export function CartDrawer({ open, onClose }) {
                     <p className="text-[10px] text-[color:var(--ink-muted)]">{STORE.addressLine} · {STORE.landmark}</p>
                     <p className="text-[10px] text-[color:var(--ink-muted)]">{STORE.phoneDisplay}</p>
                     <p className="mt-2 text-[10px] text-[color:var(--ink-muted)]">{currentTime.toLocaleString('en-GB')}</p>
-                    {customerName && <p className="mt-1 font-bold text-xs">Customer: {customerName}</p>}
+                    {orderCustomerName && <p className="mt-1 font-bold text-xs">Customer: {orderCustomerName}</p>}
                   </div>
 
                   {/* Receipt Items */}
@@ -731,6 +796,7 @@ export function CartDrawer({ open, onClose }) {
                       <span>Delivery est.:</span>
                       <span>{selectedNeighborhood.time}</span>
                     </div>
+                    {deliveryDetails && <p className="mt-1 text-[10px] text-[color:var(--ink-muted)]">Directions: {deliveryDetails}</p>}
                   </div>
 
                   {/* Receipt Footer */}
@@ -787,13 +853,9 @@ export function CartDrawer({ open, onClose }) {
                       Send this basket to WhatsApp?
                     </h3>
                     <p className="mt-1 text-xs text-[color:var(--text-soft)]">
-                      Your basket clears only after WhatsApp opens for <strong className="text-[color:var(--text)]">{selectedNeighborhood.name}</strong>. A private copy is then saved in this browser.
+                      Your basket clears only after WhatsApp opens for <strong className="text-[color:var(--text)]">{selectedNeighborhood.name}</strong>. {user ? 'We then save a copy to your account when the connection is available.' : 'We then save a guest copy in this browser profile when storage is available.'} {saveLocationWithOrder && 'We’ll also save this as your preferred delivery location.'} Opening WhatsApp does not confirm the order; send the message and confirm with the shop.
                     </p>
-                    {orderStatus === 'failed' && (
-                      <p role="alert" className="mt-3 w-full rounded-xl border border-[color:var(--line)] px-3 py-2 text-left text-[11px] text-[color:var(--text)]">
-                        This browser could not save the order history. Your basket is still here. Check that private browsing or storage blocking is disabled, then try again.
-                      </p>
-                    )}
+                    {orderStatus === 'saving-location' && <p role="status" className="mt-3 text-[11px] font-semibold text-[color:var(--text)]">Saving your preferred location…</p>}
                     {orderStatus === 'blocked' && (
                       <p role="alert" className="mt-3 w-full rounded-xl border border-[color:var(--line)] px-3 py-2 text-left text-[11px] text-[color:var(--text)]">
                         WhatsApp was blocked, so your basket was kept. Allow pop-ups and try again, or copy/share the order below.
@@ -836,6 +898,7 @@ export function CartDrawer({ open, onClose }) {
                       <button
                         type="button"
                         onClick={() => setShowConfirm(false)}
+                        disabled={orderStatus === 'saving-location'}
                         className="morph-control flex-1 rounded-full border border-[color:var(--line)] px-4 py-2.5 text-xs font-semibold text-[color:var(--text)]"
                       >
                         Back
@@ -843,11 +906,11 @@ export function CartDrawer({ open, onClose }) {
                       <button
                         type="button"
                         onClick={handleOrderWhatsApp}
-                        disabled={orderStatus === 'sending'}
+                        disabled={orderStatus === 'sending' || orderStatus === 'saving-location'}
                         className="morph-control inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[color:var(--ink)] px-4 py-2.5 text-xs font-bold text-white disabled:cursor-wait disabled:opacity-60"
                       >
                         <CheckoutGlyph />
-                        Save &amp; open WhatsApp
+                        {orderStatus === 'saving-location' ? 'Saving location…' : 'Open WhatsApp'}
                       </button>
                     </div>
                     <div className={`mt-2 grid w-full gap-2 ${typeof navigator.share === 'function' ? 'grid-cols-2' : 'grid-cols-1'}`}>

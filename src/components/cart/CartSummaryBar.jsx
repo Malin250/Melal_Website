@@ -17,8 +17,11 @@ export function CartSummaryBar({ onOpenCart }) {
           transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 34 }}
           className="cart-summary-bar pointer-events-none fixed inset-x-4 bottom-6 z-40 flex justify-center"
         >
-          <button
+          <motion.button
             type="button"
+            whileHover={reducedMotion ? undefined : { scale: 1.025, y: -2 }}
+            whileTap={reducedMotion ? undefined : { scale: .97 }}
+            transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 28 }}
             onClick={onOpenCart}
             className="basket-summary-button morph-control pointer-events-auto inline-flex max-w-full items-center gap-3 whitespace-nowrap rounded-full bg-[color:var(--ink)] px-5 py-3 text-white shadow-[var(--shadow)]"
           >
@@ -39,7 +42,7 @@ export function CartSummaryBar({ onOpenCart }) {
             )}
 
             <ShoppingCart className="h-4 w-4 opacity-70" />
-          </button>
+          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>

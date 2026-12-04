@@ -121,7 +121,7 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
     throw new Error(`Inventory file not found at ${filePath}`);
   }
 
-  const workbook = xlsx.readFile(filePath);
+  const workbook = xlsx.read(fs.readFileSync(filePath), { type: 'buffer' });
 
   const allProducts = [];
   let idCounter = 1;
@@ -235,14 +235,6 @@ export function parseInventoryFile(filePath = INVENTORY_FILE_PATH) {
       });
     });
   });
-
-  // Debug log – total and first sample
-  // eslint-disable-next-line no-console
-  console.log('[excelService] Parsed products count:', allProducts.length);
-  if (allProducts.length > 0) {
-    // eslint-disable-next-line no-console
-    console.log('[excelService] Sample product:', allProducts[0]);
-  }
 
   return allProducts;
 }

@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsHistory(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validItem(item) {
+      return item is map
+        // Keep checks bounded so the maximum 50-item order fits the rules
+        // expression budget. Ownership and root order validation remain strict.
+        && item.qty is int && item.qty >= 1 && item.qty <= 100;
+    }
+
+    function validDeliveryLocation(data) {
+      return data.keys().hasAll(['neighborhoodId', 'details', 'updatedAt'])
+        && data.keys().hasOnly(['neighborhoodId', 'details', 'updatedAt'])
+        && data.neighborhoodId is string
+        && data.neighborhoodId in [
+          'zindiro-pickup', 'zindiro-doorstep', 'kimironko',
+          'nyarutarama', 'kacyiru', 'other'
+        ]
+        && data.details is string && data.details.size() <= 180
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // Rules cannot iterate lists. Validate the list bounds and first entry;
+    // the client normalizer validates each item before saving/displaying.
+    function validItems(items) {
+      return items is list && items.size() >= 1 && items.size() <= 50
+        && validItem(items[0]);
+    }
+
+    function validOrder(data, orderId) {
+      return data.keys().hasAll([
+          'id', 'createdAt', 'status', 'items', 'totalPrice', 'totalItems',
+          'hasUnpricedItems', 'customerName', 'neighborhood', 'deliveryWindow',
+          'deliveryFare', 'savedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'createdAt', 'status', 'items', 'totalPrice', 'totalItems',
+          'hasUnpricedItems', 'customerName', 'neighborhood', 'deliveryWindow',
+          'deliveryFare', 'deliveryDetails', 'savedAt'
+        ])
+        && data.id is string && data.id == orderId && data.id.size() > 0 && data.id.size() <= 80
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.createdAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,9})?Z$')
+        && data.status == 'whatsapp-handoff'
+        && validItems(data.items)
+        && data.totalPrice is number && data.totalPrice >= 0
+        && data.totalItems is int && data.totalItems >= 1 && data.totalItems <= 5000
+        && data.hasUnpricedItems is bool
+        && data.customerName is string && data.customerName.size() <= 80
+        && data.neighborhood is string && data.neighborhood.size() <= 120
+        && (!('deliveryDetails' in data) || (data.deliveryDetails is string && data.deliveryDetails.size() <= 180))
+        && data.deliveryWindow is string && data.deliveryWindow.size() <= 120
+        && data.deliveryFare is string && data.deliveryFare.size() <= 120
+        && data.savedAt is timestamp && data.savedAt == request.time;
+    }
+
+    match /users/{uid}/orders/{orderId} {
+      allow read, delete: if ownsHistory(uid);
+      allow create: if ownsHistory(uid) && validOrder(request.resource.data, orderId);
+      allow update: if ownsHistory(uid)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.createdAt == resource.data.createdAt
+        && validOrder(request.resource.data, orderId);
+    }
+
+    match /users/{uid}/preferences/{preferenceId} {
+      allow read: if ownsHistory(uid) && preferenceId == 'deliveryLocation';
+      allow create, update: if ownsHistory(uid)
+        && preferenceId == 'deliveryLocation'
+        && validDeliveryLocation(request.resource.data);
+      allow delete: if ownsHistory(uid) && preferenceId == 'deliveryLocation';
+    }
+
+    // No other Firestore documents are public or writable.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
