@@ -5,6 +5,11 @@ import { auth, googleProvider } from '../../firebase.js';
 const AuthContext = createContext(null);
 
 function authMessage(error) {
+  // Firebase error codes are safe to show and let support distinguish provider,
+  // domain, and browser failures without exposing the raw error or user data.
+  const errorCode = typeof error?.code === 'string' && /^[a-z0-9-]+\/[a-z0-9-]+$/i.test(error.code)
+    ? error.code
+    : '';
   switch (error?.code) {
     case 'auth/popup-closed-by-user':
     case 'auth/cancelled-popup-request':
@@ -18,6 +23,14 @@ function authMessage(error) {
       return 'Google sign-in is not available yet. You can still browse and order as a guest.';
     case 'auth/network-request-failed':
       return 'Could not connect to Google sign-in. Check your connection and try again.';
+    case 'auth/web-storage-unsupported':
+      return 'Google sign-in needs browser storage. Enable cookies and site data for this shop, then try again.';
+    case 'auth/invalid-api-key':
+      return 'Google sign-in is misconfigured for this website. Please contact the shop and share code auth/invalid-api-key.';
+    case 'auth/auth-domain-config-required':
+      return 'Google sign-in needs an Authentication domain configured for this website. Please contact the shop and share code auth/auth-domain-config-required.';
+    case 'auth/internal-error':
+      return 'Google sign-in could not finish. Please try again; if it continues, contact the shop and share code auth/internal-error.';
     case 'auth/too-many-requests':
       return 'There have been too many sign-in attempts. Please try again in a little while.';
     case 'auth/user-token-expired':
@@ -30,7 +43,7 @@ function authMessage(error) {
     case 'app/auth-delete-failed':
       return 'Your saved orders and delivery location were removed, but Firebase could not finish deleting the shop account. Return here and try again.';
     default:
-      return 'Your account could not be updated. Please try again. Guest checkout is still available.';
+      return `Your account could not be updated. Please try again. Guest checkout is still available.${errorCode ? ` Support code: ${errorCode}.` : ''}`;
   }
 }
 
