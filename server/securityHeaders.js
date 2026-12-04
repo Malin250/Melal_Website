@@ -4,7 +4,7 @@ export const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self' https://accounts.google.com",
-  "script-src 'self' 'sha256-1nqFI96zRN2OE63YF6oli4qhLBpFAtz2JBA2nfe2ZNw='",
+  "script-src 'self' https://apis.google.com 'sha256-1nqFI96zRN2OE63YF6oli4qhLBpFAtz2JBA2nfe2ZNw='",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
