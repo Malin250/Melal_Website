@@ -1,13 +1,23 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { ChevronDown, Grid2X2, ImageOff, LayoutGrid, List, Plus, Rows3, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ChevronDown, Grid2X2, ImageOff, LayoutGrid, List, Plus, Rows3, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Flip } from 'gsap/Flip';
 import { useCart } from '../context/CartContext.jsx';
 import { InteractiveProductCard } from '../components/products/InteractiveProductCard.jsx';
+import { PixelProductImage } from '../components/effects/PixelProductImage.jsx';
 import { loadProductCatalog } from '../utils/productCatalog.js';
 import { normalizeSearchText } from '../utils/productSearch.js';
+import { compareProductPrices, formatProductPrice as formatPrice, hasProductPrice } from '../utils/productPrice.js';
 import { playHaptic } from '../utils/audioHaptics.js';
+import { useTextMotion } from '../utils/useTextMotion.js';
+import { isLowPower, refreshMotion } from '../utils/motion.js';
+import { useProductMotion } from '../utils/useProductMotion.js';
+import '../styles/catalog.css';
 
+gsap.registerPlugin(ScrollTrigger, Flip);
 const CATALOG_VIEW_KEY = 'bld-catalog-view';
 const PRODUCTS_PER_PAGE = 24;
 const VIEW_MODES = [
@@ -24,10 +34,6 @@ function loadCatalogView() {
   } catch {
     return 'big-icon';
   }
-}
-
-function formatPrice(value) {
-  return `RWF ${Number(value).toLocaleString()}`;
 }
 
 function formatCatalogDate(value) {
@@ -63,6 +69,8 @@ function FollowQuickViewImage({ src, alt, onError, reducedMotion }) {
 }
 
 export function ProductsPage() {
+  const catalogRef = useRef(null);
+  const layoutState = useRef(null);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -161,14 +169,14 @@ export function ProductsPage() {
     const terms = debouncedSearch.split(/\s+/).filter(Boolean);
     let result = products.filter((product) => {
       const price = Number(product.price);
-      const searchable = normalizeSearchText(`${product.name || ''} ${product.company || ''} ${product.category || ''}`);
+      const searchable = normalizeSearchText(`${product.name || ''} ${product.company || ''} ${product.category || ''} ${product.size || ''} ${(product.aliases || []).join(' ')}`);
       return (!selectedCategories.length || selectedCategories.includes(normalizeSearchText(product.category)))
         && (!selectedCompanies.length || selectedCompanies.includes(normalizeSearchText(product.company)))
         && terms.every((term) => searchable.includes(term))
-        && (minPrice === '' || (Number.isFinite(price) && price >= Number(minPrice)))
-        && (maxPrice === '' || (Number.isFinite(price) && price <= Number(maxPrice)));
+        && (minPrice === '' || (hasProductPrice(product.price) && price >= Number(minPrice)))
+        && (maxPrice === '' || (hasProductPrice(product.price) && price <= Number(maxPrice)));
     });
-    if (sortBy.startsWith('price-')) result = [...result].sort((a, b) => (Number(a.price) - Number(b.price)) * (sortBy === 'price-asc' ? 1 : -1));
+    if (sortBy.startsWith('price-')) result = [...result].sort((a, b) => compareProductPrices(a, b, sortBy === 'price-asc' ? 1 : -1));
     if (sortBy.startsWith('name-')) result = [...result].sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')) * (sortBy === 'name-asc' ? 1 : -1));
     return result;
   }, [products, selectedCategories, selectedCompanies, debouncedSearch, minPrice, maxPrice, sortBy]);
@@ -177,7 +185,45 @@ export function ProductsPage() {
     () => visibleProducts.slice(0, visibleLimit),
     [visibleProducts, visibleLimit]
   );
+  const heroProducts = useMemo(() => {
+    const featured = ['BSC-076', 'DRK-064']
+      .map((id) => products.find((product) => product.id === id))
+      .filter(Boolean);
+    return featured.length >= 2 ? featured : products.filter((product) => product.imageUrl).slice(0, 2);
+  }, [products]);
   const catalogDateLabel = useMemo(() => formatCatalogDate(catalogGeneratedAt), [catalogGeneratedAt]);
+
+  useTextMotion(catalogRef, loading);
+  useProductMotion(catalogRef, `${viewMode}-${displayedProducts.map(product => product.id).join(',')}`);
+
+  useLayoutEffect(() => {
+    const state = layoutState.current;
+    layoutState.current = null;
+    if (!state || reducedMotion || isLowPower()) return undefined;
+    const context = gsap.context(() => {
+      Flip.from(state, { duration: 0.75, ease: 'power3.out', scale: true, simple: true,
+        onComplete: refreshMotion, onInterrupt: refreshMotion });
+    }, catalogRef);
+    return () => context.revert();
+  }, [viewMode, reducedMotion]);
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      if (isLowPower()) return undefined;
+      gsap.to('[data-catalog-hero-art]', {
+        y: -38,
+        ease: 'none',
+        scrollTrigger: { trigger: '.catalog-hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+      refreshMotion();
+    }, catalogRef);
+    return () => media.revert();
+  }, []);
+
+  useEffect(() => {
+    refreshMotion();
+  }, [loading, products.length]);
 
   useEffect(() => {
     setVisibleLimit(PRODUCTS_PER_PAGE);
@@ -218,20 +264,49 @@ export function ProductsPage() {
   };
 
   return (
-    <div className="pb-16">
-      <header className="grid gap-6 rounded-[2rem] bg-[color:var(--ink)] px-6 py-9 text-[color:var(--paper)] shadow-[var(--shadow)] sm:px-10 lg:grid-cols-[1fr_auto] lg:items-end lg:py-11">
-        <div>
-          <p className="eyebrow text-[color:var(--sky)]">The full catalog</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-black leading-[.98] tracking-[-.05em] sm:text-6xl">What do you need today?</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-[color:var(--paper-muted)]">Search first. Open the extra controls only when the shelf needs narrowing.</p>
+    <div ref={catalogRef} className="catalog-page">
+      <header className="catalog-hero" aria-labelledby="catalog-heading">
+        <div className="catalog-wrap catalog-hero-inner">
+          <div className="catalog-hero-copy" data-catalog-hero-copy>
+            <p className="catalog-kicker"><span className="catalog-status-dot" /> THE EVERYDAY EDIT / FULL CATALOG</p>
+            <h1 id="catalog-heading">Good things.<br /><em>All in one place.</em></h1>
+            <p className="catalog-hero-description">The little pleasures, the everyday essentials, and the next thing you didn’t know you needed. Find your kind of good.</p>
+            <div className="catalog-hero-actions">
+              <a href="#catalog-shelves" className="catalog-button">Explore the shelves <ArrowDown size={17} /></a>
+              <span>{loading ? 'Stocking the shelves…' : `${products.length.toLocaleString()} things to discover`}</span>
+            </div>
+            <div className="catalog-hero-foot"><span><Sparkles size={14} /> A LOCAL SHOP. A FRESH PERSPECTIVE.</span><span>GOOD TASTE. GREAT COMPANY.</span></div>
+          </div>
+          <div className="catalog-hero-art" data-catalog-hero-art role="group" aria-label="Featured products">
+            <div className="catalog-art-orbit" aria-hidden="true"><i /><i /></div>
+            {heroProducts.map((product, index) => (
+              <button
+                type="button"
+                key={product.id}
+                className={`catalog-art-product catalog-art-product--${index === 0 ? 'back' : 'front'}`}
+                onClick={() => setQuickViewProduct(product)}
+                aria-label={`View ${product.name}`}
+              >
+                <span>{index === 0 ? 'A LITTLE SOMETHING' : 'A NEW FAVORITE'}</span>
+                <PixelProductImage product={product} eager />
+                <strong>{product.name}</strong>
+                <ArrowUpRight size={17} />
+              </button>
+            ))}
+            <span className="catalog-art-sticker"><Sparkles size={20} />LOCAL ROOTS.<br />FRESH FINDS.</span>
+          </div>
         </div>
-        <p className="rounded-full border border-[color:var(--paper)]/15 px-4 py-2 text-xs font-bold text-[color:var(--paper-muted)]">{loading ? 'Opening shelves…' : `${products.length} products`}</p>
+        <div className="catalog-wrap catalog-hero-bottom"><span>YOUR NEIGHBORHOOD. A NEW ENERGY.</span><a href="#catalog-shelves">SCROLL TO DISCOVER <ArrowDown size={15} /></a></div>
       </header>
 
-      <section className="relative z-10 -mt-5 px-3 sm:px-6" aria-label="Product search and filters">
-        <div className="rounded-[1.6rem] border border-[color:var(--line)] bg-[color:var(--paper)] p-3 shadow-[var(--shadow)] dark:bg-[color:var(--ink)] sm:p-4">
+      <div className="catalog-ticker" aria-hidden="true"><div>SNACKS WITH PERSONALITY <span>✳</span> SIPS WITH A TWIST <span>✳</span> EVERYDAY, ELEVATED <span>✳</span> YOUR LOCAL FAVORITES <span>✳</span> SNACKS WITH PERSONALITY <span>✳</span> SIPS WITH A TWIST <span>✳</span> EVERYDAY, ELEVATED <span>✳</span></div></div>
+
+      <div className="catalog-wrap catalog-content" id="catalog-shelves">
+      <section className="catalog-tools" aria-label="Product search and filters" data-motion-reveal>
+        <div className="catalog-tools-heading"><div><p className="catalog-section-kicker">01 / FIND YOUR EVERYDAY</p><h2>Follow your craving.</h2></div><p>Search a favorite, explore an aisle,<br />or let a good find surprise you.</p></div>
+        <div className="catalog-filter-shell">
           <div className="flex gap-2">
-            <label className="floating-field min-w-0 flex-1">
+            <label             className="floating-field catalog-search-field min-w-0 flex-1">
               <Search className="field-icon h-4 w-4" />
               <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder=" " className="peer" />
               <span>Search product, brand, or aisle</span>
@@ -239,27 +314,27 @@ export function ProductsPage() {
             </label>
             <motion.button
               type="button"
-              layout
-              whileTap={reducedMotion ? undefined : { scale: .92, borderRadius: 12 }}
+              whileTap={reducedMotion ? undefined : { scale: .92 }}
               onClick={() => setFiltersOpen((open) => !open)}
               aria-expanded={filtersOpen}
               aria-controls="product-filter-panel"
-              className={`morph-control inline-flex min-w-12 items-center justify-center gap-2 rounded-2xl px-3 text-xs font-black sm:px-5 ${filtersOpen || activeFilterCount ? 'bg-[color:var(--ink)] text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]' : 'border border-[color:var(--line)] text-[color:var(--text)]'}`}
+              aria-label={filtersOpen ? 'Close catalog filters' : 'Refine catalog filters'}
+              className={`catalog-refine morph-control inline-flex min-w-12 items-center justify-center gap-2 rounded-2xl px-3 text-xs font-black sm:px-5 ${filtersOpen || activeFilterCount ? 'is-active' : ''}`}
             >
               <SlidersHorizontal className="h-4 w-4" />
               <span className="hidden sm:inline">Refine</span>
-              {activeFilterCount > 0 && <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[color:var(--sky)] px-1 text-[10px] text-[color:var(--ink)] dark:bg-[color:var(--ink)] dark:text-[color:var(--paper)]">{activeFilterCount}</span>}
+              {activeFilterCount > 0 && <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[color:var(--sky)] px-1 text-[10px] text-[color:var(--text-on-accent)]">{activeFilterCount}</span>}
             </motion.button>
           </div>
 
           <AnimatePresence initial={false}>
             {filtersOpen && (
-              <motion.div id="product-filter-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .24 }} className="overflow-hidden">
-                <div className="mt-4 grid gap-5 border-t border-[color:var(--line)] pt-4 lg:grid-cols-[1fr_1fr_.8fr]">
-                  <fieldset>
+              <motion.div id="product-filter-panel" initial={reducedMotion ? false : { clipPath: 'inset(0 0 100% 0)', opacity: 0 }} animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .3, ease: [.22, 1, .36, 1] }} className="overflow-hidden">
+                <div className="catalog-filter-content mt-4 grid gap-5 border-t border-[color:var(--line)] pt-4 lg:grid-cols-[1fr_1fr_.8fr]">
+                  <fieldset className="catalog-filter-group">
                     <legend className="eyebrow mb-3 text-[color:var(--text-soft)]">Aisles</legend>
                     <div className="flex max-h-40 flex-wrap gap-2 overflow-y-auto">
-                      {categories.map((category) => <button key={category.value} type="button" aria-pressed={selectedCategories.includes(category.value)} onClick={() => toggleCategory(category.value)} className={`morph-control rounded-full border px-3 py-2 text-[10px] font-bold ${selectedCategories.includes(category.value) ? 'border-[color:var(--ink)] bg-[color:var(--ink)] text-[color:var(--paper)] dark:border-[color:var(--sky)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]' : 'border-[color:var(--line)] text-[color:var(--text)]'}`}>{category.label} · {category.count}</button>)}
+                      {categories.map((category, index) => <motion.button key={category.value} type="button" aria-pressed={selectedCategories.includes(category.value)} onClick={() => toggleCategory(category.value)} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .22, delay: reducedMotion ? 0 : Math.min(index * .018, .2) }} className={`catalog-category-chip morph-control rounded-full border px-3 py-2 text-[10px] font-bold ${selectedCategories.includes(category.value) ? 'is-selected' : ''}`}>{category.label} <span>{category.count}</span></motion.button>)}
                     </div>
                   </fieldset>
 
@@ -285,8 +360,8 @@ export function ProductsPage() {
         </div>
       </section>
 
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-[color:var(--text-soft)]" aria-live="polite">{loading ? 'Looking through the shelves…' : <><strong className="text-[color:var(--text)]">{visibleProducts.length}</strong> {visibleProducts.length === 1 ? 'product' : 'products'}</>}</p>
+      <div className="catalog-toolbar mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" data-motion-reveal>
+        <p className="text-sm text-[color:var(--text-soft)]" aria-live="polite">{loading ? 'Looking through the shelves…' : <><strong data-count={visibleProducts.length} className="text-[color:var(--text)]">{visibleProducts.length}</strong> {visibleProducts.length === 1 ? 'product' : 'products'}</>}</p>
         <div className="flex items-center gap-2">
           {catalogSource === 'snapshot' && !loading && (
             <p className="mr-auto hidden text-[10px] font-bold text-[color:var(--text-soft)] lg:block">
@@ -305,9 +380,10 @@ export function ProductsPage() {
                   title={label}
                   onClick={() => {
                     playHaptic('click');
+                    if (!reducedMotion && !isLowPower()) layoutState.current = Flip.getState(catalogRef.current.querySelectorAll('[data-flip-id]'));
                     setViewMode(id);
                   }}
-                  className={`morph-control inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-2.5 text-[10px] font-black sm:px-3 ${active ? 'bg-[color:var(--ink)] text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]' : 'text-[color:var(--text-soft)] hover:text-[color:var(--text)]'}`}
+                  className={`morph-control inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-2.5 text-[10px] font-black sm:px-3 ${active ? 'bg-[color:var(--ink)] text-white' : 'text-[color:var(--text-soft)] hover:text-[color:var(--text)]'}`}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span className={active ? 'hidden md:inline' : 'sr-only'}>{label}</span>
@@ -318,16 +394,15 @@ export function ProductsPage() {
         </div>
       </div>
 
-      {loading && <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, index) => <div key={index} className="aspect-[3/4] animate-pulse rounded-[1.5rem] bg-[color:var(--surface)]" />)}</div>}
+      {loading && <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, index) => <div key={index} className="catalog-skeleton aspect-[3/4] animate-pulse rounded-[1.5rem] bg-[color:var(--surface)]" />)}</div>}
       {!loading && error && <p role="alert" className="mt-8 rounded-2xl border border-[color:var(--line)] p-5 text-sm text-[color:var(--text)]">{error}</p>}
 
       {!loading && !error && visibleProducts.length > 0 && (
-        <motion.div
-          layout
-          className={`mt-6 grid ${viewMode === 'list' ? 'grid-cols-1 gap-2' : viewMode === 'detailed-list' ? 'grid-cols-1 gap-4' : viewMode === 'icon' ? 'grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6' : 'grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5'}`}
+        <div
+          className={`catalog-product-grid mt-6 grid ${viewMode === 'list' ? 'grid-cols-1 gap-2' : viewMode === 'detailed-list' ? 'grid-cols-1 gap-4' : viewMode === 'icon' ? 'grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6' : 'grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5'}`}
         >
           {displayedProducts.map((product, index) => <InteractiveProductCard key={product.id || product.name} product={product} index={index} view={viewMode} isAdded={addedId === product.id} onQuickView={() => setQuickViewProduct(product)} onAddToCart={() => handleAddToCart(product)} />)}
-        </motion.div>
+        </div>
       )}
 
       {!loading && !error && displayedProducts.length > 0 && (
@@ -351,17 +426,18 @@ export function ProductsPage() {
       )}
 
       {!loading && !error && visibleProducts.length === 0 && (
-        <div className="mt-8 rounded-[1.75rem] border border-[color:var(--line)] bg-[color:var(--surface)] px-6 py-14 text-center">
+        <div className="catalog-empty mt-8 rounded-[1.75rem] border border-[color:var(--line)] bg-[color:var(--surface)] px-6 py-14 text-center">
           <Search className="mx-auto h-8 w-8 text-[color:var(--text-soft)]" />
           <h2 className="mt-4 text-2xl font-black text-[color:var(--text)]">Nothing on this shelf yet</h2>
           <button type="button" onClick={clearAll} className="btn-primary mt-5">Reset the catalog</button>
         </div>
       )}
+      </div>
 
       <AnimatePresence>
         {quickViewProduct && (
           <motion.div className="focus-backdrop fixed inset-0 z-50 flex items-center justify-center px-4 py-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setQuickViewProduct(null)}>
-            <motion.div role="dialog" aria-modal="true" aria-label={`${quickViewProduct.name} details`} initial={reducedMotion ? false : { opacity: 0, y: 24, scale: .94, borderRadius: 42 }} animate={{ opacity: 1, y: 0, scale: 1, borderRadius: 28 }} exit={reducedMotion ? undefined : { opacity: 0, y: 12, scale: .96, borderRadius: 42 }} transition={{ type: 'spring', stiffness: 330, damping: 30 }} className="relative w-full max-w-2xl overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper)] shadow-2xl dark:bg-[color:var(--ink)]" onClick={(event) => event.stopPropagation()}>
+            <motion.div role="dialog" aria-modal="true" aria-label={`${quickViewProduct.name} details`} initial={reducedMotion ? false : { opacity: 0, y: 24, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reducedMotion ? undefined : { opacity: 0, y: 12, scale: .96 }} transition={{ type: 'spring', stiffness: 330, damping: 30 }} className="relative w-full max-w-2xl overflow-hidden rounded-[28px] border border-[color:var(--line)] bg-[color:var(--bg-card)] shadow-2xl" onClick={(event) => event.stopPropagation()}>
               <button type="button" onClick={() => setQuickViewProduct(null)} className="morph-control icon-control absolute right-3 top-3 z-10" aria-label="Close product details"><X className="h-4 w-4" /></button>
               <div className="grid md:grid-cols-2">
                 <div className="flex aspect-square items-center justify-center bg-[color:var(--surface)] p-6 md:aspect-auto md:min-h-[360px]">
@@ -371,8 +447,10 @@ export function ProductsPage() {
                   <p className="eyebrow text-[color:var(--brand)]">{quickViewProduct.category || 'From our shelves'}</p>
                   <h2 className="mt-3 text-3xl font-black leading-tight text-[color:var(--text)]">{quickViewProduct.name}</h2>
                   {quickViewProduct.company && <p className="mt-3 text-sm text-[color:var(--text-soft)]">{quickViewProduct.company}</p>}
-                  <p className="mt-6 text-2xl font-black text-[color:var(--text)]">{Number.isFinite(quickViewProduct.price) ? formatPrice(quickViewProduct.price) : 'Price on request'}</p>
-                  <motion.button type="button" layout whileTap={reducedMotion ? undefined : { scale: .94, borderRadius: 12 }} onClick={() => { handleAddToCart(quickViewProduct); setQuickViewProduct(null); }} className="morph-control mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-black text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]"><Plus className="h-4 w-4" />Add to basket</motion.button>
+                  {quickViewProduct.size && <p className="mt-2 text-xs text-[color:var(--text-soft)]">{quickViewProduct.size}</p>}
+                  {quickViewProduct.imageStatus === 'representative' && <p className="mt-2 text-xs text-[color:var(--text-soft)]">Example pack shown. Confirm pack size and variant in chat.</p>}
+                  <p className="mt-6 text-2xl font-black text-[color:var(--text)]">{formatPrice(quickViewProduct.price)}</p>
+                  <motion.button type="button" whileTap={reducedMotion ? undefined : { scale: .94 }} onClick={() => { handleAddToCart(quickViewProduct); setQuickViewProduct(null); }} className="morph-control mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-black text-white"><Plus className="h-4 w-4" />Add to basket</motion.button>
                 </div>
               </div>
             </motion.div>

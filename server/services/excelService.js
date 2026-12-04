@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import xlsx from 'xlsx';
 import { INVENTORY_FILE_PATH } from '../config.js';
+import { loadStoreInventory } from './storeInventoryService.js';
 
 let productsCache = null;
 let lastLoadedAt = 0;
@@ -252,7 +253,7 @@ export function getProducts() {
     return productsCache;
   }
 
-  const parsed = parseInventoryFile();
+  const parsed = loadStoreInventory(parseInventoryFile());
   productsCache = parsed;
   lastLoadedAt = now;
   return parsed;

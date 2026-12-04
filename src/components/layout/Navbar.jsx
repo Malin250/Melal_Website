@@ -1,9 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { gsap } from 'gsap';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Asterisk, MapPin, Menu, Monitor, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
+import { getStoreStatus, STORE } from '../../config/store.js';
 import { playHaptic } from '../../utils/audioHaptics.js';
+import './chrome.css';
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -12,19 +15,45 @@ const links = [
   { to: '/contact', label: 'Visit' }
 ];
 
-export function Navbar({ darkMode, onToggleDarkMode, onOpenCart }) {
+export function Navbar({ theme, onCycleTheme, onOpenCart }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [storeStatus, setStoreStatus] = useState(getStoreStatus);
+  const headerRef = useRef(null);
   const searchRef = useRef(null);
+  const dialogRef = useRef(null);
   const navigate = useNavigate();
   const { totalItems } = useCart();
   const reducedMotion = useReducedMotion();
+  const nextTheme = { light: 'dark', dark: 'system', system: 'light' }[theme];
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(headerRef.current.querySelectorAll('[data-header-reveal]'), {
+        y: -14,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'transform,opacity'
+      });
+    }, headerRef);
+    return () => media.revert();
+  }, []);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setStoreStatus(getStoreStatus()), 60000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
+        setMobileOpen(false);
         setSearchOpen(true);
       }
       if (event.key === 'Escape') {
@@ -37,7 +66,32 @@ export function Navbar({ darkMode, onToggleDarkMode, onOpenCart }) {
   }, []);
 
   useEffect(() => {
-    if (searchOpen) window.setTimeout(() => searchRef.current?.focus(), 80);
+    if (!searchOpen) return undefined;
+    const returnFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const frame = window.requestAnimationFrame(() => searchRef.current?.focus());
+    const trapFocus = (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = dialogRef.current?.querySelectorAll('button, input, a[href], [tabindex="0"]');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', trapFocus);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', trapFocus);
+      document.body.style.overflow = previousOverflow;
+      if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus();
+    };
   }, [searchOpen]);
 
   const submitSearch = (event) => {
@@ -54,95 +108,53 @@ export function Navbar({ darkMode, onToggleDarkMode, onOpenCart }) {
     callback();
   };
 
+  const openSearch = () => {
+    setMobileOpen(false);
+    setSearchOpen(true);
+  };
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[color:var(--line)] bg-[color:var(--paper-glass)] backdrop-blur-xl">
-        <div className="section-shell flex h-16 items-center justify-between gap-3">
-          <Link to="/" className="morph-control flex min-w-0 items-center gap-3 rounded-2xl" aria-label="Boutique La Différence home">
-            <img src="/logo-mark.svg" alt="" className="h-9 w-9" />
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-black tracking-[-0.02em] text-[color:var(--ink)] dark:text-[color:var(--paper)]">La Différence</span>
-              <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink-muted)] dark:text-[color:var(--paper-muted)]">Zindiro · Kigali</span>
-            </span>
-          </Link>
-
-          <nav className="hidden items-center rounded-full border border-[color:var(--line)] bg-[color:var(--surface)] p-1 md:flex" aria-label="Primary navigation">
-            {links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) => `morph-control rounded-full px-4 py-2 text-xs font-bold ${isActive ? 'bg-[color:var(--ink)] text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]' : 'text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] dark:text-[color:var(--paper-muted)] dark:hover:text-[color:var(--paper)]'}`}
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-1.5">
-            <button type="button" onClick={() => tap(() => setSearchOpen(true))} className="morph-control icon-control" aria-label="Search the catalog">
-              <Search className="h-4 w-4" />
-            </button>
-            <button type="button" onClick={() => tap(onToggleDarkMode)} className="morph-control icon-control hidden sm:inline-flex" aria-label={darkMode ? 'Use light theme' : 'Use dark theme'}>
-              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <motion.button
-              type="button"
-              layout
-              whileTap={reducedMotion ? undefined : { scale: 0.9, borderRadius: 18 }}
-              onClick={() => tap(onOpenCart)}
-              className="morph-control relative inline-flex h-10 items-center gap-2 rounded-full bg-[color:var(--ink)] px-3.5 text-xs font-black text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]"
-              aria-label={`Open basket with ${totalItems} items`}
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">Basket</span>
-              {totalItems > 0 && <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[color:var(--sky)] px-1 text-[10px] text-[color:var(--ink)] dark:bg-[color:var(--ink)] dark:text-[color:var(--paper)]">{totalItems}</span>}
-            </motion.button>
-            <button type="button" onClick={() => tap(() => setMobileOpen((value) => !value))} className="morph-control icon-control md:hidden" aria-expanded={mobileOpen} aria-label="Open menu">
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+      <header ref={headerRef} className="fc-header">
+        <div className="fc-announcement">
+          <div className="fc-shell fc-announcement-inner">
+            <a href={STORE.directionsUrl} target="_blank" rel="noreferrer" className="fc-location"><MapPin size={11} aria-hidden="true" /><span>{STORE.locationLabel}</span><ArrowUpRight size={11} aria-hidden="true" /></a>
+            <p className="fc-live-status"><span className={storeStatus.open ? 'fc-status-dot fc-is-open' : 'fc-status-dot'} aria-hidden="true" />{storeStatus.open ? 'The shop is open' : 'The shop is closed'}<span className="fc-hours-inline"> · Today {storeStatus.schedule.label}</span></p>
           </div>
         </div>
-
+        <div className="fc-shell fc-navbar">
+          <div data-header-reveal className="fc-brand-wrap">
+            <Link to="/" className="fc-brand" aria-label="Boutique La Différence home">
+              <span className="fc-brand-mark"><Asterisk aria-hidden="true" /></span>
+              <span><span className="fc-brand-name">La Différence<span className="fc-brand-period">.</span></span><span className="fc-brand-caption">Your everyday, reimagined</span></span>
+            </Link>
+          </div>
+          <nav data-header-reveal className="fc-primary-nav" aria-label="Primary navigation">
+            {links.map((link) => <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `fc-nav-link${isActive ? ' fc-active' : ''}`}>{link.label}</NavLink>)}
+          </nav>
+          <div data-header-reveal className="fc-nav-actions">
+            <button type="button" onClick={() => tap(openSearch)} className="fc-icon-button" aria-label="Search the catalog" aria-haspopup="dialog"><Search size={17} aria-hidden="true" /></button>
+            <button type="button" onClick={(event) => { const origin = event.currentTarget; tap(() => onCycleTheme(origin)); }} className="fc-icon-button" aria-label={`Current theme: ${theme}. Switch to ${nextTheme} theme`} title={`Theme: ${theme} (switch to ${nextTheme})`}>{theme === 'system' ? <Monitor size={17} aria-hidden="true" /> : theme === 'dark' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}</button>
+            <button type="button" data-basket-target onClick={() => tap(onOpenCart)} className="fc-basket" aria-label={`Open basket with ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}><ShoppingBag size={16} aria-hidden="true" /><span className="fc-basket-label">Basket</span><span className="fc-basket-count" data-basket-count aria-hidden="true"><span data-basket-count-value>{totalItems}</span></span></button>
+            <button type="button" onClick={() => tap(() => setMobileOpen((value) => !value))} className="fc-icon-button fc-menu-toggle" aria-expanded={mobileOpen} aria-controls="fc-mobile-navigation" aria-label={mobileOpen ? 'Close menu' : 'Open menu'}>{mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}</button>
+          </div>
+        </div>
         <AnimatePresence initial={false}>
-          {mobileOpen && (
-            <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="section-shell overflow-hidden md:hidden" aria-label="Mobile navigation">
-              <div className="grid grid-cols-4 gap-2 border-t border-[color:var(--line)] py-3">
-                {links.map((link) => (
-                  <NavLink key={link.to} to={link.to} end={link.end} onClick={() => setMobileOpen(false)} className={({ isActive }) => `morph-control rounded-2xl px-3 py-3 text-center text-xs font-bold ${isActive ? 'bg-[color:var(--ink)] text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]' : 'bg-[color:var(--surface)] text-[color:var(--ink)] dark:text-[color:var(--paper)]'}`}>
-                    {link.label}
-                  </NavLink>
-                ))}
-              </div>
-            </motion.nav>
-          )}
+          {mobileOpen && <motion.nav id="fc-mobile-navigation" className="fc-mobile-nav" aria-label="Mobile navigation" initial={reducedMotion ? { opacity: 0.6 } : { clipPath: 'inset(0 0 100% 0)', opacity: 0 }} animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }} exit={reducedMotion ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)', opacity: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}><div className="fc-shell fc-mobile-links">{links.map((link) => <NavLink key={link.to} to={link.to} end={link.end} onClick={() => setMobileOpen(false)} className={({ isActive }) => `fc-nav-link${isActive ? ' fc-active' : ''}`}>{link.label}<ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}</div></motion.nav>}
         </AnimatePresence>
       </header>
-
       <AnimatePresence>
-        {searchOpen && (
-          <motion.div className="focus-backdrop fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSearchOpen(false)}>
-            <motion.form
-              onSubmit={submitSearch}
-              initial={reducedMotion ? false : { opacity: 0, y: -18, scale: 0.94, borderRadius: 40 }}
-              animate={{ opacity: 1, y: 0, scale: 1, borderRadius: 24 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -10, scale: 0.96, borderRadius: 40 }}
-              transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              className="w-full max-w-xl border border-[color:var(--line)] bg-[color:var(--paper)] p-3 shadow-2xl dark:bg-[color:var(--ink)]"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <label className="floating-field">
-                <Search className="field-icon h-4 w-4" />
-                <input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder=" " className="peer" />
-                <span>Search products, brands, or aisles</span>
-              </label>
-              <div className="mt-3 flex items-center justify-between px-1">
-                <p className="text-[10px] text-[color:var(--ink-muted)] dark:text-[color:var(--paper-muted)]">Press Enter to open the catalog</p>
-                <button type="submit" className="morph-control rounded-full bg-[color:var(--ink)] px-4 py-2 text-xs font-black text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]">Search</button>
-              </div>
-            </motion.form>
+        {searchOpen && <motion.div data-lenis-prevent className="fc-search-overlay" initial={{ opacity: reducedMotion ? 0.65 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} onClick={() => setSearchOpen(false)}>
+          <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="fc-search-title" aria-describedby="fc-search-help" className="fc-search-dialog" initial={reducedMotion ? { opacity: 0.65 } : { opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} onClick={(event) => event.stopPropagation()}>
+            <div className="fc-search-heading"><p className="fc-kicker">Find your everyday</p><button type="button" className="fc-search-close" onClick={() => setSearchOpen(false)} aria-label="Close search"><X size={20} aria-hidden="true" /></button></div>
+            <h2 id="fc-search-title">What&apos;s on your list?</h2>
+            <form onSubmit={submitSearch}>
+              <label htmlFor="fc-catalog-search" className="fc-search-label">Search products, brands, or aisles</label>
+              <div className="fc-search-field"><Search size={21} aria-hidden="true" /><input id="fc-catalog-search" ref={searchRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Milk, coffee, something good…" autoComplete="off" /><button type="submit" aria-label="Search catalog"><ArrowUpRight size={22} aria-hidden="true" /></button></div>
+              <p id="fc-search-help" className="fc-search-help">Press Enter to explore. <span>Esc to close</span></p>
+            </form>
           </motion.div>
-        )}
+        </motion.div>}
       </AnimatePresence>
     </>
   );

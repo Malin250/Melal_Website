@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-label="Ikivuguto Fermented Milk Bottle illustration">
+  <rect width="480" height="480" rx="36" fill="#e8f3ec"/>
+  <circle cx="78" cy="82" r="52" fill="#ffffff" opacity=".48"/>
+  <circle cx="405" cy="400" r="85" fill="#ffffff" opacity=".4"/>
+  <g fill="#2d7652" stroke="#2d7652" stroke-linejoin="round">
+    <path d="M206 72h68v35l18 25v169c0 18-13 31-31 31h-42c-18 0-31-13-31-31V132l18-25z" />
+    <path d="M206 72h68v18h-68z" opacity=".8"/>
+  </g>
+  <rect x="163" y="150" width="154" height="166" rx="14" fill="#f5fbf7" opacity=".96"/>
+  <rect x="181" y="163" width="118" height="4" rx="2" fill="#2d7652" opacity=".36"/>
+  <text x="240" y="190" text-anchor="middle" class="brand">Unbranded / General</text>
+  <text x="240" y="219" text-anchor="middle" class="name">Ikivuguto Fermented</text><text x="240" y="248" text-anchor="middle" class="name">Milk Bottle</text>
+  <text x="240" y="346" text-anchor="middle" class="size">Bottle (volume unspecified)</text>
+  <rect x="28" y="24" width="112" height="25" rx="12.5" fill="#ffffff" opacity=".85"/>
+  <text x="84" y="41" text-anchor="middle" class="tag">PRODUCT ART</text>
+  <text x="240" y="445" text-anchor="middle" class="footer">Illustration · verify pack details with the shop</text>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #23392b; }
+    .brand { font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+    .name { font-size: 16px; font-weight: 700; }
+    .size { font-size: 13px; font-weight: 700; fill: #2d7652; }
+    .tag { font-size: 9px; font-weight: 700; letter-spacing: 1px; fill: #2d7652; }
+    .footer { font-size: 10px; fill: #667366; }
+  </style>
+</svg>

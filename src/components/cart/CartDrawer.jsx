@@ -5,35 +5,32 @@ import { ArrowRight, ChevronDown, Copy, FileText, MapPin, MessageCircle, Minus, 
 import { useCart } from '../../context/CartContext.jsx';
 import { formatKigaliTime, getMomentInventoryNote, getShoppingMoment, getTimeBasedPicks } from './shoppingMoment.js';
 import { loadProductCatalog } from '../../utils/productCatalog.js';
+import { PixelProductImage } from '../effects/PixelProductImage.jsx';
 import { playHaptic } from '../../utils/audioHaptics.js';
 import { getWhatsAppUrl, STORE } from '../../config/store.js';
+import { formatProductPrice, hasProductPrice } from '../../utils/productPrice.js';
 
 function CheckoutGlyph({ active = false }) {
+  const reducedMotion = useReducedMotion();
   return (
     <span className="relative flex h-6 w-6 items-center justify-center" aria-hidden="true">
-      <motion.svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-        <motion.circle
+      <motion.svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" initial={reducedMotion ? false : { opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+        <circle
           cx="12"
           cy="12"
           r="9"
           stroke="currentColor"
           strokeWidth="1.8"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: .55, ease: 'easeOut' }}
         />
-        <motion.path
+        <path
           d="m8 12.2 2.5 2.5L16.4 9"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: active ? 1 : .18 }}
-          transition={{ delay: .28, duration: .42 }}
         />
       </motion.svg>
-      {active && <motion.span className="absolute inset-0 rounded-full bg-[color:var(--sky)]" initial={{ scale: 0, opacity: .7 }} animate={{ scale: 1.8, opacity: 0 }} transition={{ duration: .8, repeat: Infinity, repeatDelay: 1.2 }} />}
+      {active && !reducedMotion && <motion.span className="absolute inset-0 rounded-full bg-[color:var(--sky)]" initial={{ scale: 0, opacity: .7 }} animate={{ scale: 1.8, opacity: 0 }} transition={{ duration: .8, repeat: Infinity, repeatDelay: 1.2 }} />}
     </span>
   );
 }
@@ -61,9 +58,6 @@ async function copyOrderText(text) {
   if (!copied) throw new Error('Copy is unavailable.');
 }
 
-const PLACEHOLDER_IMAGE =
-  'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2UyZThmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk0YTNiOCI+Tm8gSW1hZ2U8L3RleHQ+PC9zdmc+';
-
 const KIGALI_NEIGHBORHOODS = [
   { id: 'zindiro-pickup', name: 'Zindiro (Store Pickup)', time: 'Ready in 10–15 mins', fare: 'Free' },
   { id: 'zindiro-doorstep', name: 'Zindiro / Bumbogo (Doorstep)', time: '15–20 mins moto', fare: 'Free (> 10k RWF)' },
@@ -74,6 +68,7 @@ const KIGALI_NEIGHBORHOODS = [
 ];
 
 function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName) {
+  const hasUnpricedItems = items.some((item) => !hasProductPrice(item.price));
   const lines = [
     `Hello Boutique La Différence!${customerName ? ` My name is ${customerName.trim()}.` : ''}`,
     'I would like to place an order from your online store.',
@@ -85,13 +80,14 @@ function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName) {
     const lineTotal =
       Number(item.price) > 0
         ? ` — RWF ${(Number(item.price) * item.qty).toLocaleString()}`
-        : '';
+        : ' — price to confirm';
     lines.push(`• ${item.name} × ${item.qty}${lineTotal}`);
   });
 
   if (totalPrice > 0) {
-    lines.push('', `💰 Total Basket: RWF ${totalPrice.toLocaleString()}`);
+    lines.push('', `💰 ${hasUnpricedItems ? 'Priced items subtotal' : 'Total Basket'}: RWF ${totalPrice.toLocaleString()}`);
   }
+  if (hasUnpricedItems) lines.push('Please confirm prices for the remaining items and the final total.');
 
   if (neighborhood) {
     lines.push(
@@ -112,11 +108,11 @@ function buildWhatsAppMessage(items, totalPrice, neighborhood, customerName) {
 
 function CartRecommendations({ currentTime, moment, inventoryNote, loading, error, products, source, onAdd }) {
   return (
-    <section aria-label="Time-aware picks">
+    <section className="cart-recommendations" aria-label="Time-aware picks">
       <div className="mb-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface)] p-3">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[color:var(--text)]">Useful now · Kigali</p>
-          <span className="whitespace-nowrap rounded-full bg-[color:var(--paper)] px-2.5 py-1 text-[10px] font-semibold text-[color:var(--ink)]">{formatKigaliTime(currentTime)} · {moment.windowLabel}</span>
+          <span className="whitespace-nowrap rounded-full bg-[color:var(--bg-card)] px-2.5 py-1 text-[10px] font-semibold text-[color:var(--text)]">{formatKigaliTime(currentTime)} · {moment.windowLabel}</span>
         </div>
         <h3 className="mt-2 font-display text-xl text-[color:var(--text)]">{moment.title}</h3>
         <p className="mt-1 text-[11px] leading-4 text-[color:var(--text-soft)]">{moment.description}</p>
@@ -150,24 +146,12 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
         <ul className="space-y-2">
           {products.map((product) => (
             <li key={product.id} className="flex items-center gap-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface)] p-2">
-              <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-[color:var(--paper)]">
-                <img
-                  src={product.imageUrl}
-                  alt=""
-                  className="h-full w-full object-contain p-1"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(event) => {
-                    const fallback = product.imageFallbackUrl || PLACEHOLDER_IMAGE;
-                    if (event.currentTarget.getAttribute('src') !== fallback) {
-                      event.currentTarget.src = fallback;
-                    }
-                  }}
-                />
+              <div className="cart-product-image h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-[color:var(--bg-card)]">
+                <PixelProductImage product={product} className="p-1" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-xs font-semibold leading-4 text-[color:var(--text)]">{product.name}</p>
-                <p className="mt-1 text-xs font-bold text-[color:var(--text)]">RWF {Number(product.price).toLocaleString()}</p>
+                <p className="mt-1 text-xs font-bold text-[color:var(--text)]">{formatProductPrice(product.price)}</p>
                 <p className="mt-0.5 text-[10px] text-[color:var(--text-soft)]">
                   {product.availability === 'in-stock' ? 'Available now' : product.availability === 'low-stock' ? 'Limited availability' : 'Confirming availability'}
                 </p>
@@ -178,7 +162,7 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
                   playHaptic('pop');
                   onAdd(product);
                 }}
-                className="morph-control inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-[color:var(--sky)] px-3 py-2 text-[10px] font-bold text-[color:var(--ink)]"
+                className="morph-control inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-[color:var(--sky)] px-3 py-2 text-[10px] font-bold text-[color:var(--text-on-accent)]"
               >
                 <Plus className="h-3 w-3" /> Add
               </button>
@@ -196,7 +180,7 @@ function CartRecommendations({ currentTime, moment, inventoryNote, loading, erro
 }
 
 export function CartDrawer({ open, onClose }) {
-  const { items, addItem, removeItem, updateQty, clearCart, saveOrder, repeatLastOrder, hasLastOrder, totalItems, totalPrice } = useCart();
+  const { items, addItem, removeItem, updateQty, clearCart, saveOrder, repeatLastOrder, hasLastOrder, totalItems, totalPrice, hasUnpricedItems } = useCart();
   const [showConfirm, setShowConfirm] = useState(false);
   const [showReceiptPreview, setShowReceiptPreview] = useState(false);
   const [customerName, setCustomerName] = useState('');
@@ -208,15 +192,29 @@ export function CartDrawer({ open, onClose }) {
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const [orderStatus, setOrderStatus] = useState('idle');
   const [checkoutOrderId, setCheckoutOrderId] = useState('');
-  const [removingId, setRemovingId] = useState(null);
   const drawerRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!open) return undefined;
+    const returnFocus = document.activeElement;
     drawerRef.current?.focus();
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
+      if (event.key !== 'Tab') return;
+      const modals = document.querySelectorAll('.basket-modal-card');
+      const dialog = modals[modals.length - 1] || drawerRef.current;
+      const focusable = dialog?.querySelectorAll('button:not(:disabled), a[href], input, select, textarea, summary, [tabindex="0"]');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -224,6 +222,7 @@ export function CartDrawer({ open, onClose }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus();
     };
   }, [open, onClose]);
   const catalogLoaded = useRef(false);
@@ -292,15 +291,7 @@ export function CartDrawer({ open, onClose }) {
 
   const handleRemoveItem = (itemId) => {
     playHaptic('pop');
-    if (reducedMotion) {
-      removeItem(itemId);
-      return;
-    }
-    setRemovingId(itemId);
-    window.setTimeout(() => {
-      removeItem(itemId);
-      setRemovingId(null);
-    }, 380);
+    removeItem(itemId);
   };
 
   const createCheckoutPayload = () => {
@@ -323,6 +314,7 @@ export function CartDrawer({ open, onClose }) {
           qty
         })),
         totalPrice,
+        hasUnpricedItems,
         totalItems,
         customerName: customerName.trim(),
         neighborhood: selectedNeighborhood.name,
@@ -398,10 +390,10 @@ export function CartDrawer({ open, onClose }) {
         <>
           {/* Backdrop */}
           <motion.div
-            className="focus-backdrop fixed inset-0 z-50"
-            initial={{ opacity: 0 }}
+            className="cart-backdrop focus-backdrop fixed inset-0 z-50"
+            initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0 }}
             onClick={onClose}
           />
 
@@ -412,24 +404,25 @@ export function CartDrawer({ open, onClose }) {
             aria-modal="true"
             aria-label="Shopping basket"
             tabIndex={-1}
-            initial={{ x: '100%' }}
+            initial={reducedMotion ? false : { x: '100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-[color:var(--line)] bg-[color:var(--paper)] shadow-2xl dark:bg-[color:var(--ink)]"
+            exit={reducedMotion ? undefined : { x: '100%' }}
+            transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 235, damping: 29, mass: 1.05 }}
+            className="cart-drawer fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-[color:var(--line)] bg-[color:var(--bg-page)] shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[color:var(--line)] px-5 py-4">
-              <div className="flex items-center gap-2">
-                <ShoppingBag className="h-5 w-5 text-[color:var(--brand)]" />
-                <h2 className="text-base font-bold text-[color:var(--text)]">
-                  Your Basket
-                </h2>
+            <div className="cart-drawer-header flex items-center justify-between border-b border-[color:var(--line)] px-5 py-4">
+              <div>
+                <p className="cart-drawer-kicker">YOUR EVERYDAY / YOUR BASKET</p>
+                <div className="flex items-center gap-2">
+                  <ShoppingBag className="h-5 w-5 text-[color:var(--brand)]" />
+                  <h2 className="text-base font-bold text-[color:var(--text)]">The good stuff.</h2>
                 {totalItems > 0 && (
-                  <span className="rounded-full bg-[color:var(--sky)] px-2.5 py-0.5 text-xs font-bold text-[color:var(--ink)]">
+                  <span className="rounded-full bg-[color:var(--sky)] px-2.5 py-0.5 text-xs font-bold text-[color:var(--text-on-accent)]">
                     {totalItems}
                   </span>
                 )}
+                </div>
               </div>
               <button
                 type="button"
@@ -445,11 +438,11 @@ export function CartDrawer({ open, onClose }) {
             </div>
 
             {/* Items & Agaseke Delivery Section */}
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+            <div data-lenis-prevent className="cart-drawer-scroll flex-1 overflow-y-auto px-5 py-4 space-y-5">
               {items.length === 0 ? (
                 <div className="space-y-6">
-                  <div className="rounded-2xl bg-[color:var(--surface)] p-5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[color:var(--sky)] text-[color:var(--ink)] shadow-sm">
+                  <div className="cart-empty-card rounded-2xl bg-[color:var(--surface)] p-5">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[color:var(--sky)] text-[color:var(--text-on-accent)] shadow-sm">
                       <ShoppingBag className="h-5 w-5" />
                     </span>
                     <h3 className="mt-4 font-display text-2xl text-[color:var(--text)]">Your basket is empty.</h3>
@@ -477,11 +470,12 @@ export function CartDrawer({ open, onClose }) {
                     )}
                   </div>
                   <p className="text-center text-[11px] text-[color:var(--text-soft)]">Open the catalog when you are ready to add something.</p>
+                  <CartRecommendations currentTime={currentTime} moment={shoppingMoment} inventoryNote={momentInventoryNote} loading={quickPicksLoading} error={quickPicksError} products={quickPicks.slice(0, 2)} source={catalogSource} onAdd={addQuickPick} />
                 </div>
               ) : (
                 <div className="space-y-5">
                   {/* Agaseke Neighborhood Delivery Estimator */}
-                  <div className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-3.5">
+                  <div className="cart-delivery-card rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-3.5">
                     <div className="flex items-center justify-between mb-2">
                       <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[color:var(--text)]">
                         <motion.span key={selectedNeighborhoodId} className="inline-flex" initial={reducedMotion ? false : { y: -22, scale: .75, opacity: 0 }} animate={reducedMotion ? undefined : { y: [0, -8, 0, -4, 0], scale: [1.08, .96, 1.04, .99, 1], opacity: 1 }} transition={{ duration: .68, times: [0, .35, .58, .78, 1] }}>
@@ -501,7 +495,7 @@ export function CartDrawer({ open, onClose }) {
                           playHaptic('click');
                           setSelectedNeighborhoodId(e.target.value);
                         }}
-                        className="w-full appearance-none rounded-xl border border-[color:var(--line)] bg-[color:var(--paper)] px-3 py-2 text-xs font-semibold text-[color:var(--text)] outline-none focus:ring-2 focus:ring-[color:var(--sky)] dark:bg-[color:var(--ink)]"
+                        className="w-full appearance-none rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-card)] px-3 py-2 text-xs font-semibold text-[color:var(--text)] outline-none focus:ring-2 focus:ring-[color:var(--sky)]"
                       >
                         {KIGALI_NEIGHBORHOODS.map((n) => (
                           <option key={n.id} value={n.id}>
@@ -533,31 +527,18 @@ export function CartDrawer({ open, onClose }) {
 
                   {/* Cart Items List */}
                   <ul className="space-y-3">
-                    <AnimatePresence initial={false}>
-                      {items.map((item) => (
+                    <AnimatePresence>
+                      {items.map((item, index) => (
                         <motion.li
                         key={item.id}
-                        layout
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={removingId === item.id ? { x: 250, y: -54, scale: .25, rotate: 18, opacity: 0 } : { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-                        exit={{ x: 250, y: -54, scale: .2, rotate: 18, opacity: 0 }}
-                        transition={{ duration: .38, ease: [.4, 0, 1, 1] }}
-                        className="flex gap-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface)] p-3"
+                        initial={reducedMotion ? { opacity: 0.65 } : { opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, x: 0, y: 0 }}
+                        exit={reducedMotion ? { opacity: 0 } : { x: 24, opacity: 0, transition: { duration: 0.6, delay: 0 } }}
+                        transition={{ duration: 0.65, delay: reducedMotion ? 0 : Math.min(index * 0.065, 0.26), ease: [0.22, 1, 0.36, 1] }}
+                        className="cart-item flex gap-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface)] p-3"
                       >
-                        <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-[color:var(--paper)]">
-                          <img
-                            src={item.imageUrl || PLACEHOLDER_IMAGE}
-                            alt={item.name}
-                            className="h-full w-full object-contain p-1"
-                            loading="lazy"
-                            decoding="async"
-                            onError={(event) => {
-                              const fallback = item.imageFallbackUrl || PLACEHOLDER_IMAGE;
-                              if (event.currentTarget.getAttribute('src') !== fallback) {
-                                event.currentTarget.src = fallback;
-                              }
-                            }}
-                          />
+                        <div className="cart-product-image h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-[color:var(--bg-card)]">
+                          <PixelProductImage product={item} className="p-1" />
                         </div>
                         <div className="flex flex-1 flex-col justify-between">
                           <div className="flex items-start justify-between gap-2">
@@ -567,20 +548,20 @@ export function CartDrawer({ open, onClose }) {
                             <button
                               type="button"
                               onClick={() => handleRemoveItem(item.id)}
-                              disabled={removingId === item.id}
                               className="morph-control flex-shrink-0 rounded-lg p-1 text-[color:var(--text-soft)] hover:bg-[color:var(--sky)] hover:text-[color:var(--ink)]"
                               aria-label={`Remove ${item.name}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
+                          {!hasProductPrice(item.price) && <p className="mt-0.5 text-[11px] text-[color:var(--text-soft)]">Price confirmed in chat</p>}
                           {Number(item.price) > 0 && (
                             <p className="mt-0.5 text-[11px] text-[color:var(--text-soft)]">
                               RWF {Number(item.price).toLocaleString()} each
                             </p>
                           )}
                           <div className="mt-1 flex items-center justify-between">
-                            <div className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--line)] bg-[color:var(--paper)] dark:bg-[color:var(--ink)]">
+                            <div className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--line)] bg-[color:var(--bg-card)]">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -588,6 +569,7 @@ export function CartDrawer({ open, onClose }) {
                                   updateQty(item.id, item.qty - 1);
                                 }}
                                 disabled={item.qty <= 1}
+                                aria-label={`Decrease ${item.name} quantity`}
                                 className="morph-control inline-flex h-7 w-7 items-center justify-center rounded-l-lg text-[color:var(--text-soft)] disabled:opacity-30"
                               >
                                 <Minus className="h-3 w-3" />
@@ -597,6 +579,7 @@ export function CartDrawer({ open, onClose }) {
                               </span>
                               <button
                                 type="button"
+                                aria-label={`Increase ${item.name} quantity`}
                                 onClick={() => {
                                   playHaptic('click');
                                   updateQty(item.id, item.qty + 1);
@@ -630,7 +613,7 @@ export function CartDrawer({ open, onClose }) {
 
             {/* Footer with Subtotal & WhatsApp Ordering */}
             {items.length > 0 && (
-              <div className="border-t border-[color:var(--line)] bg-[color:var(--surface)] px-5 py-4">
+              <div className="cart-drawer-footer border-t border-[color:var(--line)] bg-[color:var(--surface)] px-5 py-4">
                 <div className="mb-3 flex items-center justify-between">
                   <div className="text-left">
                     <span className="block text-xs text-[color:var(--text-soft)]">
@@ -642,7 +625,7 @@ export function CartDrawer({ open, onClose }) {
                   </div>
                   {totalPrice > 0 && (
                     <div className="text-right">
-                      <span className="block text-[10px] font-bold uppercase text-[color:var(--text-soft)]">Total Basket</span>
+                      <span className="block text-[10px] font-bold uppercase text-[color:var(--text-soft)]">{hasUnpricedItems ? 'Priced items subtotal' : 'Total Basket'}</span>
                       <span className="font-mono text-base font-extrabold text-[color:var(--text)]">
                         RWF {totalPrice.toLocaleString()}
                       </span>
@@ -650,6 +633,7 @@ export function CartDrawer({ open, onClose }) {
                   )}
                 </div>
 
+                {hasUnpricedItems && <p className="mb-3 text-[11px] text-[color:var(--text-soft)]">Some prices need confirmation. The shop will confirm your final total in chat.</p>}
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -657,7 +641,7 @@ export function CartDrawer({ open, onClose }) {
                       playHaptic('click');
                       setShowReceiptPreview((v) => !v);
                     }}
-                    className="morph-control inline-flex items-center justify-center gap-1.5 rounded-full border border-[color:var(--line)] bg-[color:var(--paper)] px-3.5 py-3 text-xs font-bold text-[color:var(--ink)] dark:bg-[color:var(--ink)] dark:text-[color:var(--paper)]"
+                    className="morph-control inline-flex items-center justify-center gap-1.5 rounded-full border border-[color:var(--line)] bg-[color:var(--bg-card)] px-3.5 py-3 text-xs font-bold text-[color:var(--text)]"
                     title="View printable receipt preview"
                   >
                     <FileText className="h-4 w-4" />
@@ -672,7 +656,7 @@ export function CartDrawer({ open, onClose }) {
                       setCheckoutOrderId(createOrderId());
                       setShowConfirm(true);
                     }}
-                    className="checkout-wake morph-control relative inline-flex flex-1 items-center justify-center gap-2 overflow-visible rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-bold text-[color:var(--paper)] shadow-sm dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]"
+                    className="checkout-wake morph-control relative inline-flex flex-1 items-center justify-center gap-2 overflow-visible rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-bold text-white shadow-sm"
                   >
                     <CheckoutGlyph />
                     <span>Review checkout</span>
@@ -697,17 +681,18 @@ export function CartDrawer({ open, onClose }) {
           <AnimatePresence>
             {showReceiptPreview && (
               <motion.div
-                className="focus-backdrop fixed inset-0 z-[60] flex items-center justify-center px-4"
+                className="basket-modal focus-backdrop fixed inset-0 z-[60] flex items-center justify-center px-4"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setShowReceiptPreview(false)}
               >
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: 15 }}
+                  initial={reducedMotion ? { opacity: 0.65 } : { opacity: 0, scale: 0.95, y: 15 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 15 }}
-                  className="relative w-full max-w-sm rounded-2xl border border-[color:var(--line)] bg-[color:var(--paper)] p-6 font-mono text-xs text-[color:var(--ink)] shadow-2xl"
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 15 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className="basket-modal-card relative w-full max-w-sm rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-6 font-mono text-xs text-[color:var(--text-primary)] shadow-2xl"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {/* Receipt Header */}
@@ -725,7 +710,7 @@ export function CartDrawer({ open, onClose }) {
                       <div key={item.id} className="flex justify-between items-start text-[11px]">
                         <span className="truncate pr-2">{item.name} × {item.qty}</span>
                         <span className="shrink-0 font-bold">
-                          RWF {(Number(item.price) * item.qty).toLocaleString()}
+                          {hasProductPrice(item.price) ? `RWF ${(Number(item.price) * item.qty).toLocaleString()}` : 'Price to confirm'}
                         </span>
                       </div>
                     ))}
@@ -734,9 +719,10 @@ export function CartDrawer({ open, onClose }) {
                   {/* Receipt Totals & Destination */}
                   <div className="py-3 space-y-1 text-xs">
                     <div className="flex justify-between text-sm font-bold text-[color:var(--ink)]">
-                      <span>GRAND TOTAL:</span>
-                      <span>RWF {totalPrice.toLocaleString()}</span>
+                      <span>{hasUnpricedItems ? 'PRICED SUBTOTAL:' : 'GRAND TOTAL:'}</span>
+                      <span>{totalPrice > 0 ? `RWF ${totalPrice.toLocaleString()}` : 'To confirm'}</span>
                     </div>
+                    {hasUnpricedItems && <p className="text-[10px]">Final total confirmed in chat.</p>}
                     <div className="mt-2 flex justify-between text-[10px] text-[color:var(--ink-muted)]">
                       <span>Destination:</span>
                       <span className="font-bold">{selectedNeighborhood.name}</span>
@@ -779,22 +765,22 @@ export function CartDrawer({ open, onClose }) {
           <AnimatePresence>
             {showConfirm && (
               <motion.div
-                className="focus-backdrop fixed inset-0 z-[60] flex items-center justify-center px-4"
+                className="basket-modal focus-backdrop fixed inset-0 z-[60] flex items-center justify-center px-4"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setShowConfirm(false)}
               >
                 <motion.div
-                  initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                  initial={reducedMotion ? { opacity: 0.65 } : { opacity: 0, y: 20, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.97 }}
-                  transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="w-full max-w-sm overflow-hidden rounded-2xl border border-[color:var(--line)] bg-[color:var(--paper)] p-6 shadow-xl dark:bg-[color:var(--ink)]"
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  className="basket-modal-card w-full max-w-sm overflow-hidden rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-6 shadow-xl"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="flex flex-col items-center text-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--sky)] text-[color:var(--ink)]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--sky)] text-[color:var(--text-on-accent)]">
                       <CheckoutGlyph active />
                     </div>
                     <h3 className="mt-3 text-base font-bold text-[color:var(--text)]">
@@ -839,12 +825,13 @@ export function CartDrawer({ open, onClose }) {
                       </ul>
                       {totalPrice > 0 && (
                         <div className="mt-2 flex items-center justify-between border-t border-[color:var(--line)] pt-2 text-xs font-bold text-[color:var(--text)]">
-                          <span>Total</span>
+                          <span>{hasUnpricedItems ? 'Priced items subtotal' : 'Total'}</span>
                           <span>RWF {totalPrice.toLocaleString()}</span>
                         </div>
                       )}
                     </div>
 
+                    {hasUnpricedItems && <p className="mt-2 text-[11px] text-[color:var(--text-soft)]">The shop will confirm missing prices and your final total.</p>}
                     <div className="mt-5 flex w-full gap-2">
                       <button
                         type="button"
@@ -857,7 +844,7 @@ export function CartDrawer({ open, onClose }) {
                         type="button"
                         onClick={handleOrderWhatsApp}
                         disabled={orderStatus === 'sending'}
-                        className="morph-control inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[color:var(--ink)] px-4 py-2.5 text-xs font-bold text-[color:var(--paper)] disabled:cursor-wait disabled:opacity-60 dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]"
+                        className="morph-control inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[color:var(--ink)] px-4 py-2.5 text-xs font-bold text-white disabled:cursor-wait disabled:opacity-60"
                       >
                         <CheckoutGlyph />
                         Save &amp; open WhatsApp

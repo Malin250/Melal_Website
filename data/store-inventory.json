@@ -1,0 +1,3943 @@
+{
+  "existingMatches": [
+    {
+      "inventoryItem": "France Lait 1 & 2 Infant Formula (tins)",
+      "notes": "Existing stage 1 and 2 tins cover the source; source weights unspecified, so no additional weights inferred.",
+      "skus": [
+        "INF-005",
+        "INF-006",
+        "INF-007"
+      ],
+      "sourcePhotos": [
+        "1053412.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "D'lite Infant Cereal (Rice & Wheat)",
+      "notes": "Existing generic D'Lite family entry; explicit Rice and Wheat variants added separately without inferring package weights.",
+      "skus": [
+        "INF-001"
+      ],
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Apple Malt Drink",
+      "notes": "Source gives no brand or volume. Existing apple malt is the candidate match; Malti brand and 500ml size remain unconfirmed by this source.",
+      "skus": [
+        "DRK-033"
+      ],
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Coca-Cola (500ml)",
+      "notes": "Exact existing brand, drink and volume.",
+      "skus": [
+        "DRK-010"
+      ],
+      "sourcePhotos": [
+        "1053416.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Fanta (Orange & Pineapple, 500ml & 1.5L/2L)",
+      "notes": "Existing Orange and Pineapple in 500ml and 1.5L cover the supplied alternative 1.5L/2L wording. No unverified 2L variants inferred. Canonical DRK-015 covers the duplicate previously named DRK-016.",
+      "skus": [
+        "DRK-014",
+        "DRK-015",
+        "DRK-017",
+        "DRK-018"
+      ],
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Fruticana Smoothie (Orange & Yellow)",
+      "notes": "Existing named variants; source volume unspecified.",
+      "skus": [
+        "DRK-059",
+        "DRK-060"
+      ],
+      "sourcePhotos": [
+        "1053416.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Inyange Mango Juice (bottles & cartons) and UHT Whole Milk",
+      "notes": "Existing mango cartons and UHT milk matched; bottle form added separately with unconfirmed volume.",
+      "skus": [
+        "DRK-064",
+        "DRK-065",
+        "DRK-068"
+      ],
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Mirinda (Orange, Fruity/Blackcurrant, Green Apple — 500ml & 1.5L/2L)",
+      "notes": "Existing Apple, Fruity and Orange in 500ml and 2L cover the source. Fruity/Blackcurrant and Green Apple are source labels; do not infer additional 1.5L bottles from alternative sizing.",
+      "skus": [
+        "DRK-019",
+        "DRK-020",
+        "DRK-021",
+        "DRK-022",
+        "DRK-023",
+        "DRK-024"
+      ],
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Mountain Dew (500ml & 1.5L/2L)",
+      "notes": "Existing 500ml and 2L; alternative 1.5L/2L wording does not establish an additional 1.5L variant.",
+      "skus": [
+        "DRK-026",
+        "DRK-027"
+      ],
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Pepsi (500ml & 1.5L/2L)",
+      "notes": "Existing 500ml and 2L; alternative 1.5L/2L wording does not establish an additional 1.5L variant.",
+      "skus": [
+        "DRK-028",
+        "DRK-029"
+      ],
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Sprite (500ml)",
+      "notes": "Exact existing brand, drink and volume.",
+      "skus": [
+        "DRK-031"
+      ],
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Sun-Sip Concentrated Drinks (Apple, Mango, Passion, Strawberry jerrycans)",
+      "notes": "Existing Sun Sip Apple, Mango and Strawberry jerrycans; source volume unspecified. Passion added separately.",
+      "skus": [
+        "DRK-041",
+        "DRK-042",
+        "DRK-043"
+      ],
+      "sourcePhotos": [
+        "1053372.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Bourbon Biscuits",
+      "notes": "Existing unbranded Bourbon listing covers unspecified source brand and size.",
+      "skus": [
+        "BSC-042"
+      ],
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "inventoryItem": "Ginger Snaps & Assorted Jar Biscuits",
+      "notes": "Existing Golden Ginger Snaps jar is a type/form candidate; source brand and jar weight unconfirmed. Generic assorted jar biscuits added separately.",
+      "skus": [
+        "BSC-025"
+      ],
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Golden Butter Cookies",
+      "notes": "Existing Golden Butter Cookies; source weight unspecified.",
+      "skus": [
+        "BSC-023"
+      ],
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Marie Biscuits",
+      "notes": "Matched by biscuit type to existing Adma Marie; source brand and size unconfirmed. No additional generic duplicate created.",
+      "skus": [
+        "BSC-006"
+      ],
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "inventoryItem": "Nice Biscuits",
+      "notes": "Existing unbranded Nice biscuits cover unspecified source brand and size.",
+      "skus": [
+        "BSC-049"
+      ],
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Rio Chocolate Biscuits",
+      "notes": "Matched by Rio biscuit name to existing Adma Rio; source manufacturer and weight unconfirmed. No additional generic duplicate created.",
+      "skus": [
+        "BSC-008"
+      ],
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "inventoryItem": "Shortcake Biscuits",
+      "notes": "Existing unbranded shortcake listings; source exact pack weight unspecified.",
+      "skus": [
+        "BSC-050",
+        "BSC-051"
+      ],
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "inventoryItem": "Super Biscuits",
+      "notes": "Existing unbranded Super Egg Milk Cookies Plus is a type/name candidate; source exact pack unconfirmed.",
+      "skus": [
+        "BSC-052"
+      ],
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "inventoryItem": "Twix / Mars / Cadbury Chocolate Bars",
+      "notes": "Existing Cadbury bars cover unspecified Cadbury variant and weight. Twix and Mars added separately.",
+      "skus": [
+        "BSC-065",
+        "BSC-066",
+        "BSC-067"
+      ],
+      "sourcePhotos": [
+        "1053376.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Winnaz Potato Crisps (30g & Family Size — Salted & Paprika) and Yellow Crisps (160g)",
+      "notes": "Existing generic Paprika and big Salted listings cover unweighed family packs. Explicit 30g variants and unbranded Yellow Crisps 160g added separately; no 40g or 125g substituted for 30g.",
+      "skus": [
+        "BSC-083",
+        "BSC-088"
+      ],
+      "sourcePhotos": [
+        "1053410.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Quaker White Oats",
+      "notes": "Existing Quaker oats candidate; source does not establish another weight or cooking variant.",
+      "skus": [
+        "CER-003"
+      ],
+      "sourcePhotos": [
+        "1053412.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Blue Band Margarine & Peanut Butter",
+      "notes": "Existing margarine and peanut butter variants cover the unsized source family; no extra generic family listing.",
+      "skus": [
+        "SPR-007",
+        "SPR-008",
+        "SPR-009",
+        "SPR-010",
+        "SPR-016",
+        "SPR-017"
+      ],
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Ovaltine & Drinking Chocolate",
+      "notes": "Existing Ovaltine and unbranded drinking chocolate cover unspecified source weights.",
+      "skus": [
+        "TEA-003",
+        "TEA-001"
+      ],
+      "sourcePhotos": [
+        "1053410.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Royco Mchuzi Mix & Assorted Spice Jars/Shakers (Turmeric, Cinnamon, etc.)",
+      "notes": "Existing spice jars retained as assortment candidates. Source specifically names Turmeric and Cinnamon, added separately along with Royco. Unnamed assortment members are not assigned new brands.",
+      "skus": [
+        "SPR-020",
+        "SPR-021",
+        "SPR-022"
+      ],
+      "sourcePhotos": [
+        "1053428.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Zesta Strawberry Jam, Tomato Ketchup, & Hot & Sweet Sauce",
+      "notes": "Existing Strawberry Jam variants; source weight unspecified. Tomato Ketchup and Hot & Sweet Sauce added separately.",
+      "skus": [
+        "SPR-004",
+        "SPR-005"
+      ],
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "inventoryItem": "Tropical Heat Meat Tenderizer",
+      "notes": "Source identifies Tropical Heat; existing generic Meat Tenderizer is matched by type with no additional duplicate. Existing brand and package size should be confirmed against store photo before replacing metadata.",
+      "skus": [
+        "SPR-019"
+      ],
+      "sourcePhotos": [
+        "1053397.jpg"
+      ],
+      "aliases": [
+        "Tropical Heat Meat Tenderizer"
+      ]
+    },
+    {
+      "inventoryItem": "Mirinda Green Apple (500ml)",
+      "notes": "The existing Mirinda Apple 500ml listing covers the same named flavor; the explicitly observed 1.5L pack is added separately.",
+      "skus": [
+        "DRK-020"
+      ],
+      "aliases": [
+        "Mirinda Green Apple 500ml"
+      ]
+    }
+  ],
+  "inventoryCoverage": [
+    {
+      "additionSkus": [
+        "ADD-AGANZE-DIAPERS"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Aganze Baby Diapers (multi-packs)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 1,
+      "sourcePhotos": [
+        "1053429.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-APTAMIL-1-TIN"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Aptamil 1 Infant Formula (tins)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 2,
+      "sourcePhotos": [
+        "1053412.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BABY-PETROLEUM-JELLY-250G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Baby Petroleum Jelly (250g, pink lids)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 3,
+      "sourcePhotos": [
+        "1053389.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BABY-STEPS-S-22",
+        "ADD-BABY-STEPS-M-20",
+        "ADD-BABY-STEPS-18",
+        "ADD-BABY-STEPS-BULK"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Baby Steps Baby Diapers (Size S 22pcs, Size M 20pcs, 18pcs, and bulk 78–106pcs bags)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 4,
+      "sourcePhotos": [
+        "1053429.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DLITE-RICE-CEREAL",
+        "ADD-DLITE-WHEAT-CEREAL"
+      ],
+      "existingSkus": [
+        "INF-001"
+      ],
+      "inventoryItem": "D'lite Infant Cereal (Rice & Wheat)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 5,
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "INF-005",
+        "INF-006",
+        "INF-007"
+      ],
+      "inventoryItem": "France Lait 1 & 2 Infant Formula (tins)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 6,
+      "sourcePhotos": [
+        "1053412.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ITURIZE-DIAPERS"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Iturize Baby Diapers (multi-packs)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 7,
+      "sourcePhotos": [
+        "1053429.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-MAMI-LOVE-3-16",
+        "ADD-MAMI-LOVE-5-48",
+        "ADD-MAMI-LOVE-84"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Mami Love Baby Diapers (Size 3 16pcs, Size 5 48pcs, 84pcs bulk packs)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 8,
+      "sourcePhotos": [
+        "1053429.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SOFTCARE-DIAPERS"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Softcare Baby Diapers",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 9,
+      "sourcePhotos": [
+        "1053428.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SUPA-DIAPERS-M-90"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "SUPA Baby Diapers (M 90)",
+      "sourceCategory": "Baby Care & Diapers",
+      "sourceLine": 10,
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-AMBIANCE-APPLE-1L",
+        "ADD-AMBIANCE-MANGO-1L",
+        "ADD-AMBIANCE-PASSION-1L",
+        "ADD-AMBIANCE-STRAWBERRY-1L"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Ambiance (1L Concentrated Drinks — Apple, Mango, Passion, Strawberry)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 11,
+      "sourcePhotos": [
+        "1053392.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-033"
+      ],
+      "inventoryItem": "Apple Malt Drink",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 12,
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-010"
+      ],
+      "inventoryItem": "Coca-Cola (500ml)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 13,
+      "sourcePhotos": [
+        "1053416.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-014",
+        "DRK-015",
+        "DRK-017",
+        "DRK-018"
+      ],
+      "inventoryItem": "Fanta (Orange & Pineapple, 500ml & 1.5L/2L)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 14,
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-059",
+        "DRK-060"
+      ],
+      "inventoryItem": "Fruticana Smoothie (Orange & Yellow)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 15,
+      "sourcePhotos": [
+        "1053416.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-INYANGE-MANGO-BOTTLE"
+      ],
+      "existingSkus": [
+        "DRK-064",
+        "DRK-065",
+        "DRK-068"
+      ],
+      "inventoryItem": "Inyange Mango Juice (bottles & cartons) and UHT Whole Milk",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 16,
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-019",
+        "DRK-020",
+        "DRK-021",
+        "DRK-022",
+        "DRK-023",
+        "DRK-024"
+      ],
+      "inventoryItem": "Mirinda (Orange, Fruity/Blackcurrant, Green Apple — 500ml & 1.5L/2L)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 17,
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-026",
+        "DRK-027"
+      ],
+      "inventoryItem": "Mountain Dew (500ml & 1.5L/2L)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 18,
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-028",
+        "DRK-029"
+      ],
+      "inventoryItem": "Pepsi (500ml & 1.5L/2L)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 19,
+      "sourcePhotos": [
+        "1053417.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "DRK-031"
+      ],
+      "inventoryItem": "Sprite (500ml)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 20,
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "ADD-STING-ENERGY"
+      ],
+      "inventoryItem": "Sting Energy Drink (yellow/gold 500ml bottle)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 21,
+      "sourcePhotos": [
+        "1053416.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SUN-SIP-PASSION"
+      ],
+      "existingSkus": [
+        "DRK-041",
+        "DRK-042",
+        "DRK-043"
+      ],
+      "inventoryItem": "Sun-Sip Concentrated Drinks (Apple, Mango, Passion, Strawberry jerrycans)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 22,
+      "sourcePhotos": [
+        "1053372.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-VITALO-STILL-JUG"
+      ],
+      "existingSkus": [
+        "ADD-VITALO-STILL-BOTTLE"
+      ],
+      "inventoryItem": "Vital'O Still Water (500ml bottle & dispenser jugs)",
+      "sourceCategory": "Beverages (Sodas, Juices, Water & Concentrates)",
+      "sourceLine": 23,
+      "sourcePhotos": [
+        "1053415.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BOUNTY-CHOCOLATE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Bounty Chocolate Bars",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 24,
+      "sourcePhotos": [
+        "1053376.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-042"
+      ],
+      "inventoryItem": "Bourbon Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 25,
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-GOLDEN-DIGESTIVE-200G",
+        "ADD-GOLDEN-DIGESTIVE-400G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Digestive (Golden Digestive Classic, 200g & 400g)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 26,
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ASSORTED-JAR-BISCUITS"
+      ],
+      "existingSkus": [
+        "BSC-025"
+      ],
+      "inventoryItem": "Ginger Snaps & Assorted Jar Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 27,
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-023"
+      ],
+      "inventoryItem": "Golden Butter Cookies",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 28,
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-006"
+      ],
+      "inventoryItem": "Marie Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 29,
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-MENTOS-FULL-FRESH-STRAWBERRY",
+        "ADD-MENTOS-FULL-FRESH-MINT",
+        "ADD-MENTOS-ICE",
+        "ADD-MENTOS-MINT"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Mentos Chewing Gum (Full Fresh Strawberry & Mint, Ice, Mint)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 30,
+      "sourcePhotos": [
+        "1053375.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-049"
+      ],
+      "inventoryItem": "Nice Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 31,
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ORBIT-PEPPERMINT",
+        "ADD-ORBIT-SPEARMINT"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Orbit Sugarfree Chewing Gum (Peppermint & Spearmint)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 32,
+      "sourcePhotos": [
+        "1053373.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-OREO-BISCUITS"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Oreo Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 33,
+      "sourcePhotos": [
+        "1053378.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-008"
+      ],
+      "inventoryItem": "Rio Chocolate Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 34,
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ROASTED-SNACK-POUCHES"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Roasted Nuts, Beans & Biscuits (kraft stand-up window pouches)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 35,
+      "sourcePhotos": [
+        "1053412.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-050",
+        "BSC-051"
+      ],
+      "inventoryItem": "Shortcake Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 36,
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SNICKERS-CHOCOLATE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Snickers Chocolate Bars",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 37,
+      "sourcePhotos": [
+        "1053377.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "BSC-052"
+      ],
+      "inventoryItem": "Super Biscuits",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 38,
+      "sourcePhotos": [
+        "cf2fb9d3-ca01-43fa-b301-261f8e4b258d"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-TIP-TOP-GLUCOSE-10G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Tip Top Glucose Biscuits (10g packs)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 39,
+      "sourcePhotos": [
+        "1053376.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-TWIX-CHOCOLATE",
+        "ADD-MARS-CHOCOLATE"
+      ],
+      "existingSkus": [
+        "BSC-065",
+        "BSC-066",
+        "BSC-067"
+      ],
+      "inventoryItem": "Twix / Mars / Cadbury Chocolate Bars",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 40,
+      "sourcePhotos": [
+        "1053376.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-WHEELIEZ-SWEET-CHEESE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Wheeliez Sweet Cheese Snack Puffs (cartons & multi-packs)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 41,
+      "sourcePhotos": [
+        "1053426.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-WINNAZ-SALTED-30G",
+        "ADD-WINNAZ-PAPRIKA-30G",
+        "ADD-YELLOW-CRISPS-160G"
+      ],
+      "existingSkus": [
+        "BSC-083",
+        "BSC-088"
+      ],
+      "inventoryItem": "Winnaz Potato Crisps (30g & Family Size — Salted & Paprika) and Yellow Crisps (160g)",
+      "sourceCategory": "Biscuits, Snacks, Chocolates & Gum",
+      "sourceLine": 42,
+      "sourcePhotos": [
+        "1053410.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-CRYSTAL-SUNFLOWER-OIL"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Crystal Sunflower Cooking Oil",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 43,
+      "sourcePhotos": [
+        "1053426.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "CER-003"
+      ],
+      "inventoryItem": "Quaker White Oats",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 44,
+      "sourcePhotos": [
+        "1053412.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-RWA-GOLD-PALM-OLEIN-5L"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "RWA GOLD Refined Palm Olein (5L jerrycans)",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 45,
+      "sourcePhotos": [
+        "1053426.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SOSOMA-FORTIFIED-FLOUR"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Sosoma Fortified Flour",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 46,
+      "sourcePhotos": [
+        "1053409.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SUNSEED-COOKING-OIL",
+        "ADD-MUKWANO-COOKING-OIL"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Sunseed / Mukwano Cooking Oil",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 47,
+      "sourcePhotos": [
+        "1053426.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-TOKA-COMPOSITE-FLOUR"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "TOKA Composite Flour",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 48,
+      "sourcePhotos": [
+        "1053410.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-UMUSHONGE-FLOUR"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Umushonge Flour",
+      "sourceCategory": "Cooking Oils, Flour, Grains & Dry Goods",
+      "sourceLine": 49,
+      "sourcePhotos": [
+        "1053398.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "SPR-007",
+        "SPR-008",
+        "SPR-009",
+        "SPR-010",
+        "SPR-016",
+        "SPR-017"
+      ],
+      "inventoryItem": "Blue Band Margarine & Peanut Butter",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 50,
+      "sourcePhotos": [
+        "1053413.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DORMANS-CLASSIC-COFFEE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dormans Classic Coffee",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 51,
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-JAMBO-MAYONNAISE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Jambo Mayonnaise",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 52,
+      "sourcePhotos": [
+        "1053396.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-MAMLO-PEANUT-BUTTER-400G",
+        "ADD-ORIGINAL-PEANUT-BUTTER-400G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Mamlo & Original Peanut Butter (400g jars & tubs)",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 53,
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "TEA-003",
+        "TEA-001"
+      ],
+      "inventoryItem": "Ovaltine & Drinking Chocolate",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 54,
+      "sourcePhotos": [
+        "1053410.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-RIGA-TEA",
+        "ADD-RWANDA-TEA"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Riga / Rwanda Tea Boxes",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 55,
+      "sourcePhotos": [
+        "1053410.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ROYCO-MCHUZI-MIX",
+        "ADD-TURMERIC-SPICE",
+        "ADD-CINNAMON-SPICE"
+      ],
+      "existingSkus": [
+        "SPR-020",
+        "SPR-021",
+        "SPR-022"
+      ],
+      "inventoryItem": "Royco Mchuzi Mix & Assorted Spice Jars/Shakers (Turmeric, Cinnamon, etc.)",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 56,
+      "sourcePhotos": [
+        "1053428.jpg"
+      ]
+    },
+    {
+      "additionSkus": [],
+      "existingSkus": [
+        "SPR-019"
+      ],
+      "inventoryItem": "Tropical Heat Meat Tenderizer",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 57,
+      "sourcePhotos": [
+        "1053397.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ZESTA-TOMATO-KETCHUP",
+        "ADD-ZESTA-HOT-SWEET-SAUCE"
+      ],
+      "existingSkus": [
+        "SPR-004",
+        "SPR-005"
+      ],
+      "inventoryItem": "Zesta Strawberry Jam, Tomato Ketchup, & Hot & Sweet Sauce",
+      "sourceCategory": "Spreads, Jams, Coffee, Tea & Condiments",
+      "sourceLine": 58,
+      "sourcePhotos": [
+        "1053411.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DABUR-HERBOLENE-ALOE-JELLY"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dabur Herbolene Aloe Vera Jelly",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 59,
+      "sourcePhotos": [
+        "1053388.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DETTOL-ANTISEPTIC",
+        "ADD-DETTOL-ORIGINAL-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dettol Antiseptic Liquid & Original Bar Soap",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 60,
+      "sourcePhotos": [
+        "1053390.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DOVE-REFRESHING-BODY-WASH-750ML",
+        "ADD-DOVE-PAMPERING-BODY-WASH-500ML",
+        "ADD-DOVE-BEAUTY-CREAM-BAR"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dove Body Wash (Refreshing 750ml, Pampering 500ml) & Beauty Cream Bars",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 61,
+      "sourcePhotos": [
+        "1053390.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DURU-FLORAL-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Duru Floral Soap",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 62,
+      "sourcePhotos": [
+        "1053387.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ECO-STYLE-HAIR-GEL"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Eco Style Hair Gel",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 63,
+      "sourcePhotos": [
+        "1053385.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-FIORONA-GLYCERINE-FACE-WASH",
+        "ADD-FIORONA-AQUA-LOTUS-SHOWER-750ML"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Fiorona Mild & Pure Glycerine Face Wash & Aqua Lotus Shower Gel (750ml)",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 64,
+      "sourcePhotos": [
+        "1053400.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-GEISHA-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Geisha Soap",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 65,
+      "sourcePhotos": [
+        "1053386.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-KOJIE-SAN-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Kojie-San Skin Lightening Soap",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 66,
+      "sourcePhotos": [
+        "1053387.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-MOVIT-BABY-JELLY",
+        "ADD-MOVIT-BABY-JUNIOR-200G",
+        "ADD-MOVIT-HERBAL-200G",
+        "ADD-MOVIT-KERATIN-400G",
+        "ADD-MOVIT-HAIR-RELAXER-150G",
+        "ADD-MOVIT-FAMILY-SOAP-250G",
+        "ADD-MOVIT-MEN-AFTERSHAVE-500ML",
+        "ADD-MOVIT-MEN-SCRUB-300G",
+        "ADD-MOVIT-MEN-SCRUB-550G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Movit (Baby Jelly, Baby Junior 200g, Herbal 200g, Keratin 400g, Hair Relaxer 150g, Family Soap 250g, Men Aftershave 500ml, Men Face & Body Scrub 300g/550g)",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 67,
+      "sourcePhotos": [
+        "1053379.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-NIVEA-COOLING-LOTION-400ML"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "NIVEA Body Lotion (400ml Cooling)",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 68,
+      "sourcePhotos": [
+        "1053418.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ORS-OLIVE-OIL-SHEEN-SPRAY"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "ORS Olive Oil Nourishing Sheen Spray",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 69,
+      "sourcePhotos": [
+        "1053379.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-POP-GLYCERINE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Pop Glycerine",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 70,
+      "sourcePhotos": [
+        "1053384.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-PROTECTOR-HAND-WASH-CREAM",
+        "ADD-PROTECTOR-ANTIBACTERIAL-LIQUID"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Protector Hand Wash Cream & Antibacterial Liquid",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 71,
+      "sourcePhotos": [
+        "1053403.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-PROTEX-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Protex Soap",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 72,
+      "sourcePhotos": [
+        "1053386.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-RADIANT-HAIR-POMADE-200G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Radiant Hair Pomade (200g)",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 73,
+      "sourcePhotos": [
+        "1053383.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-RIVOLI-SHOWER-GEL-1L",
+        "ADD-RIVOLI-BODY-LOTION",
+        "ADD-RIVOLI-BAR-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Rivoli Shower Gel (1L), Body Lotion, & Bar Soap",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 74,
+      "sourcePhotos": [
+        "1053400.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ROYAL-BEES-WAX"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Royal Bees Wax",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 75,
+      "sourcePhotos": [
+        "1053384.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SIRI-LEMON-CREAM"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Siri Lemon Moisturising Cream",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 76,
+      "sourcePhotos": [
+        "1053384.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-TCB-NO-BASE-RELAXER"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Tcb No Base Crème Relaxer",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 77,
+      "sourcePhotos": [
+        "1053379.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-VASELINE-ADVANCED-REPAIR-LOTION",
+        "ADD-VASELINE-ALOE-SOOTHE-LOTION",
+        "ADD-VASELINE-COCOA-LOTION",
+        "ADD-VASELINE-DRY-SKIN-REPAIR-LOTION",
+        "ADD-VASELINE-MEN-COOLING-LOTION",
+        "ADD-VASELINE-BLUESEAL-JELLY",
+        "ADD-VASELINE-MEN-JELLY"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Vaseline (Intensive Care Lotions: Advanced Repair, Aloe Soothe, Cocoa Glow/Radiant, Dry Skin Repair, Men Cooling; BlueSeal Petroleum Jelly & Men)",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 78,
+      "sourcePhotos": [
+        "1053418.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-VESTLINE-HAIR-FOOD"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Vestline Hair Food",
+      "sourceCategory": "Personal Care, Lotions, Soaps & Hair Care",
+      "sourceLine": 79,
+      "sourcePhotos": [
+        "1053384.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-AXE-ADRENALIN-150ML",
+        "ADD-AXE-DARK-TEMPTATION-150ML"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "AXE Body Spray (150ml — Adrenalin, Dark Temptation, etc.)",
+      "sourceCategory": "Deodorants, Body Sprays & Fragrances",
+      "sourceLine": 80,
+      "sourcePhotos": [
+        "1053382.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DEAR-BODY-NOIR-MIST",
+        "ADD-DEAR-BODY-NOIR-MEN-MIST",
+        "ADD-DEAR-BODY-MONACO-MIST",
+        "ADD-DEAR-BODY-SWEET-DESIRE-MIST",
+        "ADD-DEAR-BODY-TWINKLE-SONG-MIST"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dear Body Fragrance Mists (Noir, Noir For Men, Monaco, Sweet Desire, Twinkle Song)",
+      "sourceCategory": "Deodorants, Body Sprays & Fragrances",
+      "sourceLine": 81,
+      "sourcePhotos": [
+        "1053380.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DOVE-ROLL-ON",
+        "ADD-DOVE-MEN-CLEAN-COMFORT-SPRAY"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dove Roll-On Deodorants & Dove Men+Care Clean Comfort Spray",
+      "sourceCategory": "Deodorants, Body Sprays & Fragrances",
+      "sourceLine": 82,
+      "sourcePhotos": [
+        "1053382.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BODY-PHILOSOPHY-INTO-NIGHT-MIST",
+        "ADD-LORNA-WORLD-FRAGRANCE-MIST"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Into The Night (Body Philosophy) & Lorna World Fragrance Mists",
+      "sourceCategory": "Deodorants, Body Sprays & Fragrances",
+      "sourceLine": 83,
+      "sourcePhotos": [
+        "1053380.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-NIVEA-BLACK-WHITE-DEODORANT",
+        "ADD-NIVEA-DEEP-DARKWOOD-DEODORANT",
+        "ADD-NIVEA-DOUBLE-EFFECT-DEODORANT",
+        "ADD-NIVEA-FRESH-NATURAL-DEODORANT"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "NIVEA Deodorant Roll-Ons & Sprays (Black & White Invisible, Deep Darkwood, Double Effect, Fresh Natural)",
+      "sourceCategory": "Deodorants, Body Sprays & Fragrances",
+      "sourceLine": 84,
+      "sourcePhotos": [
+        "1053381.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SHOWER-TO-SHOWER-ROLL-ON"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Shower to Shower Roll-Ons",
+      "sourceCategory": "Deodorants, Body Sprays & Fragrances",
+      "sourceLine": 85,
+      "sourcePhotos": [
+        "1053381.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-COTTON-BUDS"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Cotton Buds / Swabs",
+      "sourceCategory": "Cosmetics & Grooming",
+      "sourceLine": 86,
+      "sourcePhotos": [
+        "1053380.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-KARITE-RICE-LIP-OIL"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Karité Rice Nourishing Lip Oil",
+      "sourceCategory": "Cosmetics & Grooming",
+      "sourceLine": 87,
+      "sourcePhotos": [
+        "1053376.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-NAIL-CLIPPERS",
+        "ADD-NAIL-POLISH-24-TRAY"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Nail Clippers & Nail Polish (24pcs tray)",
+      "sourceCategory": "Cosmetics & Grooming",
+      "sourceLine": 88,
+      "sourcePhotos": [
+        "1053385.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-TAATA-RAZOR-BLADES"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Taata Razor Blades",
+      "sourceCategory": "Cosmetics & Grooming",
+      "sourceLine": 89,
+      "sourcePhotos": [
+        "1053385.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-USHAS-LIP-GLOSS-24-TRAY",
+        "ADD-USHAS-LIP-MASK-24-TRAY"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Ushas Lip Gloss & Lip Mask (24pcs trays)",
+      "sourceCategory": "Cosmetics & Grooming",
+      "sourceLine": 90,
+      "sourcePhotos": [
+        "1053381.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BABY-SOSOFT-2-5L",
+        "ADD-SOSOFT-FABRIC-SOFTENER"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Baby SoSoft (2.5L) & SoSoft Fabric Softeners",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 91,
+      "sourcePhotos": [
+        "1053399.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DOFF-WASHING-POWDER"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Doff Washing Powder (yellow bags)",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 92,
+      "sourcePhotos": [
+        "1053422.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-NOMI-DETERGENT-120X30G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "NOMI Synthetic Detergent Powder (120 x 30g)",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 93,
+      "sourcePhotos": [
+        "1053425.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-OMO-WASHING-POWDER-1KG",
+        "ADD-OMO-AUTO-WASHING-POWDER"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "OMO Washing Powder (1kg, Auto)",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 94,
+      "sourcePhotos": [
+        "1053418.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-OXI-WASHING-POWDER-5KG",
+        "ADD-OXI-WASHING-POWDER-SACHET"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Oxi Washing Powder (5kg buckets & sachets)",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 95,
+      "sourcePhotos": [
+        "1053425.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-STA-SOFT-750ML",
+        "ADD-STA-SOFT-5L"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Sta-Soft Fabric Softener (750ml & 5L)",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 96,
+      "sourcePhotos": [
+        "1053403.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SUNLIGHT-HAND-WASH-POWDER-5KG",
+        "ADD-SUNLIGHT-HAND-WASH-POWDER-72X25G",
+        "ADD-SUNLIGHT-LAUNDRY-SOAP"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Sunlight (2-in-1 Hand Wash Powder 5kg buckets & 72x25g bags, Laundry Soap bars)",
+      "sourceCategory": "Laundry Detergents & Fabric Softeners",
+      "sourceLine": 97,
+      "sourcePhotos": [
+        "1053425.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BRIO-GREEN-APPLE-DISHWASHING"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "brio Dishwashing Liquid (Green Apple)",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 98,
+      "sourcePhotos": [
+        "1053423.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-EZEE-DISHWASHING-PASTE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Ezee Scouring / Dishwashing Paste (tubs)",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 99,
+      "sourcePhotos": [
+        "1053424.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-HARPIC-POWER-PLUS-10X"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Harpic Power Plus 10X Toilet Cleaner",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 100,
+      "sourcePhotos": [
+        "1053402.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-JIK-BLEACH"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Jik Bleach",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 101,
+      "sourcePhotos": [
+        "1053402.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SIMBA-DISHWASHING-5L"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "SIMBA Dishwashing Liquid (5L jugs)",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 102,
+      "sourcePhotos": [
+        "1053424.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SUNLIGHT-DISHWASHING-400ML"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Sunlight Dishwashing Liquid (400ml)",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 103,
+      "sourcePhotos": [
+        "1053422.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-VIM-SCOURING-POWDER",
+        "ADD-VIM-LEMON-CLEANER"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Vim Scouring Powder & Lemon Cleaner",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 104,
+      "sourcePhotos": [
+        "1053402.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-ZZ-INSECTICIDE"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "ZZ Insecticide Spray Cans",
+      "sourceCategory": "Dishwashing, Surface Cleaners & Insecticides",
+      "sourceLine": 105,
+      "sourcePhotos": [
+        "1053423.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-BYB-BOND-401-GLUE",
+        "ADD-LASEA-GEC-SUPER-PLUS-3G"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "BYB Bond 401 & Lasea Gec Super Plus Glue (3g)",
+      "sourceCategory": "Household, Kitchen Wrap, Lighting & Electronics",
+      "sourceLine": 106,
+      "sourcePhotos": [
+        "1053374.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-CLEAR-FRESHNESS-TISSUES",
+        "ADD-LOA-WET-WIPES"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Clear Freshness! Facial Tissues & LOA Wet Wipes",
+      "sourceCategory": "Household, Kitchen Wrap, Lighting & Electronics",
+      "sourceLine": 107,
+      "sourcePhotos": [
+        "1053418.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DURACELL-AA",
+        "ADD-DURACELL-AAA",
+        "ADD-SONY-AA",
+        "ADD-SONY-AAA",
+        "ADD-PENESAMIG-BATTERIES",
+        "ADD-TOCEBAL-BATTERIES"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Duracell (AA & AAA), Sony (AA & AAA), & Penesamig / Tocebal Batteries",
+      "sourceCategory": "Household, Kitchen Wrap, Lighting & Electronics",
+      "sourceLine": 108,
+      "sourcePhotos": [
+        "1053376.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-FOY-FOIL",
+        "ADD-STAR-ALUMINIUM-FOIL-45M"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Foy Foil & STAR Domestique Aluminium Foil (45m)",
+      "sourceCategory": "Household, Kitchen Wrap, Lighting & Electronics",
+      "sourceLine": 109,
+      "sourcePhotos": [
+        "1053429.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-LOA-LED-BULB",
+        "ADD-PERLE-LED-BULB"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "LOA & PERLE LED Bulbs",
+      "sourceCategory": "Household, Kitchen Wrap, Lighting & Electronics",
+      "sourceLine": 110,
+      "sourcePhotos": [
+        "1053429.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SHOE-POLISH-BLACK-TIN",
+        "ADD-SHOE-POLISH-LIQUID"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Shoe Polish (Black tins & liquid applicators)",
+      "sourceCategory": "Household, Kitchen Wrap, Lighting & Electronics",
+      "sourceLine": 111,
+      "sourcePhotos": [
+        "1053385.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-CUBE-WORLD-MAGIC"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Cube World Magic (Rubik's cubes)",
+      "sourceCategory": "Clothing & Stationery / Misc",
+      "sourceLine": 112,
+      "sourcePhotos": [
+        "1053381.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-DRAWING-BOOKS",
+        "ADD-RULED-EXERCISE-NOTEBOOKS"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Drawing Books & Ruled Exercise Notebooks",
+      "sourceCategory": "Clothing & Stationery / Misc",
+      "sourceLine": 113,
+      "sourcePhotos": [
+        "1053386.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SAFI-FAT-BOXERS-XL-3PACK"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "SAFI FAT / FI FAT Men's Woven Boxers (XL, 3-packs)",
+      "sourceCategory": "Clothing & Stationery / Misc",
+      "sourceLine": 114,
+      "sourcePhotos": [
+        "1053401.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-SHOPPING-BAG-PINK",
+        "ADD-SHOPPING-BAG-GREY",
+        "ADD-SHOPPING-BAG-BROWN"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Shopping Bags (pink, grey, brown)",
+      "sourceCategory": "Clothing & Stationery / Misc",
+      "sourceLine": 115,
+      "sourcePhotos": [
+        "1053414.jpg"
+      ]
+    },
+    {
+      "additionSkus": [
+        "ADD-GOUDA-STYLE-CHEESE-WHEEL",
+        "ADD-YELLOW-CHEESE-BLOCK",
+        "ADD-FRESH-MILK-BOTTLE",
+        "ADD-FRESH-MILK-JERRYCAN",
+        "ADD-IKIVUGUTO-BOTTLE",
+        "ADD-IKIVUGUTO-JERRYCAN",
+        "ADD-YOGURT-CUPS-TUBS",
+        "ADD-STRAWBERRY-FLAVORED-MILK",
+        "ADD-STRAWBERRY-FLAVORED-YOGURT"
+      ],
+      "existingSkus": [],
+      "inventoryItem": "Dairy and refrigerated products observed in the white fridge",
+      "sourceCategory": "Dairy & Refrigerated Items (White Fridge)",
+      "sourceLine": 116
+    },
+    {
+      "additionSkus": [
+        "ADD-MIRINDA-ORANGE-GLASS",
+        "ADD-MIRINDA-GREEN-APPLE-1-5L",
+        "ADD-MOUNTAIN-DEW-GLASS",
+        "ADD-PEPSI-GLASS",
+        "ADD-SCHWEPPES-TONIC"
+      ],
+      "existingSkus": [
+        "DRK-010",
+        "DRK-014",
+        "DRK-015",
+        "DRK-017",
+        "DRK-018",
+        "DRK-019",
+        "DRK-020",
+        "DRK-021",
+        "DRK-022",
+        "DRK-023",
+        "DRK-024",
+        "DRK-026",
+        "DRK-027",
+        "DRK-028",
+        "DRK-029",
+        "DRK-031",
+        "ADD-STING-ENERGY",
+        "ADD-VITALO-STILL-BOTTLE",
+        "ADD-AMBIANCE-APPLE-1L",
+        "ADD-AMBIANCE-MANGO-1L",
+        "ADD-AMBIANCE-PASSION-1L",
+        "ADD-AMBIANCE-STRAWBERRY-1L"
+      ],
+      "inventoryItem": "Additional refrigerated drink sizes and glass-bottle variants; existing plastic sizes and flavors retained",
+      "sourceCategory": "Sodas, Water & Energy Drinks (Fridges and Side Shelves)",
+      "sourceLine": 117
+    }
+  ],
+  "products": [
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Aganze",
+      "name": "Aganze Baby Diapers",
+      "size": "Multi-pack (count unspecified)",
+      "sku": "ADD-AGANZE-DIAPERS",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Aptamil",
+      "name": "Aptamil 1 Infant Formula",
+      "size": "Tin (weight unspecified)",
+      "sku": "ADD-APTAMIL-1-TIN",
+      "sourcePhotos": [
+        "1053412.jpg"
+      ],
+      "subcategory": "Infant Formula"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Unbranded / General",
+      "name": "Baby Petroleum Jelly 250g (Pink Lid)",
+      "size": "250g",
+      "sku": "ADD-BABY-PETROLEUM-JELLY-250G",
+      "sourcePhotos": [
+        "1053389.jpg"
+      ],
+      "subcategory": "Baby Skin Care"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Baby Steps",
+      "name": "Baby Steps Baby Diapers Size S 22pcs",
+      "size": "S / 22 pcs",
+      "sku": "ADD-BABY-STEPS-S-22",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Baby Steps",
+      "name": "Baby Steps Baby Diapers Size M 20pcs",
+      "size": "M / 20 pcs",
+      "sku": "ADD-BABY-STEPS-M-20",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Baby Steps",
+      "name": "Baby Steps Baby Diapers 18pcs",
+      "size": "18 pcs (size unspecified)",
+      "sku": "ADD-BABY-STEPS-18",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Baby Steps",
+      "name": "Baby Steps Baby Diapers Bulk Bags",
+      "size": "78–106 pcs assortment (sizes unspecified)",
+      "sku": "ADD-BABY-STEPS-BULK",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "aliases": [
+        "D'lite Infant Cereal Rice"
+      ],
+      "category": "Baby Care & Diapers",
+      "company": "D'Lite",
+      "name": "D'Lite Rice Infant Cereal",
+      "size": "Size unspecified",
+      "sku": "ADD-DLITE-RICE-CEREAL",
+      "sourcePhotos": [
+        "1053413.jpg"
+      ],
+      "subcategory": "Baby Cereals"
+    },
+    {
+      "aliases": [
+        "D'lite Infant Cereal Wheat"
+      ],
+      "category": "Baby Care & Diapers",
+      "company": "D'Lite",
+      "name": "D'Lite Wheat Infant Cereal",
+      "size": "Size unspecified",
+      "sku": "ADD-DLITE-WHEAT-CEREAL",
+      "sourcePhotos": [
+        "1053413.jpg"
+      ],
+      "subcategory": "Baby Cereals"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Iturize",
+      "name": "Iturize Baby Diapers",
+      "size": "Multi-pack (count unspecified)",
+      "sku": "ADD-ITURIZE-DIAPERS",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Mami Love",
+      "name": "Mami Love Baby Diapers Size 3 16pcs",
+      "size": "Size 3 / 16 pcs",
+      "sku": "ADD-MAMI-LOVE-3-16",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Mami Love",
+      "name": "Mami Love Baby Diapers Size 5 48pcs",
+      "size": "Size 5 / 48 pcs",
+      "sku": "ADD-MAMI-LOVE-5-48",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Mami Love",
+      "name": "Mami Love Baby Diapers 84pcs Bulk Pack",
+      "size": "84 pcs (size unspecified)",
+      "sku": "ADD-MAMI-LOVE-84",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "Softcare",
+      "name": "Softcare Baby Diapers",
+      "size": "Pack (size and count unspecified)",
+      "sku": "ADD-SOFTCARE-DIAPERS",
+      "sourcePhotos": [
+        "1053428.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Baby Care & Diapers",
+      "company": "SUPA",
+      "name": "SUPA Baby Diapers M 90pcs",
+      "size": "M / 90 pcs",
+      "sku": "ADD-SUPA-DIAPERS-M-90",
+      "sourcePhotos": [
+        "1053413.jpg"
+      ],
+      "subcategory": "Baby Diapers"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Ambiance",
+      "name": "Ambiance Apple Concentrated Drink 1L",
+      "size": "1L",
+      "sku": "ADD-AMBIANCE-APPLE-1L",
+      "sourcePhotos": [
+        "1053392.jpg"
+      ],
+      "subcategory": "Concentrated Drinks"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Ambiance",
+      "name": "Ambiance Mango Concentrated Drink 1L",
+      "size": "1L",
+      "sku": "ADD-AMBIANCE-MANGO-1L",
+      "sourcePhotos": [
+        "1053392.jpg"
+      ],
+      "subcategory": "Concentrated Drinks"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Ambiance",
+      "name": "Ambiance Passion Concentrated Drink 1L",
+      "size": "1L",
+      "sku": "ADD-AMBIANCE-PASSION-1L",
+      "sourcePhotos": [
+        "1053392.jpg"
+      ],
+      "subcategory": "Concentrated Drinks"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Ambiance",
+      "name": "Ambiance Strawberry Concentrated Drink 1L",
+      "size": "1L",
+      "sku": "ADD-AMBIANCE-STRAWBERRY-1L",
+      "sourcePhotos": [
+        "1053392.jpg"
+      ],
+      "subcategory": "Concentrated Drinks"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Inyange",
+      "name": "Inyange Mango Juice Bottle",
+      "size": "Bottle (volume unspecified)",
+      "sku": "ADD-INYANGE-MANGO-BOTTLE",
+      "sourcePhotos": [
+        "1053415.jpg"
+      ],
+      "subcategory": "Juices"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Sting",
+      "name": "Sting Energy Drink",
+      "size": "500mL bottle",
+      "sku": "ADD-STING-ENERGY",
+      "aliases": [
+        "Sting yellow/gold 500ml bottle"
+      ],
+      "sourcePhotos": [
+        "1053416.jpg"
+      ],
+      "subcategory": "Energy Drinks"
+    },
+    {
+      "aliases": [
+        "Sun Sip Passion",
+        "Sun-Sip Passion"
+      ],
+      "category": "Drinks & Beverages",
+      "company": "Britannia Sun Sip",
+      "name": "Sun-Sip Passion Concentrated Drink",
+      "size": "Jerrycan (volume unspecified)",
+      "sku": "ADD-SUN-SIP-PASSION",
+      "sourcePhotos": [
+        "1053372.jpg"
+      ],
+      "subcategory": "Concentrated Drinks"
+    },
+    {
+      "aliases": [
+        "Vitalo Still Water",
+        "Vital'O clear 500ml bottle with blue cap"
+      ],
+      "category": "Drinks & Beverages",
+      "company": "Vital'O",
+      "name": "Vital'O Still Water Bottle",
+      "size": "500mL bottle",
+      "sku": "ADD-VITALO-STILL-BOTTLE",
+      "sourcePhotos": [
+        "1053415.jpg"
+      ],
+      "subcategory": "Water"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Vital'O",
+      "name": "Vital'O Still Water Dispenser Jug",
+      "size": "Dispenser jug (volume unspecified)",
+      "sku": "ADD-VITALO-STILL-JUG",
+      "sourcePhotos": [
+        "1053415.jpg"
+      ],
+      "subcategory": "Water"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Bounty",
+      "name": "Bounty Chocolate Bar",
+      "size": "Size unspecified",
+      "sku": "ADD-BOUNTY-CHOCOLATE",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Chocolate Bars"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Golden",
+      "name": "Golden Digestive Classic Biscuits 200g",
+      "size": "200g",
+      "sku": "ADD-GOLDEN-DIGESTIVE-200G",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Biscuits & Cookies"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Golden",
+      "name": "Golden Digestive Classic Biscuits 400g",
+      "size": "400g",
+      "sku": "ADD-GOLDEN-DIGESTIVE-400G",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Biscuits & Cookies"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Unbranded / General",
+      "name": "Assorted Jar Biscuits",
+      "size": "Jar (weight and assortment unspecified)",
+      "sku": "ADD-ASSORTED-JAR-BISCUITS",
+      "sourcePhotos": [
+        "1053413.jpg"
+      ],
+      "subcategory": "Biscuits & Cookies"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Mentos",
+      "name": "Mentos Full Fresh Strawberry Chewing Gum",
+      "size": "Size unspecified",
+      "sku": "ADD-MENTOS-FULL-FRESH-STRAWBERRY",
+      "sourcePhotos": [
+        "1053375.jpg"
+      ],
+      "subcategory": "Chewing Gum"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Mentos",
+      "name": "Mentos Full Fresh Mint Chewing Gum",
+      "size": "Size unspecified",
+      "sku": "ADD-MENTOS-FULL-FRESH-MINT",
+      "sourcePhotos": [
+        "1053375.jpg"
+      ],
+      "subcategory": "Chewing Gum"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Mentos",
+      "name": "Mentos Ice Chewing Gum",
+      "size": "Size unspecified",
+      "sku": "ADD-MENTOS-ICE",
+      "sourcePhotos": [
+        "1053375.jpg"
+      ],
+      "subcategory": "Chewing Gum"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Mentos",
+      "name": "Mentos Mint Chewing Gum",
+      "size": "Size unspecified",
+      "sku": "ADD-MENTOS-MINT",
+      "sourcePhotos": [
+        "1053375.jpg"
+      ],
+      "subcategory": "Chewing Gum"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Orbit",
+      "name": "Orbit Sugarfree Peppermint Chewing Gum",
+      "size": "Size unspecified",
+      "sku": "ADD-ORBIT-PEPPERMINT",
+      "sourcePhotos": [
+        "1053373.jpg"
+      ],
+      "subcategory": "Chewing Gum"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Orbit",
+      "name": "Orbit Sugarfree Spearmint Chewing Gum",
+      "size": "Size unspecified",
+      "sku": "ADD-ORBIT-SPEARMINT",
+      "sourcePhotos": [
+        "1053373.jpg"
+      ],
+      "subcategory": "Chewing Gum"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Oreo",
+      "name": "Oreo Biscuits",
+      "size": "Size and variant unspecified",
+      "sku": "ADD-OREO-BISCUITS",
+      "sourcePhotos": [
+        "1053378.jpg"
+      ],
+      "subcategory": "Biscuits & Cookies"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Unbranded / General",
+      "name": "Roasted Nuts, Beans & Biscuits Assortment",
+      "size": "Kraft stand-up window pouches (weights unspecified)",
+      "sku": "ADD-ROASTED-SNACK-POUCHES",
+      "sourcePhotos": [
+        "1053412.jpg"
+      ],
+      "subcategory": "Nuts & Snack Assortments"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Snickers",
+      "name": "Snickers Chocolate Bar",
+      "size": "Size unspecified",
+      "sku": "ADD-SNICKERS-CHOCOLATE",
+      "sourcePhotos": [
+        "1053377.jpg"
+      ],
+      "subcategory": "Chocolate Bars"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Tip Top",
+      "name": "Tip Top Glucose Biscuits 10g",
+      "size": "10g",
+      "sku": "ADD-TIP-TOP-GLUCOSE-10G",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Biscuits & Cookies"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Twix",
+      "name": "Twix Chocolate Bar",
+      "size": "Size unspecified",
+      "sku": "ADD-TWIX-CHOCOLATE",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Chocolate Bars"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Mars",
+      "name": "Mars Chocolate Bar",
+      "size": "Size unspecified",
+      "sku": "ADD-MARS-CHOCOLATE",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Chocolate Bars"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Wheeliez",
+      "name": "Wheeliez Sweet Cheese Snack Puffs",
+      "size": "Cartons / multi-packs (counts unspecified)",
+      "sku": "ADD-WHEELIEZ-SWEET-CHEESE",
+      "sourcePhotos": [
+        "1053426.jpg"
+      ],
+      "subcategory": "Crisps & Savoury Snacks"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Winnaz",
+      "name": "Winnaz Salted Potato Crisps 30g",
+      "size": "30g",
+      "sku": "ADD-WINNAZ-SALTED-30G",
+      "sourcePhotos": [
+        "1053410.jpg"
+      ],
+      "subcategory": "Crisps & Savoury Snacks"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Winnaz",
+      "name": "Winnaz Paprika Potato Crisps 30g",
+      "size": "30g",
+      "sku": "ADD-WINNAZ-PAPRIKA-30G",
+      "sourcePhotos": [
+        "1053410.jpg"
+      ],
+      "subcategory": "Crisps & Savoury Snacks"
+    },
+    {
+      "category": "Biscuits, Snacks & Confectionery",
+      "company": "Unbranded / General",
+      "name": "Yellow Crisps 160g",
+      "size": "160g (brand unspecified)",
+      "sku": "ADD-YELLOW-CRISPS-160G",
+      "sourcePhotos": [
+        "1053410.jpg"
+      ],
+      "subcategory": "Crisps & Savoury Snacks"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Crystal",
+      "name": "Crystal Sunflower Cooking Oil",
+      "size": "Size unspecified",
+      "sku": "ADD-CRYSTAL-SUNFLOWER-OIL",
+      "sourcePhotos": [
+        "1053426.jpg"
+      ],
+      "subcategory": "Cooking Oils"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "RWA GOLD",
+      "name": "RWA GOLD Refined Palm Olein Cooking Oil 5L",
+      "size": "5L jerrycan",
+      "sku": "ADD-RWA-GOLD-PALM-OLEIN-5L",
+      "sourcePhotos": [
+        "1053426.jpg"
+      ],
+      "subcategory": "Cooking Oils"
+    },
+    {
+      "category": "Cereals & Staples",
+      "company": "Sosoma",
+      "name": "Sosoma Fortified Flour",
+      "size": "Size unspecified",
+      "sku": "ADD-SOSOMA-FORTIFIED-FLOUR",
+      "sourcePhotos": [
+        "1053409.jpg"
+      ],
+      "subcategory": "Flour & Fortified Cereals"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Sunseed",
+      "name": "Sunseed Cooking Oil",
+      "size": "Size unspecified",
+      "sku": "ADD-SUNSEED-COOKING-OIL",
+      "sourcePhotos": [
+        "1053426.jpg"
+      ],
+      "subcategory": "Cooking Oils"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Mukwano",
+      "name": "Mukwano Cooking Oil",
+      "size": "Size unspecified",
+      "sku": "ADD-MUKWANO-COOKING-OIL",
+      "sourcePhotos": [
+        "1053426.jpg"
+      ],
+      "subcategory": "Cooking Oils"
+    },
+    {
+      "category": "Cereals & Staples",
+      "company": "TOKA",
+      "name": "TOKA Composite Flour",
+      "size": "Size unspecified",
+      "sku": "ADD-TOKA-COMPOSITE-FLOUR",
+      "sourcePhotos": [
+        "1053410.jpg"
+      ],
+      "subcategory": "Flour & Fortified Cereals"
+    },
+    {
+      "category": "Cereals & Staples",
+      "company": "Umushonge",
+      "name": "Umushonge Flour",
+      "size": "Size unspecified",
+      "sku": "ADD-UMUSHONGE-FLOUR",
+      "sourcePhotos": [
+        "1053398.jpg"
+      ],
+      "subcategory": "Flour & Fortified Cereals"
+    },
+    {
+      "category": "Tea, Coffee & Hot Beverages",
+      "company": "Dormans",
+      "name": "Dormans Classic Coffee",
+      "size": "Size unspecified",
+      "sku": "ADD-DORMANS-CLASSIC-COFFEE",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Coffee"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Jambo",
+      "name": "Jambo Mayonnaise",
+      "size": "Size unspecified",
+      "sku": "ADD-JAMBO-MAYONNAISE",
+      "sourcePhotos": [
+        "1053396.jpg"
+      ],
+      "subcategory": "Mayonnaise & Sauces"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Mamlo",
+      "name": "Mamlo Peanut Butter 400g",
+      "size": "400g jars / tubs",
+      "sku": "ADD-MAMLO-PEANUT-BUTTER-400G",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Peanut Butter"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Unbranded / General",
+      "name": "Original Peanut Butter 400g",
+      "size": "400g jars / tubs (brand unconfirmed)",
+      "sku": "ADD-ORIGINAL-PEANUT-BUTTER-400G",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Peanut Butter"
+    },
+    {
+      "category": "Tea, Coffee & Hot Beverages",
+      "company": "Riga",
+      "name": "Riga Tea",
+      "size": "Box (weight unspecified)",
+      "sku": "ADD-RIGA-TEA",
+      "sourcePhotos": [
+        "1053410.jpg"
+      ],
+      "subcategory": "Tea"
+    },
+    {
+      "category": "Tea, Coffee & Hot Beverages",
+      "company": "Unbranded / General",
+      "name": "Rwanda Tea",
+      "size": "Box (brand and weight unspecified)",
+      "sku": "ADD-RWANDA-TEA",
+      "sourcePhotos": [
+        "1053410.jpg"
+      ],
+      "subcategory": "Tea"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Royco",
+      "name": "Royco Mchuzi Mix",
+      "size": "Size unspecified",
+      "sku": "ADD-ROYCO-MCHUZI-MIX",
+      "sourcePhotos": [
+        "1053428.jpg"
+      ],
+      "subcategory": "Spices & Seasoning"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Unbranded / General",
+      "name": "Turmeric Spice",
+      "size": "Jar / shaker (weight unspecified)",
+      "sku": "ADD-TURMERIC-SPICE",
+      "sourcePhotos": [
+        "1053428.jpg"
+      ],
+      "subcategory": "Spices & Seasoning"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Unbranded / General",
+      "name": "Cinnamon Spice",
+      "size": "Jar / shaker (weight unspecified)",
+      "sku": "ADD-CINNAMON-SPICE",
+      "sourcePhotos": [
+        "1053428.jpg"
+      ],
+      "subcategory": "Spices & Seasoning"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Zesta",
+      "name": "Zesta Tomato Ketchup",
+      "size": "Size unspecified",
+      "sku": "ADD-ZESTA-TOMATO-KETCHUP",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Mayonnaise & Sauces"
+    },
+    {
+      "category": "Spreads, Sauces & Pantry",
+      "company": "Zesta",
+      "name": "Zesta Hot & Sweet Sauce",
+      "size": "Size unspecified",
+      "sku": "ADD-ZESTA-HOT-SWEET-SAUCE",
+      "sourcePhotos": [
+        "1053411.jpg"
+      ],
+      "subcategory": "Mayonnaise & Sauces"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dabur",
+      "name": "Dabur Herbolene Aloe Vera Jelly",
+      "size": "Size unspecified",
+      "sku": "ADD-DABUR-HERBOLENE-ALOE-JELLY",
+      "sourcePhotos": [
+        "1053388.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dettol",
+      "name": "Dettol Antiseptic Liquid",
+      "size": "Size unspecified",
+      "sku": "ADD-DETTOL-ANTISEPTIC",
+      "sourcePhotos": [
+        "1053390.jpg"
+      ],
+      "subcategory": "Antiseptics & Hand Hygiene"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dettol",
+      "name": "Dettol Original Bar Soap",
+      "size": "Size unspecified",
+      "sku": "ADD-DETTOL-ORIGINAL-SOAP",
+      "sourcePhotos": [
+        "1053390.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dove",
+      "name": "Dove Refreshing Body Wash 750ml",
+      "size": "750ml",
+      "sku": "ADD-DOVE-REFRESHING-BODY-WASH-750ML",
+      "sourcePhotos": [
+        "1053390.jpg"
+      ],
+      "subcategory": "Body Wash & Shower Gel"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dove",
+      "name": "Dove Pampering Body Wash 500ml",
+      "size": "500ml",
+      "sku": "ADD-DOVE-PAMPERING-BODY-WASH-500ML",
+      "sourcePhotos": [
+        "1053390.jpg"
+      ],
+      "subcategory": "Body Wash & Shower Gel"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dove",
+      "name": "Dove Beauty Cream Bar",
+      "size": "Size unspecified",
+      "sku": "ADD-DOVE-BEAUTY-CREAM-BAR",
+      "sourcePhotos": [
+        "1053390.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Duru",
+      "name": "Duru Floral Soap",
+      "size": "Size unspecified",
+      "sku": "ADD-DURU-FLORAL-SOAP",
+      "sourcePhotos": [
+        "1053387.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Eco Style",
+      "name": "Eco Style Hair Gel",
+      "size": "Size and variant unspecified",
+      "sku": "ADD-ECO-STYLE-HAIR-GEL",
+      "sourcePhotos": [
+        "1053385.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Fiorona",
+      "name": "Fiorona Mild & Pure Glycerine Face Wash",
+      "size": "Size unspecified",
+      "sku": "ADD-FIORONA-GLYCERINE-FACE-WASH",
+      "sourcePhotos": [
+        "1053400.jpg"
+      ],
+      "subcategory": "Face Care"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Fiorona",
+      "name": "Fiorona Aqua Lotus Shower Gel 750ml",
+      "size": "750ml",
+      "sku": "ADD-FIORONA-AQUA-LOTUS-SHOWER-750ML",
+      "sourcePhotos": [
+        "1053400.jpg"
+      ],
+      "subcategory": "Body Wash & Shower Gel"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Geisha",
+      "name": "Geisha Soap",
+      "size": "Size and variant unspecified",
+      "sku": "ADD-GEISHA-SOAP",
+      "sourcePhotos": [
+        "1053386.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Kojie-San",
+      "name": "Kojie-San Skin Lightening Soap",
+      "size": "Size unspecified",
+      "sku": "ADD-KOJIE-SAN-SOAP",
+      "sourcePhotos": [
+        "1053387.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Baby Jelly",
+      "size": "Size unspecified",
+      "sku": "ADD-MOVIT-BABY-JELLY",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Baby Junior 200g",
+      "size": "200g",
+      "sku": "ADD-MOVIT-BABY-JUNIOR-200G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Herbal 200g",
+      "size": "200g",
+      "sku": "ADD-MOVIT-HERBAL-200G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Keratin 400g",
+      "size": "400g",
+      "sku": "ADD-MOVIT-KERATIN-400G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Hair Relaxer 150g",
+      "size": "150g",
+      "sku": "ADD-MOVIT-HAIR-RELAXER-150G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Family Soap 250g",
+      "size": "250g",
+      "sku": "ADD-MOVIT-FAMILY-SOAP-250G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Men Aftershave 500ml",
+      "size": "500ml",
+      "sku": "ADD-MOVIT-MEN-AFTERSHAVE-500ML",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Men's Grooming"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Men Face & Body Scrub 300g",
+      "size": "300g",
+      "sku": "ADD-MOVIT-MEN-SCRUB-300G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Face Care"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Movit",
+      "name": "Movit Men Face & Body Scrub 550g",
+      "size": "550g",
+      "sku": "ADD-MOVIT-MEN-SCRUB-550G",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Face Care"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "NIVEA",
+      "name": "NIVEA Cooling Body Lotion 400ml",
+      "size": "400ml",
+      "sku": "ADD-NIVEA-COOLING-LOTION-400ML",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "ORS",
+      "name": "ORS Olive Oil Nourishing Sheen Spray",
+      "size": "Size unspecified",
+      "sku": "ADD-ORS-OLIVE-OIL-SHEEN-SPRAY",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Pop",
+      "name": "Pop Glycerine",
+      "size": "Size unspecified",
+      "sku": "ADD-POP-GLYCERINE",
+      "sourcePhotos": [
+        "1053384.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Protector",
+      "name": "Protector Hand Wash Cream",
+      "size": "Size unspecified",
+      "sku": "ADD-PROTECTOR-HAND-WASH-CREAM",
+      "sourcePhotos": [
+        "1053403.jpg"
+      ],
+      "subcategory": "Antiseptics & Hand Hygiene"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Protector",
+      "name": "Protector Antibacterial Liquid",
+      "size": "Size unspecified",
+      "sku": "ADD-PROTECTOR-ANTIBACTERIAL-LIQUID",
+      "sourcePhotos": [
+        "1053403.jpg"
+      ],
+      "subcategory": "Antiseptics & Hand Hygiene"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Protex",
+      "name": "Protex Soap",
+      "size": "Size and variant unspecified",
+      "sku": "ADD-PROTEX-SOAP",
+      "sourcePhotos": [
+        "1053386.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Radiant",
+      "name": "Radiant Hair Pomade 200g",
+      "size": "200g",
+      "sku": "ADD-RADIANT-HAIR-POMADE-200G",
+      "sourcePhotos": [
+        "1053383.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Rivoli",
+      "name": "Rivoli Shower Gel 1L",
+      "size": "1L",
+      "sku": "ADD-RIVOLI-SHOWER-GEL-1L",
+      "sourcePhotos": [
+        "1053400.jpg"
+      ],
+      "subcategory": "Body Wash & Shower Gel"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Rivoli",
+      "name": "Rivoli Body Lotion",
+      "size": "Size unspecified",
+      "sku": "ADD-RIVOLI-BODY-LOTION",
+      "sourcePhotos": [
+        "1053400.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Rivoli",
+      "name": "Rivoli Bar Soap",
+      "size": "Size unspecified",
+      "sku": "ADD-RIVOLI-BAR-SOAP",
+      "sourcePhotos": [
+        "1053400.jpg"
+      ],
+      "subcategory": "Bar Soap"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Royal",
+      "name": "Royal Bees Wax",
+      "size": "Size unspecified",
+      "sku": "ADD-ROYAL-BEES-WAX",
+      "sourcePhotos": [
+        "1053384.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Siri",
+      "name": "Siri Lemon Moisturising Cream",
+      "size": "Size unspecified",
+      "sku": "ADD-SIRI-LEMON-CREAM",
+      "sourcePhotos": [
+        "1053384.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Tcb",
+      "name": "Tcb No Base Crème Relaxer",
+      "size": "Size unspecified",
+      "sku": "ADD-TCB-NO-BASE-RELAXER",
+      "sourcePhotos": [
+        "1053379.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline Intensive Care Advanced Repair Lotion",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-ADVANCED-REPAIR-LOTION",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline Intensive Care Aloe Soothe Lotion",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-ALOE-SOOTHE-LOTION",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "aliases": [
+        "Vaseline Cocoa Glow",
+        "Vaseline Cocoa Radiant"
+      ],
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline Intensive Care Cocoa Glow / Cocoa Radiant Lotion",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-COCOA-LOTION",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline Intensive Care Dry Skin Repair Lotion",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-DRY-SKIN-REPAIR-LOTION",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline Men Cooling Lotion",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-MEN-COOLING-LOTION",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Body Lotions"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline BlueSeal Petroleum Jelly",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-BLUESEAL-JELLY",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vaseline",
+      "name": "Vaseline Men Petroleum Jelly",
+      "size": "Size unspecified",
+      "sku": "ADD-VASELINE-MEN-JELLY",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Petroleum Jelly & Moisturisers"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Vestline",
+      "name": "Vestline Hair Food",
+      "size": "Size unspecified",
+      "sku": "ADD-VESTLINE-HAIR-FOOD",
+      "sourcePhotos": [
+        "1053384.jpg"
+      ],
+      "subcategory": "Hair Care & Styling"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "AXE",
+      "name": "AXE Adrenalin Body Spray 150ml",
+      "size": "150ml",
+      "sku": "ADD-AXE-ADRENALIN-150ML",
+      "sourcePhotos": [
+        "1053382.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "AXE",
+      "name": "AXE Dark Temptation Body Spray 150ml",
+      "size": "150ml",
+      "sku": "ADD-AXE-DARK-TEMPTATION-150ML",
+      "sourcePhotos": [
+        "1053382.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dear Body",
+      "name": "Dear Body Noir Fragrance Mist",
+      "size": "Size unspecified",
+      "sku": "ADD-DEAR-BODY-NOIR-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dear Body",
+      "name": "Dear Body Noir For Men Fragrance Mist",
+      "size": "Size unspecified",
+      "sku": "ADD-DEAR-BODY-NOIR-MEN-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dear Body",
+      "name": "Dear Body Monaco Fragrance Mist",
+      "size": "Size unspecified",
+      "sku": "ADD-DEAR-BODY-MONACO-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dear Body",
+      "name": "Dear Body Sweet Desire Fragrance Mist",
+      "size": "Size unspecified",
+      "sku": "ADD-DEAR-BODY-SWEET-DESIRE-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dear Body",
+      "name": "Dear Body Twinkle Song Fragrance Mist",
+      "size": "Size unspecified",
+      "sku": "ADD-DEAR-BODY-TWINKLE-SONG-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dove",
+      "name": "Dove Roll-On Deodorant",
+      "size": "Variant and size unspecified",
+      "sku": "ADD-DOVE-ROLL-ON",
+      "sourcePhotos": [
+        "1053382.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Dove",
+      "name": "Dove Men+Care Clean Comfort Deodorant Spray",
+      "size": "Size unspecified",
+      "sku": "ADD-DOVE-MEN-CLEAN-COMFORT-SPRAY",
+      "sourcePhotos": [
+        "1053382.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Body Philosophy",
+      "name": "Into The Night Body Philosophy Fragrance Mist",
+      "size": "Size unspecified",
+      "sku": "ADD-BODY-PHILOSOPHY-INTO-NIGHT-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Lorna World",
+      "name": "Lorna World Fragrance Mist",
+      "size": "Variant and size unspecified",
+      "sku": "ADD-LORNA-WORLD-FRAGRANCE-MIST",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Fragrance Mists"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "NIVEA",
+      "name": "NIVEA Black & White Invisible Deodorant",
+      "size": "Roll-on / spray (exact form and size unconfirmed)",
+      "sku": "ADD-NIVEA-BLACK-WHITE-DEODORANT",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "NIVEA",
+      "name": "NIVEA Deep Darkwood Deodorant",
+      "size": "Roll-on / spray (exact form and size unconfirmed)",
+      "sku": "ADD-NIVEA-DEEP-DARKWOOD-DEODORANT",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "NIVEA",
+      "name": "NIVEA Double Effect Deodorant",
+      "size": "Roll-on / spray (exact form and size unconfirmed)",
+      "sku": "ADD-NIVEA-DOUBLE-EFFECT-DEODORANT",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "NIVEA",
+      "name": "NIVEA Fresh Natural Deodorant",
+      "size": "Roll-on / spray (exact form and size unconfirmed)",
+      "sku": "ADD-NIVEA-FRESH-NATURAL-DEODORANT",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Shower to Shower",
+      "name": "Shower to Shower Roll-On Deodorant",
+      "size": "Variant and size unspecified",
+      "sku": "ADD-SHOWER-TO-SHOWER-ROLL-ON",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Deodorants & Body Sprays"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Unbranded / General",
+      "name": "Cotton Buds / Swabs",
+      "size": "Pack count unspecified",
+      "sku": "ADD-COTTON-BUDS",
+      "sourcePhotos": [
+        "1053380.jpg"
+      ],
+      "subcategory": "Cosmetics & Grooming Accessories"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Karité",
+      "name": "Karité Rice Nourishing Lip Oil",
+      "size": "Size unspecified",
+      "sku": "ADD-KARITE-RICE-LIP-OIL",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Lip Care & Cosmetics"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Unbranded / General",
+      "name": "Nail Clippers",
+      "size": "Size unspecified",
+      "sku": "ADD-NAIL-CLIPPERS",
+      "sourcePhotos": [
+        "1053385.jpg"
+      ],
+      "subcategory": "Cosmetics & Grooming Accessories"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Unbranded / General",
+      "name": "Nail Polish 24pcs Tray",
+      "size": "24 pcs tray",
+      "sku": "ADD-NAIL-POLISH-24-TRAY",
+      "sourcePhotos": [
+        "1053385.jpg"
+      ],
+      "subcategory": "Lip Care & Cosmetics"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Taata",
+      "name": "Taata Razor Blades",
+      "size": "Pack count unspecified",
+      "sku": "ADD-TAATA-RAZOR-BLADES",
+      "sourcePhotos": [
+        "1053385.jpg"
+      ],
+      "subcategory": "Cosmetics & Grooming Accessories"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Ushas",
+      "name": "Ushas Lip Gloss 24pcs Tray",
+      "size": "24 pcs tray",
+      "sku": "ADD-USHAS-LIP-GLOSS-24-TRAY",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Lip Care & Cosmetics"
+    },
+    {
+      "category": "Personal & Hygiene Care",
+      "company": "Ushas",
+      "name": "Ushas Lip Mask 24pcs Tray",
+      "size": "24 pcs tray",
+      "sku": "ADD-USHAS-LIP-MASK-24-TRAY",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Lip Care & Cosmetics"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "SoSoft",
+      "name": "Baby SoSoft Fabric Softener 2.5L",
+      "size": "2.5L",
+      "sku": "ADD-BABY-SOSOFT-2-5L",
+      "sourcePhotos": [
+        "1053399.jpg"
+      ],
+      "subcategory": "Fabric Softeners"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "SoSoft",
+      "name": "SoSoft Fabric Softener",
+      "size": "Size and variant unspecified",
+      "sku": "ADD-SOSOFT-FABRIC-SOFTENER",
+      "sourcePhotos": [
+        "1053399.jpg"
+      ],
+      "subcategory": "Fabric Softeners"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Doff",
+      "name": "Doff Washing Powder (Yellow Bag)",
+      "size": "Bag (weight unspecified)",
+      "sku": "ADD-DOFF-WASHING-POWDER",
+      "sourcePhotos": [
+        "1053422.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "NOMI",
+      "name": "NOMI Synthetic Detergent Powder 120 x 30g",
+      "size": "120 x 30g",
+      "sku": "ADD-NOMI-DETERGENT-120X30G",
+      "sourcePhotos": [
+        "1053425.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "OMO",
+      "name": "OMO Washing Powder 1kg",
+      "size": "1kg",
+      "sku": "ADD-OMO-WASHING-POWDER-1KG",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "OMO",
+      "name": "OMO Auto Washing Powder",
+      "size": "Size unspecified",
+      "sku": "ADD-OMO-AUTO-WASHING-POWDER",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Oxi",
+      "name": "Oxi Washing Powder 5kg Bucket",
+      "size": "5kg bucket",
+      "sku": "ADD-OXI-WASHING-POWDER-5KG",
+      "sourcePhotos": [
+        "1053425.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Oxi",
+      "name": "Oxi Washing Powder Sachet",
+      "size": "Sachet (weight unspecified)",
+      "sku": "ADD-OXI-WASHING-POWDER-SACHET",
+      "sourcePhotos": [
+        "1053425.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Sta-Soft",
+      "name": "Sta-Soft Fabric Softener 750ml",
+      "size": "750ml",
+      "sku": "ADD-STA-SOFT-750ML",
+      "sourcePhotos": [
+        "1053403.jpg"
+      ],
+      "subcategory": "Fabric Softeners"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Sta-Soft",
+      "name": "Sta-Soft Fabric Softener 5L",
+      "size": "5L",
+      "sku": "ADD-STA-SOFT-5L",
+      "sourcePhotos": [
+        "1053403.jpg"
+      ],
+      "subcategory": "Fabric Softeners"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Sunlight",
+      "name": "Sunlight 2-in-1 Hand Wash Powder 5kg Bucket",
+      "size": "5kg bucket",
+      "sku": "ADD-SUNLIGHT-HAND-WASH-POWDER-5KG",
+      "sourcePhotos": [
+        "1053425.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Sunlight",
+      "name": "Sunlight 2-in-1 Hand Wash Powder 72 x 25g",
+      "size": "72 x 25g",
+      "sku": "ADD-SUNLIGHT-HAND-WASH-POWDER-72X25G",
+      "sourcePhotos": [
+        "1053425.jpg"
+      ],
+      "subcategory": "Laundry Detergent"
+    },
+    {
+      "category": "Laundry & Fabric Care",
+      "company": "Sunlight",
+      "name": "Sunlight Laundry Soap Bar",
+      "size": "Size unspecified",
+      "sku": "ADD-SUNLIGHT-LAUNDRY-SOAP",
+      "sourcePhotos": [
+        "1053425.jpg"
+      ],
+      "subcategory": "Laundry Bar Soap"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "brio",
+      "name": "brio Green Apple Dishwashing Liquid",
+      "size": "Size unspecified",
+      "sku": "ADD-BRIO-GREEN-APPLE-DISHWASHING",
+      "sourcePhotos": [
+        "1053423.jpg"
+      ],
+      "subcategory": "Dishwashing"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "Ezee",
+      "name": "Ezee Scouring / Dishwashing Paste",
+      "size": "Tub (weight unspecified)",
+      "sku": "ADD-EZEE-DISHWASHING-PASTE",
+      "sourcePhotos": [
+        "1053424.jpg"
+      ],
+      "subcategory": "Dishwashing"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "Harpic",
+      "name": "Harpic Power Plus 10X Toilet Cleaner",
+      "size": "Size unspecified",
+      "sku": "ADD-HARPIC-POWER-PLUS-10X",
+      "sourcePhotos": [
+        "1053402.jpg"
+      ],
+      "subcategory": "Toilet & Surface Cleaners"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "Jik",
+      "name": "Jik Bleach",
+      "size": "Size unspecified",
+      "sku": "ADD-JIK-BLEACH",
+      "sourcePhotos": [
+        "1053402.jpg"
+      ],
+      "subcategory": "Bleach & Disinfectants"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "SIMBA",
+      "name": "SIMBA Dishwashing Liquid 5L",
+      "size": "5L jug",
+      "sku": "ADD-SIMBA-DISHWASHING-5L",
+      "sourcePhotos": [
+        "1053424.jpg"
+      ],
+      "subcategory": "Dishwashing"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "Sunlight",
+      "name": "Sunlight Dishwashing Liquid 400ml",
+      "size": "400ml",
+      "sku": "ADD-SUNLIGHT-DISHWASHING-400ML",
+      "sourcePhotos": [
+        "1053422.jpg"
+      ],
+      "subcategory": "Dishwashing"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "Vim",
+      "name": "Vim Scouring Powder",
+      "size": "Size unspecified",
+      "sku": "ADD-VIM-SCOURING-POWDER",
+      "sourcePhotos": [
+        "1053402.jpg"
+      ],
+      "subcategory": "Toilet & Surface Cleaners"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "Vim",
+      "name": "Vim Lemon Cleaner",
+      "size": "Form and size unspecified",
+      "sku": "ADD-VIM-LEMON-CLEANER",
+      "sourcePhotos": [
+        "1053402.jpg"
+      ],
+      "subcategory": "Toilet & Surface Cleaners"
+    },
+    {
+      "category": "Dishwashing & Household Cleaning",
+      "company": "ZZ",
+      "name": "ZZ Insecticide Spray",
+      "size": "Spray can (volume unspecified)",
+      "sku": "ADD-ZZ-INSECTICIDE",
+      "sourcePhotos": [
+        "1053423.jpg"
+      ],
+      "subcategory": "Insecticides"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "BYB",
+      "name": "BYB Bond 401 Glue",
+      "size": "Size unspecified",
+      "sku": "ADD-BYB-BOND-401-GLUE",
+      "sourcePhotos": [
+        "1053374.jpg"
+      ],
+      "subcategory": "Household Adhesives"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Lasea Gec",
+      "name": "Lasea Gec Super Plus Glue 3g",
+      "size": "3g",
+      "sku": "ADD-LASEA-GEC-SUPER-PLUS-3G",
+      "sourcePhotos": [
+        "1053374.jpg"
+      ],
+      "subcategory": "Household Adhesives"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Clear Freshness!",
+      "name": "Clear Freshness! Facial Tissues",
+      "size": "Pack count unspecified",
+      "sku": "ADD-CLEAR-FRESHNESS-TISSUES",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Tissues & Wipes"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "LOA",
+      "name": "LOA Wet Wipes",
+      "size": "Pack count unspecified",
+      "sku": "ADD-LOA-WET-WIPES",
+      "sourcePhotos": [
+        "1053418.jpg"
+      ],
+      "subcategory": "Tissues & Wipes"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Duracell",
+      "name": "Duracell AA Batteries",
+      "size": "AA (pack count unspecified)",
+      "sku": "ADD-DURACELL-AA",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Batteries"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Duracell",
+      "name": "Duracell AAA Batteries",
+      "size": "AAA (pack count unspecified)",
+      "sku": "ADD-DURACELL-AAA",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Batteries"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Sony",
+      "name": "Sony AA Batteries",
+      "size": "AA (pack count unspecified)",
+      "sku": "ADD-SONY-AA",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Batteries"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Sony",
+      "name": "Sony AAA Batteries",
+      "size": "AAA (pack count unspecified)",
+      "sku": "ADD-SONY-AAA",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Batteries"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Penesamig",
+      "name": "Penesamig Batteries",
+      "size": "Size and pack count unspecified",
+      "sku": "ADD-PENESAMIG-BATTERIES",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Batteries"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Tocebal",
+      "name": "Tocebal Batteries",
+      "size": "Size and pack count unspecified",
+      "sku": "ADD-TOCEBAL-BATTERIES",
+      "sourcePhotos": [
+        "1053376.jpg"
+      ],
+      "subcategory": "Batteries"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Foy",
+      "name": "Foy Aluminium Foil",
+      "size": "Length unspecified",
+      "sku": "ADD-FOY-FOIL",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Kitchen Wrap"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "STAR Domestique",
+      "name": "STAR Domestique Aluminium Foil 45m",
+      "size": "45m",
+      "sku": "ADD-STAR-ALUMINIUM-FOIL-45M",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Kitchen Wrap"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "LOA",
+      "name": "LOA LED Bulb",
+      "size": "Wattage and fitting unspecified",
+      "sku": "ADD-LOA-LED-BULB",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Lighting"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "PERLE",
+      "name": "PERLE LED Bulb",
+      "size": "Wattage and fitting unspecified",
+      "sku": "ADD-PERLE-LED-BULB",
+      "sourcePhotos": [
+        "1053429.jpg"
+      ],
+      "subcategory": "Lighting"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Unbranded / General",
+      "name": "Black Shoe Polish Tin",
+      "size": "Tin (weight unspecified)",
+      "sku": "ADD-SHOE-POLISH-BLACK-TIN",
+      "sourcePhotos": [
+        "1053385.jpg"
+      ],
+      "subcategory": "Shoe Care"
+    },
+    {
+      "category": "Household & Electronics",
+      "company": "Unbranded / General",
+      "name": "Liquid Shoe Polish Applicator",
+      "size": "Applicator (volume and colour unspecified)",
+      "sku": "ADD-SHOE-POLISH-LIQUID",
+      "sourcePhotos": [
+        "1053385.jpg"
+      ],
+      "subcategory": "Shoe Care"
+    },
+    {
+      "aliases": [
+        "Rubik's cube"
+      ],
+      "category": "Clothing & Stationery",
+      "company": "Cube World Magic",
+      "name": "Cube World Magic Puzzle Cube",
+      "size": "Size unspecified",
+      "sku": "ADD-CUBE-WORLD-MAGIC",
+      "sourcePhotos": [
+        "1053381.jpg"
+      ],
+      "subcategory": "Toys & Puzzles"
+    },
+    {
+      "category": "Clothing & Stationery",
+      "company": "Unbranded / General",
+      "name": "Drawing Books",
+      "size": "Page count and dimensions unspecified",
+      "sku": "ADD-DRAWING-BOOKS",
+      "sourcePhotos": [
+        "1053386.jpg"
+      ],
+      "subcategory": "Stationery"
+    },
+    {
+      "category": "Clothing & Stationery",
+      "company": "Unbranded / General",
+      "name": "Ruled Exercise Notebooks",
+      "size": "Page count and dimensions unspecified",
+      "sku": "ADD-RULED-EXERCISE-NOTEBOOKS",
+      "sourcePhotos": [
+        "1053386.jpg"
+      ],
+      "subcategory": "Stationery"
+    },
+    {
+      "aliases": [
+        "SAFI FAT Boxers",
+        "FI FAT Boxers"
+      ],
+      "category": "Clothing & Stationery",
+      "company": "SAFI FAT / FI FAT",
+      "name": "SAFI FAT / FI FAT Men's Woven Boxers XL 3-Pack",
+      "size": "XL / 3-pack",
+      "sku": "ADD-SAFI-FAT-BOXERS-XL-3PACK",
+      "sourcePhotos": [
+        "1053401.jpg"
+      ],
+      "subcategory": "Clothing"
+    },
+    {
+      "category": "Clothing & Stationery",
+      "company": "Unbranded / General",
+      "name": "Pink Shopping Bag",
+      "size": "Dimensions unspecified",
+      "sku": "ADD-SHOPPING-BAG-PINK",
+      "sourcePhotos": [
+        "1053414.jpg"
+      ],
+      "subcategory": "Shopping Bags"
+    },
+    {
+      "category": "Clothing & Stationery",
+      "company": "Unbranded / General",
+      "name": "Grey Shopping Bag",
+      "size": "Dimensions unspecified",
+      "sku": "ADD-SHOPPING-BAG-GREY",
+      "sourcePhotos": [
+        "1053414.jpg"
+      ],
+      "subcategory": "Shopping Bags"
+    },
+    {
+      "category": "Clothing & Stationery",
+      "company": "Unbranded / General",
+      "name": "Brown Shopping Bag",
+      "size": "Dimensions unspecified",
+      "sku": "ADD-SHOPPING-BAG-BROWN",
+      "sourcePhotos": [
+        "1053414.jpg"
+      ],
+      "subcategory": "Shopping Bags"
+    },
+    {
+      "aliases": [
+        "Round Gouda-style cheese wheel"
+      ],
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Gouda-Style Cheese Wheel",
+      "size": "Wheel (weight unspecified)",
+      "sku": "ADD-GOUDA-STYLE-CHEESE-WHEEL",
+      "subcategory": "Cheese"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Yellow Cheese Block",
+      "size": "Rectangular block (weight unspecified)",
+      "sku": "ADD-YELLOW-CHEESE-BLOCK",
+      "subcategory": "Cheese"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Fresh Milk Bottle",
+      "size": "Bottle (volume unspecified)",
+      "sku": "ADD-FRESH-MILK-BOTTLE",
+      "subcategory": "Milk"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Fresh Milk Jerrycan",
+      "size": "1L–5L range (exact size unspecified)",
+      "sku": "ADD-FRESH-MILK-JERRYCAN",
+      "subcategory": "Milk"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Ikivuguto Fermented Milk Bottle",
+      "size": "Bottle (volume unspecified)",
+      "sku": "ADD-IKIVUGUTO-BOTTLE",
+      "subcategory": "Fermented Milk"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Ikivuguto Fermented Milk Jerrycan",
+      "size": "1L–5L range (exact size unspecified)",
+      "sku": "ADD-IKIVUGUTO-JERRYCAN",
+      "subcategory": "Fermented Milk"
+    },
+    {
+      "aliases": [
+        "Yogurt cups green/white",
+        "Yogurt cups blue/white",
+        "Yogurt cups pink/white",
+        "Assorted yogurt tubs"
+      ],
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Assorted Yogurt Cups and Tubs",
+      "size": "Small cups and tubs (exact sizes unspecified)",
+      "sku": "ADD-YOGURT-CUPS-TUBS",
+      "subcategory": "Yogurt"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Strawberry-Flavored Milk",
+      "size": "Pink bottle or jerrycan (volume unspecified)",
+      "sku": "ADD-STRAWBERRY-FLAVORED-MILK",
+      "subcategory": "Flavored Milk"
+    },
+    {
+      "category": "Dairy & Refrigerated",
+      "company": "Unbranded / General",
+      "name": "Strawberry-Flavored Yogurt",
+      "size": "Pink bottle or jerrycan (volume unspecified)",
+      "sku": "ADD-STRAWBERRY-FLAVORED-YOGURT",
+      "subcategory": "Yogurt"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Mirinda",
+      "name": "Mirinda Orange Drink (Glass Bottle)",
+      "size": "Glass bottle (volume unspecified)",
+      "sku": "ADD-MIRINDA-ORANGE-GLASS",
+      "subcategory": "Sodas"
+    },
+    {
+      "aliases": [
+        "Mirinda Green Apple 1.5L"
+      ],
+      "category": "Drinks & Beverages",
+      "company": "Mirinda",
+      "name": "Mirinda Green Apple Drink 1.5L",
+      "size": "1.5L",
+      "sku": "ADD-MIRINDA-GREEN-APPLE-1-5L",
+      "subcategory": "Sodas"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Mountain Dew",
+      "name": "Mountain Dew Drink (Glass Bottle)",
+      "size": "Glass bottle (volume unspecified)",
+      "sku": "ADD-MOUNTAIN-DEW-GLASS",
+      "subcategory": "Sodas"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Pepsi",
+      "name": "Pepsi Cola Drink (Glass Bottle)",
+      "size": "Glass bottle (volume unspecified)",
+      "sku": "ADD-PEPSI-GLASS",
+      "subcategory": "Sodas"
+    },
+    {
+      "category": "Drinks & Beverages",
+      "company": "Schweppes",
+      "name": "Schweppes Tonic Water",
+      "size": "Bottle (volume unspecified)",
+      "sku": "ADD-SCHWEPPES-TONIC",
+      "subcategory": "Tonic Water"
+    }
+  ],
+  "source": "Store photo inventory supplied 2026-12-03",
+  "supersededProducts": [
+    {
+      "sku": "INF-001",
+      "replacementSkus": [
+        "ADD-DLITE-RICE-CEREAL",
+        "ADD-DLITE-WHEAT-CEREAL"
+      ],
+      "reason": "Specific Rice and Wheat variants supersede the unspecified baby cereal family."
+    }
+  ]
+}

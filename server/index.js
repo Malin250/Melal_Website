@@ -146,7 +146,7 @@ function applyFiltersAndSorting(products, query) {
 
 app.get('/api/products', asyncHandler(async (req, res) => {
   try {
-    const baseProducts = getProducts();
+    const baseProducts = getProducts().filter((product) => !product.catalogHidden);
     const withImages = enrichProductsWithImages(baseProducts);
     const processed = applyFiltersAndSorting(withImages, req.query).map(getPublicProduct);
 
@@ -183,7 +183,9 @@ app.post('/api/notify-owner', notifyRateLimit, asyncHandler(async (req, res) => 
 
   let inventory;
   try {
-    inventory = new Map(getProducts().map((product) => [String(product.id), product]));
+    inventory = new Map(getProducts().flatMap((product) => (
+      [product.id, ...(product.aliasSkus || [])].map((id) => [String(id), product])
+    )));
   } catch (error) {
     console.error('[notify-owner] inventory unavailable:', error);
     return res.status(503).json({ error: 'The catalog is temporarily unavailable.' });
@@ -202,11 +204,12 @@ app.post('/api/notify-owner', notifyRateLimit, asyncHandler(async (req, res) => 
       id: String(product.id),
       name: cleanText(product.name, 160),
       qty,
-      price: Number(product.price) > 0 ? Number(product.price) : 0
+      price: Number(product.price) > 0 ? Number(product.price) : null
     });
   }
 
   const totalPrice = canonicalItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const hasUnpricedItems = canonicalItems.some((item) => item.price === null);
   const safeNeighborhood = cleanText(neighborhood, 120);
   const safeCustomerName = cleanText(customerName, 80);
 
@@ -214,6 +217,7 @@ app.post('/api/notify-owner', notifyRateLimit, asyncHandler(async (req, res) => 
     orderId,
     items: canonicalItems,
     totalPrice,
+    hasUnpricedItems,
     neighborhood: safeNeighborhood,
     customerName: safeCustomerName,
     status: 'notification_pending',
@@ -230,14 +234,15 @@ app.post('/api/notify-owner', notifyRateLimit, asyncHandler(async (req, res) => 
   canonicalItems.forEach((item) => {
     const lineTotal = Number(item.price) > 0
       ? ` — RWF ${(Number(item.price) * item.qty).toLocaleString()}`
-      : '';
+      : ' — price to confirm';
     lines.push(`  • ${item.name} × ${item.qty}${lineTotal}`);
   });
 
   lines.push('');
   if (Number(totalPrice) > 0) {
-    lines.push(`💰 *Revenue:* RWF ${Number(totalPrice).toLocaleString()}`);
+    lines.push(`💰 *${hasUnpricedItems ? 'Priced items subtotal' : 'Total'}:* RWF ${Number(totalPrice).toLocaleString()}`);
   }
+  if (hasUnpricedItems) lines.push('Missing prices and final total must be confirmed with the customer.');
   if (safeCustomerName) lines.push(`👤 Customer: ${safeCustomerName}`);
   if (safeNeighborhood) lines.push(`📍 Destination: ${safeNeighborhood}`);
   lines.push('', '— Boutique La Difference POS');

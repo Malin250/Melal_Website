@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-label="Clear Freshness! Facial Tissues illustration">
+  <rect width="480" height="480" rx="36" fill="#edf0e7"/>
+  <circle cx="78" cy="82" r="52" fill="#ffffff" opacity=".48"/>
+  <circle cx="405" cy="400" r="85" fill="#ffffff" opacity=".4"/>
+  <g fill="#58704f" stroke="#58704f" stroke-linejoin="round">
+    <path d="M172 94h136l20 25v205H152V119z" />
+    <path d="M206 72h68v18h-68z" opacity=".8"/>
+  </g>
+  <rect x="163" y="142" width="154" height="166" rx="14" fill="#f9fbf5" opacity=".96"/>
+  <rect x="181" y="155" width="118" height="4" rx="2" fill="#58704f" opacity=".36"/>
+  <text x="240" y="182" text-anchor="middle" class="brand">Clear Freshness!</text>
+  <text x="240" y="211" text-anchor="middle" class="name">Clear Freshness!</text><text x="240" y="240" text-anchor="middle" class="name">Facial Tissues</text>
+  <text x="240" y="346" text-anchor="middle" class="size">Pack count unspecified</text>
+  <rect x="28" y="24" width="112" height="25" rx="12.5" fill="#ffffff" opacity=".85"/>
+  <text x="84" y="41" text-anchor="middle" class="tag">PRODUCT ART</text>
+  <text x="240" y="445" text-anchor="middle" class="footer">Illustration · verify pack details with the shop</text>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #23392b; }
+    .brand { font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+    .name { font-size: 16px; font-weight: 700; }
+    .size { font-size: 13px; font-weight: 700; fill: #58704f; }
+    .tag { font-size: 9px; font-weight: 700; letter-spacing: 1px; fill: #58704f; }
+    .footer { font-size: 10px; fill: #667366; }
+  </style>
+</svg>

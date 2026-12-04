@@ -1,0 +1,30 @@
+.basket-flight-image {
+  position: fixed;
+  z-index: 180;
+  display: block;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+[data-basket-count] { position: relative; overflow: hidden; }
+[data-basket-count-value] { display: block; }
+.basket-count-previous { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.basket-theme-wipe { position: fixed; inset: 0; z-index: 200; background: var(--brand-green, #37794c); pointer-events: none; }
+
+:root.basket-theme-changing::view-transition-old(root),
+:root.basket-theme-changing::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.basket-theme-changing::view-transition-old(root) { z-index: 1; }
+:root.basket-theme-changing::view-transition-new(root) { z-index: 2; }
+/* Snapshot effects must never intercept basket, search, or keyboard interaction. */
+:root.basket-theme-changing::view-transition { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .basket-flight-image, .basket-theme-wipe { display: none; }
+}

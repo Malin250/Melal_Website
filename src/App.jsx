@@ -1,6 +1,5 @@
 import React, { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar.jsx';
 import { Footer } from './components/layout/Footer.jsx';
 import { ScrollToTopButton } from './components/ui/ScrollToTopButton.jsx';
@@ -8,6 +7,11 @@ import { CartProvider } from './context/CartContext.jsx';
 import { CartDrawer } from './components/cart/CartDrawer.jsx';
 import { CartSummaryBar } from './components/cart/CartSummaryBar.jsx';
 import { RouteMetadata } from './components/seo/RouteMetadata.jsx';
+import { FutureCursor } from './components/effects/FutureCursor.jsx';
+import { MotionLayer } from './components/effects/MotionLayer.jsx';
+import { BasketMotion, animateThemeChange } from './components/effects/BasketMotion.jsx';
+import { isLowPower } from './utils/motion.js';
+import './styles/experience.css';
 
 // Lazy-loaded routes for performance & code-splitting
 const HomePage = lazy(() => import('./pages/HomePage.jsx').then((m) => ({ default: m.HomePage })));
@@ -39,45 +43,72 @@ function PageLoadingSkeleton() {
   );
 }
 
-const pageVariants = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -8 }
-};
-
 export default function App() {
-  const [darkMode, setDarkMode] = useState(() => window.localStorage.getItem('bld-theme') === 'dark');
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedTheme = window.localStorage.getItem('bld-theme');
+      return ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
+    } catch (error) {
+      console.warn('Theme preference could not be read.', error);
+      return 'system';
+    }
+  });
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
   const [cartOpen, setCartOpen] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === '/';
+  const isCatalog = location.pathname === '/products';
+  const isEditorial = ['/orders', '/about', '/contact'].includes(location.pathname);
+  const darkMode = theme === 'dark' || (theme === 'system' && systemDark);
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
-    window.localStorage.setItem('bld-theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
-  const handleToggleDarkMode = () => {
-    setDarkMode((prev) => !prev);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('bld-theme', theme);
+    } catch (error) {
+      console.warn('Theme preference could not be saved.', error);
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const colorScheme = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!colorScheme) return undefined;
+    const updateSystemTheme = (event) => setSystemDark(event.matches);
+    setSystemDark(colorScheme.matches);
+    if (colorScheme.addEventListener) {
+      colorScheme.addEventListener('change', updateSystemTheme);
+      return () => colorScheme.removeEventListener('change', updateSystemTheme);
+    }
+    colorScheme.addListener(updateSystemTheme);
+    return () => colorScheme.removeListener(updateSystemTheme);
+  }, []);
+
+  const handleCycleTheme = (origin) => {
+    animateThemeChange(origin, () => setTheme((currentTheme) => {
+      const themes = ['light', 'dark', 'system'];
+      return themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+    }));
   };
 
   return (
     <CartProvider>
-      <div className="storefront-shell min-h-screen transition-colors">
+      <div className={`storefront-shell min-h-screen transition-colors${isHome ? ' future-shell' : ''}`}>
         <RouteMetadata />
-        <Navbar darkMode={darkMode} onToggleDarkMode={handleToggleDarkMode} onOpenCart={() => setCartOpen(true)} />
+        <MotionLayer blocked={cartOpen} />
+        <BasketMotion />
+        <FutureCursor enabled={isHome && !cartOpen && !isLowPower()} />
+        <Navbar theme={theme} onCycleTheme={handleCycleTheme} onOpenCart={() => setCartOpen(true)} />
         <ScrollToTopOnRouteChange />
         <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
         <CartSummaryBar onOpenCart={() => setCartOpen(true)} />
 
-        <main className="pb-16 pt-4 md:pt-8">
-          <AnimatePresence mode="wait">
-            <motion.div
+        <main className={isHome ? 'home-main' : isCatalog ? 'catalog-main' : isEditorial ? 'editorial-main' : 'pb-16 pt-4 md:pt-8'}>
+            <div
               key={location.pathname}
-              variants={pageVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
-              className="section-shell"
+              className={isHome ? 'home-route' : isCatalog ? 'catalog-route' : isEditorial ? 'editorial-route' : 'section-shell'}
             >
               <Suspense fallback={<PageLoadingSkeleton />}>
                 <Routes location={location} key={location.pathname}>
@@ -107,8 +138,7 @@ export default function App() {
                   />
                 </Routes>
               </Suspense>
-            </motion.div>
-          </AnimatePresence>
+            </div>
         </main>
 
         <Footer />

@@ -1,0 +1,36 @@
+/* Content is visible without this enhancement or if animation setup fails. */
+.motion-line { padding-block: .08em; margin-block: -.08em; }
+.motion-word { vertical-align: baseline; }
+.motion-accent { position: relative; isolation: isolate; }
+.motion-accent::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 62% -.03em .03em;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.motion-accent--active::after { animation: motion-accent-sweep 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes motion-accent-sweep {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: .17; transform: scaleX(1); }
+}
+.fh-ticker > [data-velocity-marquee] { animation: none; }
+.fh-hero-motion-background {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 81% 41%, rgb(var(--brand-green-rgb) / .13), transparent 55%);
+}
+.fh-statement-type[data-scroll-type] {
+  -webkit-text-stroke: 1px rgb(255 255 255 / .25);
+  color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-accent--active::after { animation: none; }
+}

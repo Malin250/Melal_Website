@@ -6,15 +6,15 @@ This project is a static React storefront built with Vite. The browser loads a g
 
 ## Features
 
-- **Modern User Interface:** Built with React, Tailwind CSS, and Framer Motion for a smooth, responsive, and aesthetically pleasing experience.
-- **Inventory Management:** Product data is generated from `data/inventory_categorized.xlsx` into the deployable `public/products.json` snapshot.
+- **Modern User Interface:** A colorful homepage, responsive navbar, and editorial footer, with GSAP scroll reveals, an interactive cursor, repeatable pixel-to-clear product-image hovers, and Framer Motion interactions. Motion effects respect reduced-motion preferences and pointer capabilities.
+- **Inventory Management:** Product data is generated from [the inventory workbook](./data/inventory_categorized.xlsx) and [the deduplicated store inventory](./data/store-inventory.json) into the deployable [product snapshot](./public/products.json). Existing products keep their workbook prices; newly photographed products require price and availability confirmation in chat.
 - **Product Filtering & Sorting:** Search and filtering run locally in the browser.
 - **Private Order History:** WhatsApp handoffs are stored only in the current browser profile and can be repeated or deleted by that user.
 - **WhatsApp Integration:** Checkout opens an itemized WhatsApp message; no application backend receives the order.
 
 ## Tech Stack
 
-- **Frontend:** React 18, React Router, Vite, Tailwind CSS, Framer Motion, Lucide React
+- **Frontend:** React 18, React Router, Vite, Tailwind CSS, GSAP, Framer Motion, Lucide React
 - **Data Parsing:** xlsx (SheetJS)
 
 ## Prerequisites
@@ -41,6 +41,8 @@ This project is a static React storefront built with Vite. The browser loads a g
 When checkout is confirmed, the storefront saves an order snapshot to browser `localStorage`, clears the basket, and opens WhatsApp with the itemized message. The website cannot detect whether the customer presses WhatsApp’s final Send button, so the history status means “handed to WhatsApp.” Browser storage is private to the origin and browser profile; it is not automatically shared across different browsers or devices.
 
 ## Production Build & Deployment
+
+Store-photo additions belong in [the supplemental inventory](./data/store-inventory.json), which records known variants, pack details, source-photo references, and mappings to existing SKUs. The build merges both sources and collapses identical name/size records. If indistinguishable workbook rows disagree on price, that product requires price confirmation. Do not edit the generated snapshot directly. Verified online image links and explicit unresolved reasons are recorded in [the image research folder](./data/product-image-research/); unavailable photos fall back to local product illustrations.
 
 The storefront deploys as a static Vite build.
 

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useReducer, useEffect, useState } from 'react';
+import { hasProductPrice } from '../utils/productPrice.js';
 
 const CartContext = createContext(null);
 
@@ -170,6 +171,7 @@ export function CartProvider({ children }) {
 
   const totalItems = items.reduce((sum, i) => sum + i.qty, 0);
   const totalPrice = items.reduce((sum, i) => sum + (Number(i.price) || 0) * i.qty, 0);
+  const hasUnpricedItems = items.some((item) => !hasProductPrice(item.price));
   return (
     <CartContext.Provider
       value={{
@@ -183,6 +185,7 @@ export function CartProvider({ children }) {
         hasLastOrder,
         totalItems,
         totalPrice,
+        hasUnpricedItems,
         orderHistory,
         saveOrder,
         repeatOrder,

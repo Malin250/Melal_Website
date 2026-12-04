@@ -1,74 +1,50 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Check, ImageOff, MapPin, Plus, ShoppingBag } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, MapPin, Plus, ShoppingBag, Sparkles } from 'lucide-react';
+import { gsap, ScrollTrigger, isLowPower, refreshMotion } from '../utils/motion.js';
+import { useTextMotion } from '../utils/useTextMotion.js';
+import { useProductMotion } from '../utils/useProductMotion.js';
 import { useCart } from '../context/CartContext.jsx';
+import { PixelProductImage } from '../components/effects/PixelProductImage.jsx';
 import { loadProductCatalog } from '../utils/productCatalog.js';
 import { playHaptic } from '../utils/audioHaptics.js';
+import { STORE } from '../config/store.js';
+import '../styles/homepage.css';
 
-function formatPrice(value) {
-  return Number.isFinite(Number(value)) && Number(value) > 0
-    ? `RWF ${Number(value).toLocaleString()}`
-    : 'Ask for price';
+const AISLES = [
+  { name: 'Snack happy.', detail: 'A little crunch. A lot of joy.', category: 'Biscuits, Snacks & Confectionery', id: 'BSC-076', color: 'amber', number: '01' },
+  { name: 'Sip something.', detail: 'Find your next refreshment.', category: 'Drinks & Beverages', id: 'DRK-015', color: 'green', number: '02' },
+  { name: 'Spread the good.', detail: 'Small staples. Big possibilities.', category: 'Spreads, Sauces & Pantry', id: 'SPR-016', color: 'card', number: '03' },
+  { name: 'Make a moment.', detail: 'Your tea and coffee ritual.', category: 'Tea, Coffee & Hot Beverages', id: 'TEA-003', color: 'neutral', number: '04' }
+];
+const PICKS = ['BSC-076', 'DRK-064', 'SPR-016', 'BSC-065'];
+const price = value => Number(value) > 0 ? `RWF ${Number(value).toLocaleString()}` : 'Ask for price';
+const productUrl = product => `/products?search=${encodeURIComponent(product.name)}`;
+
+function PixelStar({ className = '' }) {
+  return <span className={`fh-pixel-star ${className}`} aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} />)}</span>;
 }
 
-function ProductImage({ product, className = '' }) {
-  const [src, setSrc] = useState(product?.imageUrl || product?.imageFallbackUrl || '');
-
-  useEffect(() => {
-    setSrc(product?.imageUrl || product?.imageFallbackUrl || '');
-  }, [product?.imageUrl, product?.imageFallbackUrl]);
-
-  const handleError = () => {
-    if (product?.imageFallbackUrl && src !== product.imageFallbackUrl) setSrc(product.imageFallbackUrl);
-    else setSrc('');
-  };
-
-  if (!src) {
-    return <span className={`flex items-center justify-center text-[color:var(--ink-muted)] ${className}`}><ImageOff className="h-6 w-6" /><span className="sr-only">Product image unavailable</span></span>;
-  }
-
-  return <img src={src} alt={product?.imageAlt || product?.name || ''} className={className} loading="lazy" decoding="async" onError={handleError} />;
-}
-
-function PeekCard({ product, index, isAdded, onAdd }) {
-  const reducedMotion = useReducedMotion();
-
+function ProductCard({ product, index, onAdd, added }) {
   return (
-    <motion.article
-      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.36, delay: Math.min(index * 0.06, 0.24) }}
-      className="group grid min-h-[22rem] grid-rows-[1fr_auto] overflow-hidden rounded-[1.6rem] border border-[color:var(--line)] bg-[color:var(--surface)] shadow-[var(--shadow)]"
-    >
-      <Link to={`/products?search=${encodeURIComponent(product.name)}`} className="relative flex min-h-56 items-center justify-center overflow-hidden bg-[color:var(--paper)] dark:bg-[color:var(--surface)]" aria-label={`View ${product.name}`}>
-        <ProductImage product={product} className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-[1.05]" />
-        <span className="absolute left-4 top-4 rounded-full bg-[color:var(--ink)] px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.13em] text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]">{product.category || 'Shop pick'}</span>
+    <article className="fh-product" data-product-card={product.id}>
+      <Link className="fh-product-image" to={productUrl(product)} data-cursor="Discover" aria-label={`View ${product.name}`}>
+        <span className="fh-product-index">THE EVERYDAY EDIT / 0{index + 1}</span>
+        <PixelProductImage product={product} />
+        <span className="fh-image-arrow"><ArrowUpRight size={20} /></span>
       </Link>
-      <div className="p-5">
-        <Link to={`/products?search=${encodeURIComponent(product.name)}`} className="line-clamp-2 min-h-10 text-sm font-black leading-5 text-[color:var(--text)]">{product.name}</Link>
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <p className="text-sm font-black text-[color:var(--text)]">{formatPrice(product.price)}</p>
-          <motion.button
-            type="button"
-            layout
-            whileTap={reducedMotion ? undefined : { scale: 0.84, borderRadius: 12 }}
-            onClick={() => onAdd(product)}
-            className={`morph-control inline-flex h-10 items-center justify-center overflow-hidden rounded-full px-3 text-xs font-black ${isAdded ? 'min-w-24 bg-[color:var(--sky)] text-[color:var(--ink)]' : 'w-10 bg-[color:var(--ink)] text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]'}`}
-            aria-label={isAdded ? `${product.name} added` : `Add ${product.name}`}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {isAdded ? <motion.span key="added" initial={{ opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" />Added</motion.span> : <motion.span key="add" initial={{ opacity: 0, rotate: -45 }} animate={{ opacity: 1, rotate: 0 }}><Plus className="h-4 w-4" /></motion.span>}
-            </AnimatePresence>
-          </motion.button>
-        </div>
+      <div className="fh-product-info">
+        <p>{(product.category || 'Everyday finds').split(',')[0]}</p>
+        <h3><Link to={productUrl(product)}>{product.name}</Link></h3>
+        <div><span data-count={Number(product.price) > 0 ? product.price : undefined} data-count-prefix="RWF ">{price(product.price)}</span><button type="button" onClick={() => onAdd(product)} className={added ? 'is-added' : ''} aria-label={added ? `${product.name} added to basket` : `Add ${product.name} to basket`}>{added ? <Check size={19} /> : <Plus size={19} />}</button></div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 export function HomePage({ onOpenCart }) {
+  const rootRef = useRef(null);
+  const addTimer = useRef(null);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [catalogError, setCatalogError] = useState('');
@@ -77,129 +53,166 @@ export function HomePage({ onOpenCart }) {
 
   useEffect(() => {
     let active = true;
-    loadProductCatalog()
-      .then(({ products: catalogProducts }) => {
-        if (!active) return;
-        setProducts(catalogProducts);
-        setCatalogError('');
-      })
-      .catch(() => {
-        if (active) setCatalogError('The catalog is taking a little longer to load.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => { active = false; };
+    loadProductCatalog().then(({ products: catalog }) => {
+      if (active) setProducts(catalog);
+    }).catch(() => {
+      if (active) setCatalogError('Our shelves are taking a moment to load. Please try the catalog again shortly.');
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; window.clearTimeout(addTimer.current); };
   }, []);
 
-  const categories = useMemo(() => {
-    const grouped = new Map();
-    products.forEach((product) => {
-      const name = product.category || 'Everyday essentials';
-      const current = grouped.get(name) || { name, count: 0, product: null };
-      current.count += 1;
-      if (!current.product || (product.imageStatus === 'matched' && current.product.imageStatus !== 'matched')) current.product = product;
-      grouped.set(name, current);
-    });
-    return Array.from(grouped.values()).sort((a, b) => b.count - a.count).slice(0, 4);
-  }, [products]);
+  const productById = useMemo(() => new Map(products.map(product => [product.id, product])), [products]);
+  const featured = useMemo(() => {
+    const chosen = PICKS.map(id => productById.get(id)).filter(Boolean);
+    return chosen.length ? chosen : products.filter(product => product.imageStatus === 'matched').slice(0, 4);
+  }, [productById, products]);
+  const heroSnack = productById.get('BSC-076') || featured[0];
+  const heroDrink = productById.get('DRK-015') || featured[1];
+  const categoryCount = new Set(products.map(product => product.category)).size;
 
-  const featuredProducts = useMemo(() => {
-    const matched = products.filter((product) => product.imageStatus === 'matched');
-    const remaining = products.filter((product) => product.imageStatus !== 'matched');
-    return [...matched, ...remaining].slice(0, 6);
-  }, [products]);
+  useTextMotion(rootRef, loading);
+  useProductMotion(rootRef, loading);
 
-  const handleAdd = (product) => {
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const media = gsap.matchMedia();
+    media.add({
+      standard: '(prefers-reduced-motion: no-preference)',
+      desktop: '(min-width: 1024px) and (min-height: 760px)'
+    }, ({ conditions }) => {
+        if (!conditions.standard) return undefined;
+        gsap.from(root.querySelectorAll('[data-hero-detail]'), {
+          y: isLowPower() ? 0 : 18, opacity: 0, duration: 0.8,
+          stagger: 0.08, ease: 'power3.out', immediateRender: false,
+          clearProps: 'transform,opacity'
+        });
+        if (isLowPower()) return undefined;
+        const hero = root.querySelector('.fh-hero');
+        const canPin = conditions.desktop && hero.getBoundingClientRect().height + 96 <= window.innerHeight;
+        const scene = gsap.timeline({
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top+=96',
+            end: canPin ? '+=420' : 'bottom top',
+            pin: canPin,
+            pinSpacing: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true
+          }
+        });
+        scene.to(root.querySelector('.fh-hero-copy'), { yPercent: -8, ease: 'none' }, 0)
+          .to(root.querySelector('[data-hero-stage]'), { yPercent: -12, ease: 'none' }, 0)
+          .to(root.querySelector('[data-orbit]'), { rotate: 24, ease: 'none' }, 0)
+          .to(root.querySelector('.fh-hero-motion-background'), { yPercent: 14, ease: 'none' }, 0);
+
+        gsap.to(root.querySelector('[data-scroll-type]'), {
+          xPercent: -14,
+          ease: 'none',
+          scrollTrigger: { trigger: root.querySelector('.fh-statement'), start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+        });
+        const strip = root.querySelector('[data-velocity-marquee]');
+        const marquee = gsap.to(strip, { xPercent: -50, duration: 42, repeat: -1, ease: 'none' });
+        const velocity = ScrollTrigger.create({
+          trigger: root, start: 'top bottom', end: 'bottom top',
+          onUpdate: (self) => {
+            gsap.to(marquee, {
+              timeScale: 1 + Math.min(Math.abs(self.getVelocity()) / 650, 3),
+              duration: 0.6, ease: 'power3.out', overwrite: true
+            });
+          },
+          onScrubComplete: () => gsap.to(marquee, { timeScale: 1, duration: 0.8, overwrite: true })
+        });
+        // A final update after scrolling stops returns the strip to a calm pace.
+        const settle = () => gsap.to(marquee, { timeScale: 1, duration: 0.85, ease: 'power3.out', overwrite: true });
+        ScrollTrigger.addEventListener('scrollEnd', settle);
+        refreshMotion();
+        return () => {
+          ScrollTrigger.removeEventListener('scrollEnd', settle);
+          velocity.kill();
+          gsap.killTweensOf(marquee);
+          marquee.kill();
+        };
+      }, root);
+    return () => media.revert();
+  }, [loading]);
+
+  const handleAdd = product => {
     playHaptic('pop');
-    addItem({ id: product.id, name: product.name, imageUrl: product.imageUrl, imageFallbackUrl: product.imageFallbackUrl, price: product.price });
+    addItem(product);
     setAddedId(product.id);
-    window.setTimeout(() => setAddedId((current) => current === product.id ? null : current), 1300);
+    window.clearTimeout(addTimer.current);
+    addTimer.current = window.setTimeout(() => setAddedId(null), 1500);
+  };
+
+  const scrollToAisles = () => {
+    rootRef.current?.querySelector('#discover-aisles')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
 
   return (
-    <div className="space-y-20 pb-12 sm:space-y-28 sm:pb-20">
-      <section className="relative isolate overflow-hidden rounded-[2rem] bg-[color:var(--ink)] text-[color:var(--paper)] shadow-[var(--shadow)] sm:rounded-[2.8rem]">
-        <div className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full border-[52px] border-[color:var(--sky)] opacity-20" />
-        <div className="relative grid min-h-[560px] lg:grid-cols-[1.2fr_.8fr]">
-          <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
-            <p className="eyebrow text-[color:var(--sky)]">Boutique La Différence · Zindiro</p>
-            <h1 className="mt-5 max-w-3xl text-5xl font-black leading-[.93] tracking-[-.055em] sm:text-6xl lg:text-[5.3rem]">
-              The shop you know. <span className="text-[color:var(--sky)]">Ready when you are.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-sm leading-6 text-[color:var(--paper-muted)] sm:text-base sm:leading-7">
-              Start with one clear catalog. Choose what you need, build a basket, and confirm it with our local team.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/products" className="morph-control inline-flex items-center gap-2 rounded-full bg-[color:var(--sky)] px-6 py-3.5 text-sm font-black text-[color:var(--ink)]">
-                Open the catalog <ArrowRight className="h-4 w-4" />
-              </Link>
-              {totalItems > 0 && <button type="button" onClick={onOpenCart} className="morph-control inline-flex items-center gap-2 rounded-full border border-[color:var(--paper)]/20 bg-[color:var(--paper)]/10 px-5 py-3.5 text-sm font-black"><ShoppingBag className="h-4 w-4" />Basket · {totalItems}</button>}
+    <div ref={rootRef} className="future-home">
+      <section className="fh-hero" aria-labelledby="home-heading">
+        <div className="fh-hero-motion-background" aria-hidden="true" />
+        <div className="fh-hero-grid fh-wrap">
+          <div className="fh-hero-copy">
+            <p className="fh-kicker" data-hero-detail><span className="fh-status-dot" /> YOUR NEIGHBORHOOD. A NEW ENERGY.</p>
+            <h1 id="home-heading">Everyday.<br />But <em>better.</em></h1>
+            <p className="fh-hero-description" data-hero-detail>Your favorite snacks. Your next good find.<br />A whole world of everyday, right here in Zindiro.</p>
+            <div className="fh-hero-actions" data-hero-detail>
+              <Link to="/products" className="fh-button fh-button--primary">Explore the shelves <ArrowUpRight size={20} /></Link>
+              <button type="button" className="fh-text-button" onClick={scrollToAisles}>Find your thing <ArrowDown size={16} /></button>
             </div>
+            <div className="fh-hero-footnote" data-hero-detail><span><MapPin size={14} /> ZINDIRO, KIGALI</span><span>A LOCAL SHOP. A FRESH PERSPECTIVE.</span></div>
           </div>
+          <div className="fh-hero-stage" data-hero-stage>
+            <div className="fh-orbit" data-orbit aria-hidden="true"><span /><i /></div>
+            <span className="fh-stage-caption" aria-hidden="true">GOOD THINGS IN YOUR ORBIT</span>
+            <PixelStar className="fh-hero-star" />
+            {heroSnack ? <Link to={productUrl(heroSnack)} className="fh-orbit-product fh-orbit-product--snack" data-cursor="Take a look"><span className="fh-orbit-label">A LITTLE CRUNCH</span><PixelProductImage product={heroSnack} eager /><span className="fh-orbit-bottom"><span>{heroSnack.name}</span><ArrowUpRight size={18} /></span></Link> : <div className="fh-orbit-product fh-orbit-product--snack fh-skeleton" />}
+            {heroDrink ? <Link to={productUrl(heroDrink)} className="fh-orbit-product fh-orbit-product--drink" data-cursor="Take a sip"><span className="fh-orbit-label">A LITTLE REFRESH</span><PixelProductImage product={heroDrink} eager /><span className="fh-orbit-bottom"><span>{heroDrink.name}</span><ArrowUpRight size={17} /></span></Link> : <div className="fh-orbit-product fh-orbit-product--drink fh-skeleton" />}
+            <span className="fh-round-sticker"><Sparkles size={22} /><span>LOCAL ROOTS.<br />FRESH FINDS.</span></span>
+            <span className="fh-stage-coordinate" aria-hidden="true">01°55′ S &nbsp; 30°08′ E</span>
+          </div>
+        </div>
+        <div className="fh-hero-bottom fh-wrap"><span>GOOD TASTE. GREAT COMPANY. LA DIFFÉRENCE.</span><button type="button" onClick={scrollToAisles}>SCROLL TO DISCOVER <ArrowDownRight size={18} /></button></div>
+      </section>
 
-          <div className="relative flex min-h-80 items-end overflow-hidden border-t border-[color:var(--paper)]/10 p-5 lg:border-l lg:border-t-0 lg:p-8">
-            {featuredProducts[0] ? (
-              <Link to={`/products?search=${encodeURIComponent(featuredProducts[0].name)}`} className="group relative h-full min-h-72 w-full overflow-hidden rounded-[1.8rem] bg-[color:var(--paper)] text-[color:var(--ink)]">
-                <ProductImage product={featuredProducts[0]} className="h-full w-full object-contain p-8 transition duration-700 group-hover:scale-105" />
-                <span className="absolute inset-x-4 bottom-4 rounded-2xl bg-[color:var(--ink)]/90 p-4 text-[color:var(--paper)] backdrop-blur">
-                  <span className="block text-[9px] font-black uppercase tracking-[.15em] text-[color:var(--sky)]">A shelf favorite</span>
-                  <span className="mt-1 block truncate text-sm font-black">{featuredProducts[0].name}</span>
-                </span>
-              </Link>
-            ) : <div className="h-full min-h-72 w-full animate-pulse rounded-[1.8rem] bg-[color:var(--paper)]/10" />}
-          </div>
+      <div className="fh-ticker" aria-label="Snacks, sips, pantry staples and everyday finds"><div data-velocity-marquee aria-hidden="true">{[0, 1].map(copy => <span key={copy}>SNACKS WITH PERSONALITY <PixelStar /> SIPS WITH A TWIST <PixelStar /> EVERYDAY, ELEVATED <PixelStar /> YOUR LOCAL FAVORITES <PixelStar /></span>)}</div></div>
+
+      <section className="fh-aisles fh-wrap" id="discover-aisles" aria-labelledby="aisle-heading">
+        <div className="fh-section-top" data-reveal><p className="fh-kicker">01 / FOLLOW YOUR CRAVING</p><span className="fh-small-label">A LITTLE OF WHAT YOU LOVE.</span></div>
+        <div className="fh-section-heading" data-reveal><h2 id="aisle-heading">Whatever your mood.<br /><span>We have an aisle for it.</span></h2><Link to="/products" className="fh-round-link" aria-label="Explore all aisles"><ArrowUpRight size={26} /></Link></div>
+        {catalogError && <p role="status" className="fh-error">{catalogError} <Link to="/products">Open the catalog <ArrowRight size={16} /></Link></p>}
+        <div className="fh-aisle-grid">
+          {AISLES.map(aisle => {
+            const product = productById.get(aisle.id);
+            return <Link key={aisle.id} to={`/products?category=${encodeURIComponent(aisle.category)}`} className={`fh-aisle fh-aisle--${aisle.color}`} data-reveal data-cursor="Explore"><div className="fh-aisle-top"><span>/{aisle.number}</span><ArrowUpRight size={23} /></div><h3>{aisle.name}</h3><p>{aisle.detail}</p><div className="fh-aisle-image">{product ? <PixelProductImage product={product} /> : <PixelStar />}</div><span className="fh-aisle-bottom">EXPLORE THE AISLE <ArrowRight size={16} /></span></Link>;
+          })}
         </div>
       </section>
 
-      <section aria-labelledby="start-heading" className="grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
-        <div>
-          <p className="eyebrow text-[color:var(--brand)]">A shorter first step</p>
-          <h2 id="start-heading" className="section-heading mt-3">Pick an aisle—or see everything.</h2>
-          <p className="section-subtext">Only the busiest shelves appear here. The full range stays inside the catalog.</p>
-          <Link to="/products" className="btn-primary mt-7">Open all aisles <ArrowRight className="h-4 w-4" /></Link>
+      <section className="fh-edit fh-wrap" aria-labelledby="edit-heading">
+        <div className="fh-section-top" data-reveal><p className="fh-kicker">02 / THE EVERYDAY EDIT</p><span className="fh-small-label">REAL PRODUCTS. LITTLE PLEASURES.</span></div>
+        <div className="fh-section-heading" data-reveal><h2 id="edit-heading">Good things.<br /><span>Great basket energy.</span></h2><Link to="/products" className="fh-inline-link">Browse the full catalog <ArrowUpRight size={19} /></Link></div>
+        <div className="fh-products-grid">
+          {loading ? Array.from({ length: 4 }, (_, index) => <div key={index} className="fh-product-skeleton fh-skeleton" aria-label="Loading product" />) : featured.map((product, index) => <ProductCard key={product.id} product={product} index={index} onAdd={handleAdd} added={addedId === product.id} />)}
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          {(loading ? Array.from({ length: 4 }) : categories).map((category, index) => category ? (
-            <Link key={category.name} to={`/products?category=${encodeURIComponent(category.name)}`} className="group relative min-h-40 overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--surface)] p-4 shadow-[var(--shadow)]">
-              <p className="relative z-10 max-w-[65%] text-sm font-black leading-tight text-[color:var(--text)] sm:text-base">{category.name}</p>
-              <p className="relative z-10 mt-2 text-[10px] font-bold text-[color:var(--text-soft)]">{category.count} products</p>
-              <ProductImage product={category.product} className="absolute -bottom-3 -right-3 h-28 w-28 rotate-6 object-contain transition duration-500 group-hover:rotate-0 group-hover:scale-105 sm:h-32 sm:w-32" />
-            </Link>
-          ) : <div key={index} className="min-h-40 animate-pulse rounded-[1.5rem] bg-[color:var(--surface)]" />)}
-        </div>
+        {!loading && !catalogError && !featured.length && <p role="status" className="fh-error">The shelves are being updated. Visit the catalog to check again.</p>}
+        <div className="fh-edit-bottom" data-reveal><p><span className="fh-mini-pixels" aria-hidden="true">▦</span> Little additions. A better everyday.</p>{totalItems > 0 ? <button type="button" onClick={onOpenCart} className="fh-inline-link"><ShoppingBag size={16} /> Your basket · {totalItems} <ArrowRight size={18} /></button> : <Link to="/products" className="fh-inline-link">Find your next favorite <ArrowRight size={18} /></Link>}</div>
+        <span role="status" className="sr-only">{addedId ? 'Product added to your basket.' : ''}</span>
       </section>
 
-      <section aria-labelledby="peek-heading" className="relative left-1/2 w-screen -translate-x-1/2">
-        <div className="section-shell mb-7 flex items-end justify-between gap-5">
-          <div>
-            <p className="eyebrow text-[color:var(--brand)]">A peek inside</p>
-            <h2 id="peek-heading" className="section-heading mt-3">Useful things, not promotions.</h2>
-          </div>
-          <Link to="/products" className="morph-control hidden items-center gap-2 text-xs font-black text-[color:var(--text)] sm:inline-flex">Full catalog <ArrowRight className="h-4 w-4" /></Link>
-        </div>
-        {catalogError ? (
-          <div className="section-shell"><p role="status" className="rounded-2xl border border-[color:var(--line)] p-4 text-sm text-[color:var(--text-soft)]">{catalogError}</p></div>
-        ) : (
-          <div className="card-peek-track" aria-label="Featured product cards. Scroll horizontally for more.">
-            {(loading ? Array.from({ length: 4 }) : featuredProducts).map((product, index) => product ? <PeekCard key={product.id} product={product} index={index} isAdded={addedId === product.id} onAdd={handleAdd} /> : <div key={index} className="min-h-[22rem] animate-pulse rounded-[1.6rem] bg-[color:var(--surface)]" />)}
-          </div>
-        )}
+      <section className="fh-statement" aria-labelledby="statement-heading">
+        <div className="fh-statement-type" data-scroll-type aria-hidden="true">A LITTLE DIFFERENT. A LOT TO LOVE. <span>✳</span> A LITTLE DIFFERENT.</div>
+        <div className="fh-statement-inner fh-wrap"><p className="fh-kicker" data-reveal>MORE THAN A FULL BASKET.</p><h2 id="statement-heading" data-reveal>Same neighborhood.<br /><em>Whole new feeling.</em></h2><p data-reveal>There’s something good about a shop that’s part of your day. We’re bringing that feeling online, with a little more color and a lot more possibility.</p><Link to="/about" className="fh-button fh-button--primary" data-reveal>Meet La Différence <ArrowUpRight size={19} /></Link><PixelStar className="fh-statement-star" /></div>
       </section>
 
-      <section className="grid overflow-hidden rounded-[2rem] border border-[color:var(--line)] bg-[color:var(--surface)] shadow-[var(--shadow)] md:grid-cols-[auto_1fr_auto] md:items-center">
-        <div className="flex min-h-40 items-center justify-center bg-[color:var(--sky)] p-8 text-[color:var(--ink)]">
-          <MapPin className="pin-drop-bounce h-12 w-12" aria-hidden="true" />
-        </div>
-        <div className="p-7 sm:p-9">
-          <p className="eyebrow text-[color:var(--brand)]">Zindiro, Kigali</p>
-          <h2 className="mt-3 text-2xl font-black tracking-[-.03em] text-[color:var(--text)] sm:text-3xl">A real shop is behind every basket.</h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-[color:var(--text-soft)]">Visit us, or let the catalog do the walking first.</p>
-        </div>
-        <div className="p-7 pt-0 md:p-9 md:pl-0">
-          <Link to="/contact" className="btn-secondary whitespace-nowrap">Plan a visit <ArrowRight className="h-4 w-4" /></Link>
-        </div>
+      <section className="fh-how fh-wrap" aria-labelledby="how-heading">
+        <div className="fh-how-intro" data-reveal><p className="fh-kicker">03 / FROM SCROLL TO SHELF</p><h2 id="how-heading">Your next good<br />find starts here.</h2><p>Keep the discovery digital.<br />Keep the connection human.</p><Link to="/products" className="fh-button fh-button--green">Let’s fill that basket <ArrowUpRight size={18} /></Link></div>
+        <div className="fh-steps">{[{ n: '01', title: 'Find your kind of good.', text: 'Explore the catalog, pick an aisle, or search for something you already love.', icon: <Sparkles size={24} /> }, { n: '02', title: 'Make it your basket.', text: 'Add your finds and adjust the quantities. Your basket stays with you in this browser.', icon: <ShoppingBag size={24} /> }, { n: '03', title: 'Say hello on WhatsApp.', text: 'Send your basket to our local team to confirm availability and arrange your order.', icon: <ArrowUpRight size={24} /> }].map(step => <article key={step.n} className="fh-step" data-reveal><span className="fh-step-number">{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><span className="fh-step-icon">{step.icon}</span></article>)}</div>
       </section>
+
+      <section className="fh-local fh-wrap" aria-labelledby="local-heading" data-reveal><div className="fh-local-art" aria-hidden="true"><div className="fh-local-grid" /><MapPin size={76} strokeWidth={1.5} /><span>ZINDIRO<br />KIGALI, RW</span><i /><i /><i /></div><div className="fh-local-copy"><p className="fh-kicker">ROOTED RIGHT HERE.</p><h2 id="local-heading">Online feels new.<br />The welcome is familiar.</h2><p>Find us in {STORE.locationLabel}, {STORE.landmark.replace(/^Near /, 'near ')}. Come for the essentials. Stay for a friendly hello.</p><a href={STORE.directionsUrl} target="_blank" rel="noreferrer" className="fh-inline-link">Find your way here <ArrowUpRight size={19} /></a></div><span className="fh-local-counter">{products.length > 0 ? <><b data-count={products.length}>{products.length}</b> FINDS. <span data-count={categoryCount}>{categoryCount}</span> AISLES.<br />ONE NEIGHBORHOOD SHOP.</> : <>ONE NEIGHBORHOOD.<br />PLENTY TO DISCOVER.</>}</span></section>
     </div>
   );
 }

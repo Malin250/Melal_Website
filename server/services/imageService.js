@@ -7,6 +7,11 @@ const imageMapPath = path.resolve(
   '../../data/productImageMap.json'
 );
 const productImageMap = JSON.parse(fs.readFileSync(imageMapPath, 'utf8'));
+const storeImageResearch = ['store-care.json', 'store-grocery-home.json'].flatMap((filename) => {
+  const researchPath = path.join(path.dirname(imageMapPath), 'product-image-research', filename);
+  if (!fs.existsSync(researchPath)) return [];
+  return Object.entries(JSON.parse(fs.readFileSync(researchPath, 'utf8')));
+});
 const productImageDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../../public/product-images'
@@ -150,6 +155,11 @@ function createProductIllustration(product, profile) {
 }
 
 function getImageMapEntry(product, nameCounts) {
+  const researched = storeImageResearch.find(([key, entry]) => (
+    ['matched', 'representative'].includes(entry.match) && /^https:\/\//.test(entry.imageUrl || '')
+    && (String(entry.sku || key).toLowerCase() === String(product.sku).toLowerCase())
+  ));
+  if (researched) return { ...researched[1], allowRemote: true };
   const sku = String(product?.sku || '').toLowerCase();
   const skuMatch = productImageMap[sku];
   if (skuMatch?.match === 'matched' && skuMatch.imageUrl) return skuMatch;
@@ -207,18 +217,21 @@ export function getProductImageMatch(product, nameCounts) {
   const profile = getProductImageProfile(product);
   const illustrationUrl = getIllustrationPath(product);
   const localPhotoUrl = getLocalPhotoPath(product);
-  const hasPhoto = Boolean(localPhotoUrl);
+  const remotePhotoUrl = match?.allowRemote && /^https:\/\//.test(match.imageUrl || '')
+    ? match.imageUrl : null;
+  const photoUrl = localPhotoUrl || remotePhotoUrl;
+  const hasPhoto = Boolean(photoUrl);
 
   return {
     ...profile,
-    imageUrl: localPhotoUrl || illustrationUrl,
+    imageUrl: photoUrl || illustrationUrl,
     imageFallbackUrl: illustrationUrl,
-    imageAlt: localPhotoUrl && match?.alt
-      ? match.alt
+    imageAlt: hasPhoto && match?.alt
+      ? `${match.match === 'representative' ? 'Example pack: ' : ''}${match.alt}`
       : `${product?.name || 'Product'} illustration; package photo not verified`,
-    imageStatus: hasPhoto ? 'matched' : 'illustration',
-    imageSource: localPhotoUrl
-      ? match?.source || 'Locally cached verified product photo'
+    imageStatus: hasPhoto ? (match?.match === 'representative' ? 'representative' : 'matched') : 'illustration',
+    imageSource: hasPhoto
+      ? match?.sourcePage || match?.source || 'Locally cached verified product photo'
       : 'Locally generated product identification illustration'
   };
 }

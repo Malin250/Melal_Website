@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronDown, History, ImageOff, RotateCcw, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, History, RotateCcw, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
+import { PageProductSpotlight } from '../components/effects/PageProductSpotlight.jsx';
+import { PixelProductImage } from '../components/effects/PixelProductImage.jsx';
 import { playHaptic } from '../utils/audioHaptics.js';
+import { useEditorialScroll } from '../utils/useEditorialScroll.js';
 
 const dateFormatter = new Intl.DateTimeFormat('en-RW', {
   dateStyle: 'medium',
@@ -20,28 +23,16 @@ function getOrderItemCount(order) {
 }
 
 function OrderItemImage({ item }) {
-  const [src, setSrc] = useState(item.imageUrl || item.imageFallbackUrl || '');
-
-  if (!src) return <span className="flex h-full w-full items-center justify-center text-[color:var(--text-soft)]"><ImageOff className="h-4 w-4" /></span>;
-
-  return (
-    <img
-      src={src}
-      alt=""
-      className="h-full w-full object-contain p-1"
-      onError={() => {
-        if (item.imageFallbackUrl && src !== item.imageFallbackUrl) setSrc(item.imageFallbackUrl);
-        else setSrc('');
-      }}
-    />
-  );
+  return <PixelProductImage product={item} className="p-1" />;
 }
 
 export function OrderHistoryPage({ onOpenCart }) {
+  const rootRef = useRef(null);
   const { orderHistory, repeatOrder, deleteOrder, clearOrderHistory } = useCart();
   const [removingId, setRemovingId] = useState(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const reducedMotion = useReducedMotion();
+  useEditorialScroll(rootRef);
 
   const handleRepeat = (orderId) => {
     playHaptic('pop');
@@ -59,98 +50,108 @@ export function OrderHistoryPage({ onOpenCart }) {
   };
 
   return (
-    <div className="space-y-8 pb-16">
-      <header className="grid gap-6 rounded-[2rem] bg-[color:var(--ink)] px-7 py-10 text-[color:var(--paper)] shadow-[var(--shadow)] sm:px-11 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <p className="eyebrow text-[color:var(--sky)]">Private on this browser</p>
-          <h1 className="mt-4 text-4xl font-black leading-[.98] tracking-[-.05em] sm:text-6xl">Your order history.</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-[color:var(--paper-muted)]">Orders stay in this browser profile. Other websites cannot read them, but people sharing this same profile can—use separate browser or device profiles for separate histories.</p>
-        </div>
-        <div className="flex items-center gap-2 rounded-2xl border border-[color:var(--paper)]/15 px-4 py-3 text-xs font-bold">
-          <ShieldCheck className="h-4 w-4 text-[color:var(--sky)]" />
-          {orderHistory.length} saved {orderHistory.length === 1 ? 'order' : 'orders'}
-        </div>
-      </header>
-
-      {orderHistory.length === 0 ? (
-        <section className="rounded-[1.75rem] border border-[color:var(--line)] bg-[color:var(--surface)] px-6 py-16 text-center shadow-[var(--shadow)]">
-          <History className="mx-auto h-9 w-9 text-[color:var(--text-soft)]" />
-          <h2 className="mt-5 text-2xl font-black text-[color:var(--text)]">No saved orders yet</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[color:var(--text-soft)]">After you hand a basket to WhatsApp, it will appear here automatically.</p>
-          <Link to="/products" className="btn-primary mt-6">Open the catalog <ArrowRight className="h-4 w-4" /></Link>
-        </section>
-      ) : (
-        <>
-          <div className="flex items-center justify-between gap-4">
-            <p className="text-sm text-[color:var(--text-soft)]">Newest orders appear first.</p>
-            <button type="button" onClick={() => setConfirmClear((value) => !value)} className="morph-control text-xs font-black text-[color:var(--text)]">{confirmClear ? 'Keep history' : 'Clear history'}</button>
+    <div ref={rootRef} className="page-editorial story-page orders-page">
+      <section className="page-hero page-hero--orders" aria-labelledby="orders-heading">
+        <div className="page-wrap page-hero-grid">
+          <div className="page-hero-copy" data-scroll-reveal>
+            <p className="page-kicker"><span /> YOUR EVERYDAY, KEPT CLOSE</p>
+            <h1 id="orders-heading">Your orders.<br /><em>All in one place.</em></h1>
+            <p className="page-hero-description">Your order history lives on this browser, so it’s easy to look back, pick up where you left off, or fill that basket again.</p>
+            <div className="orders-privacy">
+              <ShieldCheck size={17} />
+              <span><strong>Private to this browser.</strong> Other websites can’t read these orders. Shared browser profiles can.</span>
+            </div>
+            <div className="page-hero-foot"><span><History size={14} /> YOUR ORDER JOURNEY</span><span>{orderHistory.length} SAVED {orderHistory.length === 1 ? 'ORDER' : 'ORDERS'}</span></div>
           </div>
+          <PageProductSpotlight eyebrow="GOOD THINGS, READY WHEN YOU ARE" productId="SPR-016" />
+        </div>
+        <div className="page-wrap page-hero-bottom"><span>THE LITTLE THINGS YOU LOVE, RIGHT HERE.</span><Link to="/products">FIND SOMETHING GOOD <ArrowRight size={14} /></Link></div>
+      </section>
 
-          <AnimatePresence initial={false}>
-            {confirmClear && (
-              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                <div className="flex flex-col gap-3 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs leading-5 text-[color:var(--text-soft)]">Remove every locally saved order from this browser? This cannot be undone.</p>
-                  <button type="button" onClick={() => { clearOrderHistory(); setConfirmClear(false); }} className="morph-control rounded-full bg-[color:var(--ink)] px-4 py-2.5 text-xs font-black text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]">Delete all</button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+      <div className="page-wrap page-content">
+        {orderHistory.length === 0 ? (
+          <section className="orders-empty" data-scroll-reveal>
+            <div className="orders-empty-mark"><ShoppingBag size={26} /><span>✳</span></div>
+            <p className="page-section-kicker">A FRESH PAGE</p>
+            <h2>No saved orders just yet.</h2>
+            <p>After you send a basket to our team on WhatsApp, it will be saved here automatically.</p>
+            <Link to="/products" className="page-button">Start with the shelves <ArrowRight size={17} /></Link>
+          </section>
+        ) : (
+          <>
+            <div className="orders-toolbar" data-scroll-reveal>
+              <div><p className="page-section-kicker">01 / YOUR SAVED ORDERS</p><h2>One more look.</h2></div>
+              <button type="button" onClick={() => setConfirmClear((value) => !value)} className="orders-clear-button">{confirmClear ? 'Keep my history' : 'Clear history'}</button>
+            </div>
 
-          <div className="space-y-4">
             <AnimatePresence initial={false}>
-              {orderHistory.map((order) => (
-                <motion.article
-                  layout
-                  key={order.id}
-                  animate={removingId === order.id ? { x: 180, scale: .86, opacity: 0 } : { x: 0, scale: 1, opacity: 1 }}
-                  exit={{ x: 180, scale: .86, opacity: 0 }}
-                  transition={{ duration: reducedMotion ? 0 : .28 }}
-                  className="overflow-hidden rounded-[1.6rem] border border-[color:var(--line)] bg-[color:var(--surface)] shadow-[var(--shadow)]"
-                >
-                  <div className="grid gap-5 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[color:var(--sky)] px-2.5 py-1 text-[9px] font-black uppercase tracking-[.12em] text-[color:var(--ink)]">Opened in WhatsApp</span>
-                        <span className="text-[10px] font-bold text-[color:var(--text-soft)]">{dateFormatter.format(new Date(order.createdAt))}</span>
-                      </div>
-                      <h2 className="mt-3 truncate text-lg font-black text-[color:var(--text)]">{order.neighborhood || 'Store order'}</h2>
-                      <p className="mt-1 text-xs text-[color:var(--text-soft)]">{getOrderItemCount(order)} {getOrderItemCount(order) === 1 ? 'item' : 'items'} · {formatPrice(order.totalPrice)}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => handleRepeat(order.id)} className="morph-control inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[color:var(--ink)] px-4 py-2.5 text-xs font-black text-[color:var(--paper)] dark:bg-[color:var(--sky)] dark:text-[color:var(--ink)]"><RotateCcw className="h-3.5 w-3.5" />Add again</button>
-                      <button type="button" onClick={() => handleDelete(order.id)} className="morph-control icon-control" aria-label={`Delete order from ${dateFormatter.format(new Date(order.createdAt))}`}><Trash2 className="h-4 w-4" /></button>
-                    </div>
+              {confirmClear && (
+                <motion.div initial={reducedMotion ? false : { opacity: 0, clipPath: 'inset(0 0 100% 0)' }} animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }} exit={{ opacity: 0 }} className="overflow-hidden">
+                  <div className="orders-confirm-clear">
+                    <p>Remove every locally saved order from this browser? This cannot be undone.</p>
+                    <button type="button" onClick={() => { clearOrderHistory(); setConfirmClear(false); }} className="page-button page-button--danger">Delete all</button>
                   </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-                  <details className="group border-t border-[color:var(--line)]">
-                    <summary className="cursor-pointer list-none px-5 py-4 text-xs font-black text-[color:var(--text)] sm:px-6">View order details <ChevronDown className="float-right h-4 w-4 transition group-open:rotate-180" /></summary>
-                    <div className="border-t border-[color:var(--line)] px-5 py-4 sm:px-6">
-                      <ul className="space-y-2">
-                        {(order.items || []).map((item) => (
-                          <li key={`${order.id}-${item.id}`} className="flex items-center gap-3 rounded-xl bg-[color:var(--paper)] p-2 text-[color:var(--ink)] dark:bg-[color:var(--surface)] dark:text-[color:var(--paper)]">
-                            <span className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-[color:var(--paper)]"><OrderItemImage item={item} /></span>
-                            <span className="min-w-0 flex-1"><span className="block truncate text-xs font-bold">{item.name}</span><span className="mt-1 block text-[10px] opacity-65">Quantity {item.qty}</span></span>
-                            <span className="text-xs font-black">{Number(item.price) > 0 ? `RWF ${(Number(item.price) * item.qty).toLocaleString()}` : '—'}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-4 grid gap-2 text-[11px] text-[color:var(--text-soft)] sm:grid-cols-2">
-                        <p><strong className="text-[color:var(--text)]">Delivery:</strong> {order.deliveryWindow || 'Confirmed in chat'}</p>
-                        <p><strong className="text-[color:var(--text)]">Reference:</strong> {order.id}</p>
+            <div className="orders-history-list" data-scroll-reveal>
+              <p className="orders-list-note">Newest orders appear first.</p>
+              <AnimatePresence initial={false}>
+                {orderHistory.map((order) => (
+                  <motion.article
+                    key={order.id}
+                    animate={removingId === order.id ? { x: 180, scale: .86, opacity: 0 } : { x: 0, scale: 1, opacity: 1 }}
+                    exit={{ x: 180, scale: .86, opacity: 0 }}
+                    transition={{ duration: reducedMotion ? 0 : .28 }}
+                    className="order-card"
+                  >
+                    <div className="order-card-head">
+                      <div className="order-card-summary">
+                        <div className="order-card-meta">
+                          <span className="order-status"><span /> OPENED IN WHATSAPP</span>
+                          <span>{dateFormatter.format(new Date(order.createdAt))}</span>
+                        </div>
+                        <h3>{order.neighborhood || 'Store order'}</h3>
+                        <p>{getOrderItemCount(order)} {getOrderItemCount(order) === 1 ? 'item' : 'items'} · {formatPrice(order.totalPrice)}{order.hasUnpricedItems ? ' + prices to confirm' : ''}</p>
+                      </div>
+                      <div className="order-card-actions">
+                        <button type="button" onClick={() => handleRepeat(order.id)} className="page-button"><RotateCcw size={15} /> Add again</button>
+                        <button type="button" onClick={() => handleDelete(order.id)} className="order-delete" aria-label={`Delete order from ${dateFormatter.format(new Date(order.createdAt))}`}><Trash2 size={16} /></button>
                       </div>
                     </div>
-                  </details>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </div>
-        </>
-      )}
 
-      <div className="flex items-center justify-between gap-4 rounded-[1.5rem] bg-[color:var(--sky)] p-5 text-[color:var(--ink)]">
-        <span className="flex items-center gap-3 text-xs font-black sm:text-sm"><ShoppingBag className="h-5 w-5" />Need something else?</span>
-        <Link to="/products" className="morph-control rounded-full bg-[color:var(--ink)] px-4 py-2.5 text-xs font-black text-[color:var(--paper)]">Catalog</Link>
+                    <details className="order-details">
+                      <summary>View order details <ChevronDown size={16} /></summary>
+                      <div className="order-details-body">
+                        <ul>
+                          {(order.items || []).map((item) => (
+                            <li key={`${order.id}-${item.id}`}>
+                              <span className="order-item-image"><OrderItemImage item={item} /></span>
+                              <span className="order-item-copy"><strong>{item.name}</strong><small>Quantity {item.qty}</small></span>
+                              <span className="order-item-price">{Number(item.price) > 0 ? `RWF ${(Number(item.price) * item.qty).toLocaleString()}` : '—'}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="order-details-meta">
+                          <p><strong>Delivery:</strong> {order.deliveryWindow || 'Confirmed in chat'}</p>
+                          <p><strong>Reference:</strong> {order.id}</p>
+                        </div>
+                      </div>
+                    </details>
+                  </motion.article>
+                ))}
+              </AnimatePresence>
+            </div>
+          </>
+        )}
+
+        <div className="page-end-cta orders-end-cta" data-scroll-reveal>
+          <p>GOOD THINGS, CLOSE BY.</p>
+          <h2>Need to add something to the basket?</h2>
+          <button type="button" onClick={onOpenCart} className="page-end-button"><ShoppingBag size={16} /> Open your basket</button>
+          <Link to="/products" className="page-end-secondary">Keep exploring <ArrowRight size={16} /></Link>
+        </div>
       </div>
     </div>
   );
