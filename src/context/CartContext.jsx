@@ -38,14 +38,15 @@ function browserStorage() {
 function cartReducer(state, action) {
   switch (action.type) {
     case 'ADD_ITEM': {
-      const { id, name, imageUrl, imageFallbackUrl, price } = action.payload;
+      const { id, name, imageUrl, imageFallbackUrl, price, quantity = 1 } = action.payload;
+      const amount = Math.min(100, Math.max(1, Math.floor(Number(quantity) || 1)));
       const existing = state.find((item) => item.id === id);
       if (existing) {
         return state.map((item) =>
-          item.id === id ? { ...item, qty: Math.min(100, item.qty + 1) } : item
+          item.id === id ? { ...item, qty: Math.min(100, item.qty + amount) } : item
         );
       }
-      return [...state, { id, name, imageUrl, imageFallbackUrl, price, qty: 1 }];
+      return [...state, { id, name, imageUrl, imageFallbackUrl, price, qty: amount }];
     }
     case 'REMOVE_ITEM':
       return state.filter((item) => item.id !== action.payload);
@@ -105,8 +106,8 @@ export function CartProvider({ children }) {
     };
   }, [history]);
 
-  const addItem = (product) =>
-    dispatch({ type: 'ADD_ITEM', payload: product });
+  const addItem = (product, quantity = 1) =>
+    dispatch({ type: 'ADD_ITEM', payload: { ...product, quantity } });
 
   const removeItem = (id) =>
     dispatch({ type: 'REMOVE_ITEM', payload: id });
@@ -134,7 +135,7 @@ export function CartProvider({ children }) {
   const repeatLastOrder = () => repeatOrder(history.getSnapshot().orders[0]?.id);
 
   const totalItems = items.reduce((sum, i) => sum + i.qty, 0);
-  const totalPrice = items.reduce((sum, i) => sum + (Number(i.price) || 0) * i.qty, 0);
+  const totalPrice = items.reduce((sum, i) => sum + (hasProductPrice(i.price) ? Number(i.price) * i.qty : 0), 0);
   const hasUnpricedItems = items.some((item) => !hasProductPrice(item.price));
   return (
     <CartContext.Provider

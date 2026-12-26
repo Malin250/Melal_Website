@@ -2,9 +2,9 @@ const TIME_ZONE = 'Africa/Kigali';
 
 const MOMENT_PROFILES = {
   morning: {
-    title: 'Breakfast run',
+    title: 'Breakfast products',
     windowLabel: '8–11 AM',
-    description: 'Coffee, milk, and quick bites for the start of the day.',
+    description: 'Coffee, milk, and quick bites listed in the catalog.',
     rules: [
       { pattern: /\b(bread|bakery|loaf|croissant|pastry)\b/i, weight: 14 },
       { pattern: /\b(milk|yogurt|yoghurt)\b/i, categoryPattern: /\bdrinks\b/i, weight: 18 },
@@ -14,9 +14,9 @@ const MOMENT_PROFILES = {
     ]
   },
   stockup: {
-    title: 'Monthly stock-up',
+    title: 'Monthly essentials',
     windowLabel: 'Start or end of month',
-    description: 'Restock staples and larger packs for the weeks ahead.',
+    description: 'Pantry staples and household products listed in the catalog.',
     rules: [
       { pattern: /\b(rice|cooking oil|vegetable oil|beans|lentils|flour|sugar|salt|pasta)\b/i, categoryPattern: /\b(cereals|staples|pantry)\b/i, weight: 16 },
       { pattern: /\b(soap|detergent|toilet paper|cleaning)\b/i, categoryPattern: /\b(personal|hygiene|baby)\b/i, weight: 14 },
@@ -25,9 +25,9 @@ const MOMENT_PROFILES = {
     ]
   },
   topup: {
-    title: 'Midday top-up',
+    title: 'Household top-ups',
     windowLabel: '11 AM–5 PM',
-    description: 'Quick refills for the essentials that ran out sooner than expected.',
+    description: 'Pantry staples, drinks, and cleaning products listed in the catalog.',
     rules: [
       { pattern: /\b(rice|cooking oil|vegetable oil|beans|lentils|flour|sugar|salt|pasta)\b/i, categoryPattern: /\b(cereals|staples|pantry)\b/i, weight: 16 },
       { pattern: /\b(soap|detergent|toilet paper|cleaning)\b/i, categoryPattern: /\b(personal|hygiene|baby)\b/i, weight: 13 },
@@ -37,18 +37,18 @@ const MOMENT_PROFILES = {
     ]
   },
   evening: {
-    title: 'Evening picks',
+    title: 'Drinks and snacks',
     windowLabel: '5–10 PM',
-    description: 'Drinks and snacks for tonight, plus a few ideas for tomorrow.',
+    description: 'Browse drinks and snacks listed in the catalog.',
     rules: [
       { pattern: /\b(drink|drinks|juice|water|soda|cola)\b/i, weight: 10 },
       { pattern: /\b(snack|snacks|biscuit|biscuits|cookie|cookies|crisps|chips)\b/i, weight: 9 }
     ]
   },
   everyday: {
-    title: 'Everyday picks',
+    title: 'Products in the catalog',
     windowLabel: 'Kigali local time',
-    description: 'A few ideas from the products currently listed in the shop.',
+    description: 'Browse products listed by the shop.',
     rules: []
   }
 };
@@ -143,7 +143,7 @@ export function getMomentInventoryNote(products, momentKey) {
   const catalog = products.map((product) => `${product.name || ''} ${product.category || ''}`).join(' ').toLowerCase();
 
   if (momentKey === 'morning' && !/\b(bread|bakery|loaf)\b/i.test(catalog)) {
-    return 'Bread is not in the current online catalog, so these picks focus on available breakfast-friendly products.';
+    return 'Bread is not listed in this catalog. Suggestions below are from listed products.';
   }
 
   if (momentKey === 'stockup' || momentKey === 'topup') {
@@ -158,10 +158,7 @@ export function getMomentInventoryNote(products, momentKey) {
       const missing = missingStaples.length === 2
         ? 'Rice and cooking oil are'
         : `${missingStaples[0]} is`;
-      const alternative = momentKey === 'stockup'
-        ? 'larger packs from the products currently listed'
-        : 'everyday refill picks from the products currently listed';
-      return `${missing} not in the current online catalog yet, so we’re showing ${alternative}.`;
+      return `${missing} not listed in this catalog. Suggestions below are based on listed products.`;
     }
   }
 

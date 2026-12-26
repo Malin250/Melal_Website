@@ -8,20 +8,17 @@ export function FutureCursor({ enabled = true }) {
   const dotRef = useRef(null);
   const followerRef = useRef(null);
   const ringRef = useRef(null);
-  const labelRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const dot = dotRef.current;
     const follower = followerRef.current;
     const ring = ringRef.current;
-    const label = labelRef.current;
-    if (!enabled || !root || !dot || !follower || !ring || !label || !window.matchMedia) return undefined;
+    if (!enabled || !root || !dot || !follower || !ring || !window.matchMedia) return undefined;
 
     const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     let visible = false;
     let interaction = null;
-    let labelText = '';
     gsap.set(dot, { xPercent: -50, yPercent: -50, x: -100, y: -100 });
     gsap.set(follower, { x: -100, y: -100 });
     gsap.set(ring, { xPercent: -50, yPercent: -50, scale: 1 });
@@ -33,16 +30,11 @@ export function FutureCursor({ enabled = true }) {
 
     const highlight = (target) => {
       const element = target instanceof Element ? target : null;
-      const control = element?.closest('a, button, input, select, textarea, [role="button"], [data-cursor]');
+      const control = element?.closest('a, button, input, select, textarea, [role="button"]');
       const nextInteraction = control && !control.matches(':disabled, [aria-disabled="true"]') ? control : null;
-      const cursorTarget = nextInteraction ? element?.closest('[data-cursor]') : null;
-      const nextLabel = cursorTarget ? (cursorTarget.dataset.cursor || 'Explore').trim().slice(0, 28) : '';
-      if (interaction === nextInteraction && labelText === nextLabel) return;
+      if (interaction === nextInteraction) return;
       interaction = nextInteraction;
-      labelText = nextLabel;
       root.dataset.interactive = interaction ? 'true' : 'false';
-      root.dataset.label = labelText ? 'true' : 'false';
-      label.textContent = labelText;
       gsap.to(ring, { scale: interaction ? 1.45 : 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
     };
 
@@ -106,11 +98,10 @@ export function FutureCursor({ enabled = true }) {
   if (!enabled) return null;
 
   return (
-    <div ref={rootRef} className="future-cursor" data-visible="false" data-interactive="false" data-label="false" aria-hidden="true">
+    <div ref={rootRef} className="future-cursor" data-visible="false" data-interactive="false" aria-hidden="true">
       <span ref={dotRef} className="future-cursor__dot" />
       <span ref={followerRef} className="future-cursor__follower">
         <span ref={ringRef} className="future-cursor__ring" />
-        <span ref={labelRef} className="future-cursor__label" />
       </span>
     </div>
   );

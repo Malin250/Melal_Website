@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useMatch } from 'react-router-dom';
+import { loadProductCatalog } from '../../utils/productCatalog.js';
 
 const ROUTE_METADATA = {
   '/': {
@@ -7,8 +8,13 @@ const ROUTE_METADATA = {
     description: 'Shop groceries, drinks, baby care, pantry goods, and household essentials from Boutique La Différence in Zindiro, Kigali.'
   },
   '/products': {
-    title: 'Catalog | Boutique La Différence',
-    description: 'Browse the Boutique La Différence catalog, build your basket, and confirm prices and availability directly on WhatsApp.'
+    title: 'Shop Products | Boutique La Différence',
+    description: 'Browse groceries and home essentials from Boutique La Différence in Zindiro, Kigali. Ask the shop to confirm current prices and stock.'
+  },
+  '/checkout': {
+    title: 'Checkout | Boutique La Différence',
+    description: 'Review your basket, choose pickup or local delivery, and send an order request to Boutique La Différence on WhatsApp.',
+    robots: 'noindex,follow'
   },
   '/orders': {
     title: 'Your Order History | Boutique La Différence',
@@ -55,29 +61,65 @@ function upsertMeta(attribute, key, content) {
 
 export function RouteMetadata() {
   const location = useLocation();
+  const productId = useMatch('/products/:productId')?.params.productId;
 
   useEffect(() => {
-    const metadata = ROUTE_METADATA[location.pathname] || {
+    let active = true;
+    const isProductRoute = productId !== undefined;
+    const metadata = ROUTE_METADATA[location.pathname] || (isProductRoute
+      ? {
+          title: 'Product | Boutique La Différence',
+          description: 'View this item in the Boutique La Différence catalog and ask the shop to confirm current price and availability.'
+        }
+      : {
       title: 'Page Not Found | Boutique La Différence',
       description: 'Return to Boutique La Différence to browse groceries and essentials in Zindiro, Kigali.',
       robots: 'noindex,follow'
-    };
+      });
     const configuredOrigin = String(import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '');
     const origin = configuredOrigin || window.location.origin;
     const canonicalUrl = new URL(location.pathname, `${origin}/`).href;
     const socialImageUrl = new URL('/social-card.png', `${origin}/`).href;
 
-    document.title = metadata.title;
-    upsertMeta('name', 'description', metadata.description);
-    upsertMeta('name', 'robots', metadata.robots || 'index,follow');
-    upsertMeta('property', 'og:title', metadata.title);
-    upsertMeta('property', 'og:description', metadata.description);
-    upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:image', socialImageUrl);
-    upsertMeta('property', 'og:image:alt', 'Boutique La Différence in Zindiro, Kigali');
-    upsertMeta('name', 'twitter:title', metadata.title);
-    upsertMeta('name', 'twitter:description', metadata.description);
-    upsertMeta('name', 'twitter:image', socialImageUrl);
+    const applyMetadata = (pageMetadata) => {
+      document.title = pageMetadata.title;
+      upsertMeta('name', 'description', pageMetadata.description);
+      upsertMeta('name', 'robots', pageMetadata.robots || 'index,follow');
+      upsertMeta('property', 'og:title', pageMetadata.title);
+      upsertMeta('property', 'og:description', pageMetadata.description);
+      upsertMeta('property', 'og:url', canonicalUrl);
+      upsertMeta('property', 'og:image', socialImageUrl);
+      upsertMeta('property', 'og:image:alt', 'Boutique La Différence in Zindiro, Kigali');
+      upsertMeta('name', 'twitter:title', pageMetadata.title);
+      upsertMeta('name', 'twitter:description', pageMetadata.description);
+      upsertMeta('name', 'twitter:image', socialImageUrl);
+    };
+    applyMetadata(metadata);
+
+    if (isProductRoute) {
+      loadProductCatalog().then(({ products }) => {
+        if (!active) return;
+        const product = products.find((entry) => String(entry.id) === productId);
+        applyMetadata(product
+          ? {
+              title: `${product.name} | Boutique La Différence`,
+              description: `View ${product.name} in the Boutique La Différence catalog. Ask the shop to confirm current price and availability.`
+            }
+          : {
+              title: 'Product Not Found | Boutique La Différence',
+              description: 'This product could not be found in the Boutique La Différence catalog.',
+              robots: 'noindex,follow'
+            });
+      }).catch(() => {
+        if (active) {
+          applyMetadata({
+            title: 'Product Details Unavailable | Boutique La Différence',
+            description: 'Product details are temporarily unavailable. Browse the catalog or contact the shop.',
+            robots: 'noindex,follow'
+          });
+        }
+      });
+    }
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -86,7 +128,10 @@ export function RouteMetadata() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [location.pathname]);
+    return () => {
+      active = false;
+    };
+  }, [location.pathname, productId]);
 
   return null;
 }

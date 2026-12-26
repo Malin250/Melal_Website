@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), headless: true });
+const base = process.env.STOREFRONT_URL || 'http://127.0.0.1:5173';
+const { products } = JSON.parse(fs.readFileSync(new URL('../public/products.json', import.meta.url)));
+const priced = products.find(p => Number(p.price) > 0);
+const unpriced = products.find(p => !(Number(p.price) > 0));
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+page.setDefaultTimeout(12000);
+const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow');
+try {
+  await page.goto(base);
+  await page.locator('.fh-product').first().waitFor();
+  await fits();
+  await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+  await page.locator('.category-navigation summary').click();
+  await page.getByRole('link', { name: priced.category, exact: true }).first().click();
+  await page.locator('[data-product-card]').first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('category'), priced.category);
+  assert.equal(await page.locator('.category-navigation details').getAttribute('open'), null);
+  await page.getByRole('button', { name: 'Reset search and filters', exact: true }).click();
+  assert.equal(new URL(page.url()).search, '');
+  const search = page.locator('.catalog-tools input[type=search]');
+  await search.fill('milk');
+  await page.locator('.catalog-tools .search-suggestions li').first().waitFor();
+  await page.getByRole('button', { name: 'Reset search and filters', exact: true }).click();
+  assert.equal(await search.inputValue(), '');
+  await page.getByRole('button', { name: 'Search the catalog', exact: true }).click();
+  await page.locator('#fc-catalog-search').fill(priced.name);
+  await page.locator('.fc-search-dialog .search-suggestions li a').first().click();
+  await page.getByRole('button', { name: 'Buy Now', exact: true }).waitFor();
+  assert.equal(new URL(page.url()).pathname, `/products/${encodeURIComponent(priced.id)}`);
+  await page.getByRole('button', { name: 'Enlarge product image' }).click();
+  assert.equal(await page.getByRole('button', { name: 'Reduce product image' }).getAttribute('aria-pressed'), 'true');
+  await page.getByLabel('Quantity', { exact: true }).fill('3');
+  await page.getByRole('button', { name: 'Buy Now', exact: true }).click();
+  await page.locator('.checkout-items').waitFor();
+  assert.equal(await page.locator('.checkout-quantity').innerText(), '3');
+  await fits();
+  await page.goto(`${base}/products/${encodeURIComponent(unpriced.id)}`);
+  await page.locator('.product-detail-price').waitFor();
+  assert.equal(await page.locator('.product-detail-price').innerText(), 'Ask for price');
+  assert.equal(await page.getByRole('button', { name: 'Buy Now', exact: true }).count(), 0);
+  assert.match(decodeURIComponent(await page.locator('.product-detail-info .price-enquiry').getAttribute('href')), /confirm the price and availability/);
+  // Cover older persisted baskets, including invalid prices, without sending an enquiry.
+  await page.evaluate(({ priced, unpriced }) => localStorage.setItem('bld-cart', JSON.stringify([{ ...priced, qty: 2 }, { ...unpriced, price: -5, qty: 1 }])), { priced, unpriced });
+  await page.reload();
+  await page.getByRole('button', { name: /^Open basket with/ }).first().click();
+  const cart = page.getByRole('dialog', { name: 'Shopping basket' });
+  await cart.waitFor();
+  assert.match(await cart.innerText(), /Ask for price/);
+  assert.match(await cart.innerText(), /Priced items subtotal/i);
+  assert.ok(!(await cart.innerText()).includes('RWF 0'));
+  assert.match(await cart.innerText(), new RegExp((Number(priced.price) * 2).toLocaleString()));
+  await cart.getByRole('button', { name: `Increase ${priced.name} quantity`, exact: true }).click();
+  assert.equal(await page.evaluate(id => JSON.parse(localStorage.getItem('bld-cart')).find(p => p.id === id).qty, priced.id), 3);
+  await cart.getByRole('button', { name: `Remove ${priced.name}`, exact: true }).click();
+  assert.ok(!(await cart.innerText()).includes('RWF 0'));
+  await cart.getByRole('link', { name: 'Continue to checkout' }).click();
+  await page.locator('.checkout-items').waitFor();
+  assert.match(await page.locator('.checkout-items').innerText(), /Ask for price/);
+  assert.ok(!(await page.locator('.checkout-summary').innerText()).includes('RWF 0'));
+  await page.getByLabel('Name', { exact: true }).fill('Test shopper');
+  await page.getByLabel('Phone number', { exact: true }).fill('0780000000');
+  await page.getByLabel('MTN MoMo', { exact: true }).check();
+  // Capture the handoff locally. No WhatsApp message or network request is sent.
+  await page.evaluate(() => { window.open = () => ({ opener: null, location: { replace: url => { window.__handoff = url; } }, close() {} }); });
+  await page.getByRole('button', { name: 'Send order request' }).click();
+  await page.getByRole('heading', { name: 'Your message is ready.' }).waitFor();
+  assert.match(decodeURIComponent(await page.evaluate(() => window.__handoff)), /price to confirm/);
+  assert.ok(!decodeURIComponent(await page.evaluate(() => window.__handoff)).includes('RWF 0'));
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(theme => localStorage.setItem('bld-theme', theme), theme);
+    await page.goto(`${base}/products/${encodeURIComponent(priced.id)}`);
+    await page.getByRole('button', { name: 'Buy Now', exact: true }).waitFor();
+    assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), false);
+    await fits();
+    await page.screenshot({ path: `/tmp/vscode-agent-codex-sandbox-v26qon/product-${theme}.png`, fullPage: true });
+  }
+  await page.goto(`${base}/about`);
+  await page.locator('h1').waitFor();
+  await fits();
+  assert.equal(errors.length, 0, errors.join('\n'));
+  console.log('PASS: 390x844 category navigation, suggestions, reset, zoom, quantity, Buy Now, cart editing, unknown-price baskets, guest WhatsApp handoff, fixed appearance despite dark preferences, and Story. No messages sent.');
+} catch (error) {
+  await page.screenshot({ path: '/tmp/vscode-agent-codex-sandbox-v26qon/release-failure.png', fullPage: true });
+  console.error(await page.locator('.cart-drawer, .cart-drawer-scroll, .cart-drawer-footer, .cart-item').evaluateAll(nodes => nodes.map(node => ({ class: node.className, rect: node.getBoundingClientRect().toJSON(), overflow: getComputedStyle(node).overflow, height: getComputedStyle(node).height }))));
+  throw error;
+} finally { await browser.close(); }

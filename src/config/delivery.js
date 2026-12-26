@@ -1,10 +1,10 @@
 export const KIGALI_NEIGHBORHOODS = [
-  { id: 'zindiro-pickup', name: 'Zindiro (Store Pickup)', time: 'Ready in 10–15 mins', fare: 'Free' },
-  { id: 'zindiro-doorstep', name: 'Zindiro / Bumbogo (Doorstep)', time: '15–20 mins moto', fare: 'Free (> 10k RWF)' },
-  { id: 'kimironko', name: 'Kimironko / Kibagabaga', time: '20–30 mins moto', fare: 'Est. ~1,000 RWF' },
-  { id: 'nyarutarama', name: 'Nyarutarama / Remera / Gishushu', time: '30–40 mins moto', fare: 'Est. ~1,500 RWF' },
-  { id: 'kacyiru', name: 'Kacyiru / Kiyovu / Downtown', time: '40–55 mins moto', fare: 'Est. ~2,000 RWF' },
-  { id: 'other', name: 'Other Kigali Neighborhood', time: 'Courier confirmed on WhatsApp', fare: 'Fare on WhatsApp' }
+  { id: 'zindiro-pickup', name: 'Zindiro (Store Pickup)', time: 'Confirm with the shop', fare: 'No delivery fee' },
+  { id: 'zindiro-doorstep', name: 'Zindiro / Bumbogo', time: 'Confirm with the shop', fare: 'Fee confirmed with the shop' },
+  { id: 'kimironko', name: 'Kimironko / Kibagabaga', time: 'Confirm with the shop', fare: 'Fee confirmed with the shop' },
+  { id: 'nyarutarama', name: 'Nyarutarama / Remera / Gishushu', time: 'Confirm with the shop', fare: 'Fee confirmed with the shop' },
+  { id: 'kacyiru', name: 'Kacyiru / Kiyovu / Downtown', time: 'Confirm with the shop', fare: 'Fee confirmed with the shop' },
+  { id: 'other', name: 'Other Kigali neighborhood', time: 'Confirm with the shop', fare: 'Fee confirmed with the shop' }
 ];
 
 export const DEFAULT_NEIGHBORHOOD_ID = 'zindiro-doorstep';

@@ -2,18 +2,20 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { auth } from '../../firebase.js';
 import { useAuth } from './AuthContext.jsx';
 import { deletePreferredDeliveryLocation, savePreferredDeliveryLocation, watchPreferredDeliveryLocation } from '../services/deliveryLocation.js';
+import { selectScopedDeliveryLocation } from '../utils/deliveryLocationScope.js';
 
 const DeliveryLocationContext = createContext(null);
 
 export function DeliveryLocationProvider({ children }) {
   const { user, loading: authLoading } = useAuth();
-  const [location, setLocation] = useState(null);
+  const [savedLocation, setSavedLocation] = useState({ uid: null, location: null });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const { current: currentScope, location } = selectScopedDeliveryLocation(savedLocation, user?.uid || null, auth.currentUser?.uid || null, !authLoading);
 
   useEffect(() => {
-    setLocation(null);
+    setSavedLocation({ uid: user?.uid || null, location: null });
     setError('');
     if (authLoading) return undefined;
     if (!user?.uid) {
@@ -25,11 +27,11 @@ export function DeliveryLocationProvider({ children }) {
     setLoading(true);
     const unsubscribe = watchPreferredDeliveryLocation(user.uid, (nextLocation) => {
       if (!active || auth.currentUser?.uid !== user.uid) return;
-      setLocation(nextLocation);
+      setSavedLocation({ uid: user.uid, location: nextLocation });
       setError('');
       setLoading(false);
     }, () => {
-      if (!active) return;
+      if (!active || auth.currentUser?.uid !== user.uid) return;
       setError('Your saved delivery location could not be loaded.');
       setLoading(false);
     });
@@ -43,7 +45,7 @@ export function DeliveryLocationProvider({ children }) {
     setError('');
     try {
       const saved = await savePreferredDeliveryLocation(uid, value);
-      if (auth.currentUser?.uid === uid) setLocation(saved);
+      if (auth.currentUser?.uid === uid) setSavedLocation({ uid, location: saved });
       return saved;
     } catch (saveError) {
       setError('Your delivery location could not be saved. Check your connection and try again.');
@@ -60,7 +62,7 @@ export function DeliveryLocationProvider({ children }) {
     setError('');
     try {
       await deletePreferredDeliveryLocation(uid);
-      if (auth.currentUser?.uid === uid) setLocation(null);
+      if (auth.currentUser?.uid === uid) setSavedLocation({ uid, location: null });
     } catch (deleteError) {
       setError('Your delivery location could not be removed. Check your connection and try again.');
       throw deleteError;
@@ -70,7 +72,7 @@ export function DeliveryLocationProvider({ children }) {
   }, [user?.uid]);
 
   return (
-    <DeliveryLocationContext.Provider value={{ location, loading: authLoading || loading, saving, error, saveLocation, removeLocation }}>
+    <DeliveryLocationContext.Provider value={{ location, loading: authLoading || !currentScope || loading, saving, error: currentScope ? error : '', saveLocation, removeLocation }}>
       {children}
     </DeliveryLocationContext.Provider>
   );

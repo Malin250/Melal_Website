@@ -96,31 +96,6 @@
   background: rgb(var(--brand-green-rgb) / 0.06);
 }
 
-.future-cursor__label {
-  position: absolute;
-  top: 21px;
-  left: 21px;
-  padding: 5px 8px;
-  border-radius: 4px;
-  background: var(--accent-amber);
-  color: var(--text-on-accent);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(3px);
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-
-.future-cursor[data-label="true"] .future-cursor__label {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
   .future-cursor { display: none; }
   .pixel-image[data-pixelating="true"] .pixel-image__image { opacity: 1; }

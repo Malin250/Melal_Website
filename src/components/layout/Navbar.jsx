@@ -1,39 +1,44 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Asterisk, Home, History, MapPin, Monitor, Moon, Search, ShoppingBag, Store, Sun, UserRound } from 'lucide-react';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Home, LayoutGrid, Menu, ChevronDown, Receipt, Search, ShoppingBag, User, UserRound, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { getStoreStatus, STORE } from '../../config/store.js';
+import { STORE } from '../../config/store.js';
 import { playHaptic } from '../../utils/audioHaptics.js';
 import './chrome.css';
+import './navigation.css';
+import { CategoryNavigation } from './CategoryNavigation.jsx';
+import { SearchPaletteResults } from '../products/SearchSuggestions.jsx';
+import { loadProductCatalog } from '../../utils/productCatalog.js';
 
-const links = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/products', label: 'Catalog' },
-  { to: '/orders', label: 'Orders' },
-  { to: '/contact', label: 'Visit' }
+const groups = [
+  { label: 'Groceries', match: /biscuits|spreads|tea|cereals|dairy/i },
+  { label: 'Drinks', match: /drinks/i },
+  { label: 'Personal Care', match: /personal|baby/i },
+  { label: 'Home Essentials', match: /laundry|dishwashing|household &|clothing/i }
 ];
+const searchAisles = [...groups, { label: 'Snacks', match: /snacks/i }];
 
-function AccountAvatar({ user, compact = false }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  useEffect(() => setImageFailed(false), [user?.uid, user?.photoURL]);
-  const name = user?.displayName || user?.email?.split('@')[0] || 'Account';
+const mobileQuery = '(max-width: 960px)';
+const tabIcon = { size: 20, strokeWidth: 1.75, 'aria-hidden': true };
+const tabClass = ({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`;
 
-  return (
-    <span className={`fc-account-avatar${compact ? ' fc-account-avatar--compact' : ''}`} aria-hidden="true">
-      {user?.photoURL && !imageFailed
-        ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} />
-        : user ? name.charAt(0).toUpperCase() : <UserRound size={compact ? 18 : 17} />}
-    </span>
-  );
-}
-
-export function Navbar({ theme, onCycleTheme, onOpenCart }) {
+export function Navbar({ cartOpen, onOpenCart }) {
+  const [catalog, setCatalog] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    loadProductCatalog().then(({ products }) => { if (active) setCatalog(products); })
+      .catch(() => { if (active) setCatalog([]); })
+      .finally(() => { if (active) setCatalogLoading(false); });
+    return () => { active = false; };
+  }, []);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [storeStatus, setStoreStatus] = useState(getStoreStatus);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
   const headerRef = useRef(null);
   const searchRef = useRef(null);
   const dialogRef = useRef(null);
@@ -41,52 +46,81 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
   const { totalItems } = useCart();
   const { user } = useAuth();
   const reducedMotion = useReducedMotion();
-  const nextTheme = { light: 'dark', dark: 'system', system: 'light' }[theme];
+  const [mobile, setMobile] = useState(() => window.matchMedia(mobileQuery).matches);
+  const badgeRef = useRef(null);
+  const previousCount = useRef(totalItems);
+  const basketLabel = `Open basket with ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
 
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from(headerRef.current.querySelectorAll('[data-header-reveal]'), {
-        y: -14,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: 'power3.out',
-        immediateRender: false,
-        clearProps: 'transform,opacity'
-      });
-    }, headerRef);
-    return () => media.revert();
+  useEffect(() => {
+    const query = window.matchMedia(mobileQuery);
+    const update = () => setMobile(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
-    const interval = window.setInterval(() => setStoreStatus(getStoreStatus()), 60000);
-    return () => window.clearInterval(interval);
+    if (mobile && totalItems > previousCount.current) {
+      playHaptic('click');
+      if (!reducedMotion) badgeRef.current?.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }],
+        { duration: 240, easing: 'ease-out' }
+      );
+    }
+    previousCount.current = totalItems;
+  }, [mobile, reducedMotion, totalItems]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    headerRef.current?.querySelectorAll('details[open]').forEach(el => { el.open = false; });
+  }, [location]);
+  useEffect(() => {
+    const close = event => {
+      if (!headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+        headerRef.current?.querySelectorAll('details[open]').forEach(el => { el.open = false; });
+      }
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setSearchOpen(true);
+        if (!cartOpen) setSearchOpen(true);
       }
       if (event.key === 'Escape') {
         setSearchOpen(false);
+        setMenuOpen(false);
+        headerRef.current?.querySelectorAll('details[open]').forEach(el => { el.open = false; el.querySelector('summary').focus(); });
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [cartOpen]);
 
   useEffect(() => {
-    if (!searchOpen) return undefined;
+    if (!searchOpen) {
+      setQuery('');
+      return undefined;
+    }
     const returnFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const frame = window.requestAnimationFrame(() => searchRef.current?.focus());
     const trapFocus = (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        const targets = [searchRef.current, ...dialogRef.current.querySelectorAll('a[href]')];
+        const index = targets.indexOf(document.activeElement);
+        if (index < 0 || targets.length === 1) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        targets[(index + step + targets.length) % targets.length].focus();
+        return;
+      }
       if (event.key !== 'Tab') return;
-      const focusable = dialogRef.current?.querySelectorAll('button, input, a[href], [tabindex="0"]');
+      const focusable = dialogRef.current?.querySelectorAll('button:not(:disabled), input, a[href], [tabindex="0"]');
       if (!focusable?.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -126,52 +160,56 @@ export function Navbar({ theme, onCycleTheme, onOpenCart }) {
 
   return (
     <>
-      <header ref={headerRef} className="fc-header">
-        <div className="fc-announcement">
-          <div className="fc-shell fc-announcement-inner">
-            <a href={STORE.directionsUrl} target="_blank" rel="noreferrer" className="fc-location"><MapPin size={11} aria-hidden="true" /><span>{STORE.locationLabel}</span><ArrowUpRight size={11} aria-hidden="true" /></a>
-            <p className="fc-live-status"><span className={storeStatus.open ? 'fc-status-dot fc-is-open' : 'fc-status-dot'} aria-hidden="true" />{storeStatus.open ? 'The shop is open' : 'The shop is closed'}<span className="fc-hours-inline"> · Today {storeStatus.schedule.label}</span></p>
-          </div>
-        </div>
-        <div className="fc-shell fc-navbar">
-          <div data-header-reveal className="fc-brand-wrap">
-            <Link to="/" className="fc-brand" aria-label="Boutique La Différence home">
-              <span className="fc-brand-mark"><Asterisk aria-hidden="true" /></span>
-              <span><span className="fc-brand-name">La Différence<span className="fc-brand-period">.</span></span><span className="fc-brand-caption">Your everyday, reimagined</span></span>
-            </Link>
-          </div>
-          <nav data-header-reveal className="fc-primary-nav" aria-label="Primary navigation">
-            {links.map((link) => <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `fc-nav-link${isActive ? ' fc-active' : ''}`}>{link.label}</NavLink>)}
+      <a className="shop-skip" href="#main-content">Skip to content</a>
+      <header ref={headerRef} className={`shop-header${isHome ? ' shop-header--home' : ''}`}>
+        <div className="shop-utility"><span>{STORE.locationLabel}</span><Link to="/contact">Contact & pickup <ChevronDown size={12} aria-hidden="true" /></Link></div>
+        <div className="shop-navbar">
+          <button className="shop-menu-toggle shop-icon" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="shop-mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+          <Link to="/" className="shop-brand" aria-label="Boutique La Différence home"><strong>La Différence<span>.</span></strong><small>Your everyday essentials</small></Link>
+          <nav className="shop-desktop-nav" aria-label="Primary navigation">
+            <Link to="/products">Shop All</Link>
+            {groups.map(group => <details key={group.label} className="shop-nav-group" onToggle={event => { if (event.currentTarget.open) headerRef.current.querySelectorAll('.shop-nav-group[open]').forEach(el => { if (el !== event.currentTarget) el.open = false; }); }}>
+              <summary>{group.label}</summary>
+              <div className="shop-dropdown">{[...new Set(catalog.map(p => p.category))].filter(category => group.match.test(category)).map(category => <Link key={category} to={`/products?category=${encodeURIComponent(category)}`}>{category}</Link>)}<Link to="/products">Browse all products <ArrowUpRight size={15} /></Link></div>
+            </details>)}
+            <Link to="/about">Our Story</Link><Link to="/contact">Support</Link>
           </nav>
-          <div data-header-reveal className="fc-nav-actions">
-            <button type="button" onClick={() => tap(openSearch)} className="fc-icon-button" aria-label="Search the catalog" aria-haspopup="dialog"><Search size={17} aria-hidden="true" /></button>
-            <button type="button" onClick={(event) => { const origin = event.currentTarget; tap(() => onCycleTheme(origin)); }} className="fc-icon-button" aria-label={`Current theme: ${theme}. Switch to ${nextTheme} theme`} title={`Theme: ${theme} (switch to ${nextTheme})`}>{theme === 'system' ? <Monitor size={17} aria-hidden="true" /> : theme === 'dark' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}</button>
-            <button type="button" data-basket-target onClick={() => tap(onOpenCart)} className="fc-basket" aria-label={`Open basket with ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}><ShoppingBag size={16} aria-hidden="true" /><span className="fc-basket-label">Basket</span><span className="fc-basket-count" data-basket-count aria-hidden="true"><span data-basket-count-value>{totalItems}</span></span></button>
-            <Link to="/account" className={`fc-account-button${user ? ' fc-account-button--signed-in' : ''}`} aria-label={user ? `Your account, signed in as ${user.displayName || user.email || 'customer'}` : 'Sign in to your account'} title={user ? 'Your account' : 'Sign in'}>
-              <AccountAvatar user={user} />
-              <span>{user ? 'Account' : 'Sign in'}</span>
-            </Link>
+          <div className="shop-nav-actions">
+            <button type="button" className="shop-icon" onClick={() => tap(openSearch)} aria-label="Search the catalog" aria-haspopup="dialog"><Search size={20} aria-hidden="true" /></button>
+            {!mobile && <button type="button" data-basket-target className="shop-icon shop-cart" onClick={() => tap(onOpenCart)} aria-label={basketLabel}><ShoppingBag size={20} aria-hidden="true" />{totalItems > 0 && <span data-basket-count><span data-basket-count-value>{totalItems}</span></span>}</button>}
+            <Link className="shop-icon shop-account" to="/account" aria-label={user ? 'Your account' : 'Sign in to your account'}><UserRound size={20} aria-hidden="true" /></Link>
           </div>
         </div>
-        <nav id="fc-mobile-navigation" className="fc-mobile-nav" aria-label="Mobile navigation">
-          <NavLink to="/" end className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><Home size={19} aria-hidden="true" /><span>Home</span></NavLink>
-          <NavLink to="/products" className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><Store size={19} aria-hidden="true" /><span>Shop</span></NavLink>
-          <NavLink to="/contact" className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><MapPin size={19} aria-hidden="true" /><span>Visit</span></NavLink>
-          <NavLink to="/orders" className={({ isActive }) => `fc-mobile-tab${isActive ? ' fc-mobile-tab--active' : ''}`}><History size={19} aria-hidden="true" /><span>Orders</span></NavLink>
-          <NavLink to="/account" className={({ isActive }) => `fc-mobile-tab fc-mobile-profile${isActive ? ' fc-mobile-tab--active' : ''}`}><AccountAvatar user={user} compact /><span>{user ? 'Account' : 'Sign in'}</span></NavLink>
-        </nav>
+        <div id="shop-mobile-menu" className="shop-mobile-menu" hidden={!menuOpen}>
+          <Link to="/products">Shop All Products</Link><CategoryNavigation /><Link to="/orders">Your Orders</Link><Link to="/contact">Support & Pickup</Link><Link to="/account">Your Account</Link>
+        </div>
       </header>
+      {/* A filtered ancestor would anchor this fixed bar to the header. */}
+      {mobile && <nav id="fc-mobile-navigation" className="fc-mobile-nav" aria-label="Mobile navigation" hidden={menuOpen || cartOpen || searchOpen}>
+        <NavLink to="/" end className={tabClass}><Home {...tabIcon} /><span>Shop</span></NavLink>
+        <NavLink to="/products" className={tabClass}><LayoutGrid {...tabIcon} /><span>Products</span></NavLink>
+        <button type="button" data-basket-target className="fc-mobile-tab" onClick={() => tap(onOpenCart)} aria-label={basketLabel}>
+          <ShoppingBag {...tabIcon} />
+          {totalItems > 0 && <span className="fc-mobile-count" ref={badgeRef} aria-hidden="true">{totalItems}</span>}
+          <span>Basket</span>
+        </button>
+        <NavLink to="/orders" className={tabClass}><Receipt {...tabIcon} /><span>Orders</span></NavLink>
+        <NavLink to="/account" className={tabClass}><User {...tabIcon} /><span>{user ? 'Account' : 'Sign in'}</span></NavLink>
+        <span className="sr-only" role="status">{totalItems} {totalItems === 1 ? 'item' : 'items'} in basket</span>
+      </nav>}
       <AnimatePresence>
-        {searchOpen && <motion.div data-lenis-prevent className="fc-search-overlay" initial={{ opacity: reducedMotion ? 0.65 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} onClick={() => setSearchOpen(false)}>
-          <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="fc-search-title" aria-describedby="fc-search-help" className="fc-search-dialog" initial={reducedMotion ? { opacity: 0.65 } : { opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} onClick={(event) => event.stopPropagation()}>
-            <div className="fc-search-heading"><p className="fc-kicker">Find your everyday</p><button type="button" className="fc-search-close" onClick={() => setSearchOpen(false)} aria-label="Close search"><X size={20} aria-hidden="true" /></button></div>
-            <h2 id="fc-search-title">What&apos;s on your list?</h2>
-            <form onSubmit={submitSearch}>
-              <label htmlFor="fc-catalog-search" className="fc-search-label">Search products, brands, or aisles</label>
-              <div className="fc-search-field"><Search size={21} aria-hidden="true" /><input id="fc-catalog-search" ref={searchRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Milk, coffee, something good…" autoComplete="off" /><button type="submit" aria-label="Search catalog"><ArrowUpRight size={22} aria-hidden="true" /></button></div>
-              <p id="fc-search-help" className="fc-search-help">Press Enter to explore. <span>Esc to close</span></p>
+        {searchOpen && <motion.div data-lenis-prevent className="fc-search-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.15 }} onClick={() => setSearchOpen(false)}>
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Search the catalog" className="fc-search-dialog" onClick={(event) => event.stopPropagation()}>
+            <form className="fc-search-heading" onSubmit={submitSearch}>
+              <div className="fc-search-field">
+                <Search size={20} aria-hidden="true" />
+                <input id="fc-catalog-search" ref={searchRef} type="search" aria-label="Search products" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search groceries, drinks, soap, brands..." autoComplete="off" enterKeyHint="search" />
+                {query && <button type="button" aria-label="Clear search" onClick={() => { setQuery(''); searchRef.current.focus(); }}><X size={18} aria-hidden="true" /></button>}
+              </div>
+              <button type="button" className="fc-search-close" onClick={() => setSearchOpen(false)} aria-label="Close search">Close</button>
             </form>
-          </motion.div>
+            <SearchPaletteResults products={catalog} loading={catalogLoading} aisles={searchAisles} query={query} onSelect={() => setSearchOpen(false)} />
+          </div>
         </motion.div>}
       </AnimatePresence>
     </>

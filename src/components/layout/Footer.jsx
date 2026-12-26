@@ -1,31 +1,26 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Asterisk, MapPin, MessageCircle } from 'lucide-react';
+import React from 'react';
+import { MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getStoreStatus, getWhatsAppUrl, STORE, STORE_HOURS } from '../../config/store.js';
+import { getWhatsAppUrl, STORE, STORE_HOURS } from '../../config/store.js';
+import './footer.css';
 
 export function Footer() {
-  const [status, setStatus] = useState(getStoreStatus);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => setStatus(getStoreStatus()), 60000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  return (
-    <footer className="fc-footer" itemScope itemType="https://schema.org/LocalBusiness">
-      <div className="fc-shell">
-        <div className="fc-footer-intro">
-          <div><p className="fc-kicker"><span className="fc-tiny-star" aria-hidden="true">✳</span> Good things. Just around the corner.</p><h2>Your everyday.<br /><span>A little different.</span></h2></div>
-          <Link to="/products" className="fc-footer-cta"><span>Meet your<br />next basket</span><ArrowUpRight size={32} strokeWidth={1.4} aria-hidden="true" /></Link>
-        </div>
-        <div className="fc-footer-details">
-          <div className="fc-footer-about"><span className="fc-footer-label">The neighborhood shop</span><p itemProp="description">From the things you need to the little things you love. Explore the shelves, make a list, and say hello to our team in {STORE.locationLabel}.</p><a href={getWhatsAppUrl()} target="_blank" rel="noreferrer" className="fc-footer-contact"><MessageCircle size={16} aria-hidden="true" />Let&apos;s talk on WhatsApp<ArrowUpRight size={16} aria-hidden="true" /></a></div>
-          <nav className="fc-footer-links" aria-label="Footer navigation"><span className="fc-footer-label">Take a look</span><Link to="/products">The catalog<ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/orders">Your orders<ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/about">Our story<ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/contact">Come say hello<ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/privacy">Privacy policy<ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/terms">Terms and conditions<ArrowUpRight size={14} aria-hidden="true" /></Link></nav>
-          <div className="fc-footer-visit"><span className="fc-footer-label">Find us here</span><a href={STORE.directionsUrl} target="_blank" rel="noreferrer" className="fc-footer-address" itemProp="address"><MapPin size={17} aria-hidden="true" /><span>{STORE.addressLine}<small>{STORE.landmark}</small></span><ArrowUpRight size={16} aria-hidden="true" /></a><a href={`tel:${STORE.phoneInternational}`} className="fc-footer-phone" itemProp="telephone">{STORE.phoneDisplay}</a><div className="fc-footer-hours"><p><span className={status.open ? 'fc-status-dot fc-is-open' : 'fc-status-dot'} aria-hidden="true" />{status.open ? 'Open now' : 'Closed now'}<span>Today · {status.schedule.label}</span></p><details><summary>See the week</summary><dl>{STORE_HOURS.map(({ day, label }) => <div key={day}><dt>{day}</dt><dd>{label}</dd></div>)}</dl></details></div></div>
-        </div>
-        <div className="fc-footer-wordmark" aria-label={STORE.name} itemProp="name"><span>La Différence</span><Asterisk strokeWidth={1.2} aria-hidden="true" /></div>
-        <div className="fc-footer-bottom"><p>© {new Date().getFullYear()} {STORE.name}</p><p>Rooted in {STORE.locationLabel}<span aria-hidden="true"> ↗</span></p><Link to="/">Back to the good stuff <ArrowUpRight size={13} aria-hidden="true" /></Link></div>
+  return <footer className="shop-footer" itemScope itemType="https://schema.org/LocalBusiness">
+    <div className="shop-footer-contact-bar">
+      <div className="shop-footer-wrap">
+        <div><span>Contact us</span><a href={getWhatsAppUrl()} target="_blank" rel="noreferrer" aria-label="Contact La Différence on WhatsApp"><MessageCircle size={20} aria-hidden="true" /></a><a href={`tel:${STORE.phoneInternational}`} aria-label={`Call ${STORE.phoneDisplay}`}><Phone size={18} aria-hidden="true" /></a></div>
+        <a href={STORE.directionsUrl} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden="true" />{STORE.locationLabel}<span className="shop-footer-directions">Get directions</span></a>
       </div>
-    </footer>
-  );
+    </div>
+    <div className="shop-footer-wrap">
+      <div className="shop-footer-help"><p>Questions about a product or an order?</p><a href={getWhatsAppUrl()} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" />Chat on WhatsApp</a></div>
+      <div className="shop-footer-columns">
+        <section aria-labelledby="footer-service"><h2 id="footer-service">Customer service</h2><p className="shop-footer-muted">Opening hours</p><p>Monday – Thursday: 8 AM – 10 PM<br />Friday – Sunday: 8 AM – 10:30 PM</p><details><summary>View daily hours</summary><dl>{STORE_HOURS.map(({ day, label }) => <div key={day}><dt>{day}</dt><dd>{label}</dd></div>)}</dl></details><a href={`tel:${STORE.phoneInternational}`} itemProp="telephone">Phone: {STORE.phoneDisplay}</a><a href={getWhatsAppUrl()} target="_blank" rel="noreferrer">WhatsApp: {STORE.phoneDisplay}</a></section>
+        <nav aria-labelledby="footer-about"><h2 id="footer-about">About La Différence</h2><Link to="/about">Our story</Link><Link to="/contact">Visit the shop</Link><Link to="/contact">Contact us</Link><Link to="/products">Shop products</Link></nav>
+        <nav aria-labelledby="footer-terms"><h2 id="footer-terms">Terms & policies</h2><Link to="/terms">Terms & conditions</Link><Link to="/privacy">Privacy policy</Link><Link to="/contact#pickup-delivery">Pickup & delivery</Link></nav>
+        <nav aria-labelledby="footer-help"><h2 id="footer-help">Get help</h2><Link to="/orders">Order history</Link><Link to="/account">Your account</Link><a href={getWhatsAppUrl('Hello, I need help with an order.')} target="_blank" rel="noreferrer">Help with an order</a><a href={STORE.directionsUrl} target="_blank" rel="noreferrer">Find us in Zindiro</a></nav>
+      </div>
+    </div>
+    <div className="shop-footer-bottom"><Link to="/" className="shop-footer-wordmark" itemProp="name">La Différence<span>.</span></Link><p>© {new Date().getFullYear()} {STORE.name}</p></div>
+  </footer>;
 }

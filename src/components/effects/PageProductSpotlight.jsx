@@ -29,8 +29,7 @@ export function PageProductSpotlight({ eyebrow, productId = 'BSC-076' }) {
   }, [productId]);
 
   return (
-    <div className="page-spotlight" data-scroll-reveal data-scroll-parallax>
-      <div className="page-spotlight-orbit" data-scroll-parallax aria-hidden="true"><i /><i /></div>
+    <div className="page-spotlight" data-scroll-reveal>
       <div className="page-spotlight-card">
         <p>{eyebrow}</p>
         <div className="page-spotlight-image">
@@ -43,11 +42,10 @@ export function PageProductSpotlight({ eyebrow, productId = 'BSC-076' }) {
           )}
         </div>
         <div className="page-spotlight-bottom">
-          <span>{error || product?.name || 'A good thing, close by.'}</span>
+          <span>{error || product?.name || 'Product unavailable'}</span>
           {product && <Link to={`/products?search=${encodeURIComponent(product.name)}`} aria-label={`Find ${product.name} in the catalog`}><ArrowUpRight size={18} /></Link>}
         </div>
       </div>
-      <span className="page-spotlight-sticker">LOCAL ROOTS.<br />FRESH FINDS.</span>
     </div>
   );
 }

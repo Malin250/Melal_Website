@@ -2,6 +2,10 @@
   "name": "boutique-la-difference",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24.12.0",
+    "npm": ">=10"
+  },
   "type": "module",
   "description": "Premium, modern grocery and home utensils website for Boutique La Différence in Zindiro, Kigali, Rwanda.",
   "scripts": {
@@ -35,6 +39,7 @@
     "@vitejs/plugin-react": "^4.0.0",
     "autoprefixer": "^10.4.20",
     "eslint": "8.57.1",
+    "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.7",
     "nodemon": "^3.1.9",

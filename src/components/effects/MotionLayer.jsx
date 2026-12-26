@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gsap, ScrollTrigger, isLowPower } from '../../utils/motion.js';
 import { useChromeMotion } from '../../utils/useChromeMotion.js';
@@ -7,23 +7,8 @@ import './motion.css';
 export function MotionLayer({ blocked }) {
   const progressRef = useRef(null);
   const lenisRef = useRef(null);
-  const wipeRef = useRef(null);
-  const previousPath = useRef(null);
-  const [section, setSection] = useState('Discover');
   const { pathname } = useLocation();
   useChromeMotion(pathname);
-
-  useEffect(() => {
-    if (previousPath.current === null || previousPath.current === pathname) { previousPath.current = pathname; return undefined; }
-    previousPath.current = pathname;
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-        if (isLowPower()) return;
-        gsap.timeline().fromTo(wipeRef.current, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.35, ease: 'power3.inOut' })
-          .to(wipeRef.current, { clipPath: 'inset(0 0 0 100%)', duration: 0.6, ease: 'expo.out' });
-      });
-    return () => media.revert();
-  }, [pathname]);
 
   useEffect(() => {
     const media = gsap.matchMedia();
@@ -75,16 +60,12 @@ export function MotionLayer({ blocked }) {
   }, [blocked]);
 
   useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    if (pathname !== '/products') lenisRef.current?.scrollTo(0, { immediate: true, force: true });
     let frame;
     const update = () => {
       frame = undefined;
       const range = document.documentElement.scrollHeight - window.innerHeight;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${range > 0 ? Math.min(1, window.scrollY / range) : 0})`;
-      const sections = [...document.querySelectorAll('main section[aria-labelledby], main header[aria-labelledby]')];
-      const current = sections.filter(node => node.getBoundingClientRect().top < window.innerHeight * 0.45).at(-1) || sections[0];
-      const heading = current && document.getElementById(current.getAttribute('aria-labelledby'));
-      setSection(heading?.textContent?.replace(/\s+/g, ' ').slice(0, 32) || ({ '/products': 'The catalog', '/orders': 'Your orders', '/contact': 'Visit us', '/about': 'Our story' }[pathname] || 'Discover'));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
     const resize = new ResizeObserver(schedule);
@@ -100,5 +81,5 @@ export function MotionLayer({ blocked }) {
     };
   }, [pathname]);
 
-  return <><div className="motion-progress" aria-hidden="true"><span ref={progressRef} /></div><div className="motion-section" aria-hidden="true"><span />{section}</div><div className="motion-atmosphere" aria-hidden="true" /><div ref={wipeRef} className="motion-route-wipe" aria-hidden="true" /></>;
+  return <div className="motion-progress" aria-hidden="true"><span ref={progressRef} /></div>;
 }
